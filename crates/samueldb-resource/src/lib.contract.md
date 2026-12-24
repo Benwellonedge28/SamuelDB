@@ -303,3 +303,7 @@ The previously tested exact res0-rank owner cell now has an explicit, default-of
 ## Rev245 independently enrolled provider diagnostic accounting
 **REQ-1168436CDFC53669E4DF-R245-01.** DiagnosticDrainCharge, DiagnosticDrainExpectation and DiagnosticDrainSettled are exported only by selected historical-diagnostic-drain-fixture. Move-owned exact Resource accounting obligation/result; no production provider closure, physical retention pin, historical authorization or ordinary result authority.
 **TEST-1168436CDFC53669E4DF-R245-01 (Pass, local selector).** Selected exact charge/marker regression and marker constructor compile-fail, nonselected import E0432, ordinary profiles unaffected.
+
+## Rev258 — Selected private disposal exports
+
+Export exact private-disposal-fixture escrow, original identity, selected expectation and checked noncopyable receipt only under the default-off existing-resource selector; no default activation, general owner/ledger API change, or writer authority.

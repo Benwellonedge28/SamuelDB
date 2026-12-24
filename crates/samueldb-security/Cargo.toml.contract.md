@@ -300,3 +300,7 @@ Earlier contract body preserved. Actual local verification evidence is tracked s
 **TEST-1586EB97B389A8C2712D-R243-01 (NotRun documentary obligation; verifies REQ-1586EB97B389A8C2712D-R243-01).** Selected Security test/Clippy plus ordinary D1C/off and incompatible selectors; external actual Core counted diagnostic host.
 
 Older contract body preserved. Local scoped actual verification evidence is separate; no production qualification.
+
+## Rev258 selected private settlement authority
+
+The explicit default-off `private-staging-settlement-fixture` forwards existing `d1c-id1` and the existing direct Core edge's `private-staging-settlement-fixture` only; no new dependency, version or default. It exposes the exact selected current private target policy prerequisite and does not activate any ordinary or production authority. Verify independent selected graph and unchanged preexisting ordinary graphs.

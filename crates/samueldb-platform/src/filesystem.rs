@@ -554,6 +554,22 @@ impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
         &'c self,
         g: &mut RequestGrant<'_>,
     ) -> Result<FixtureReadInspection<'c, 'r, 'p>> {
+        self.acquire_observation(false, g)
+    }
+    /// Acquire the same original captured anchor exclusively for private
+    /// read-only observation. An old shared reader or writer refuses Busy.
+    /// No I/O writer or fresh Fence can be constructed from this inspection.
+    pub fn acquire_exclusive_observation<'c>(
+        &'c self,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<FixtureReadInspection<'c, 'r, 'p>> {
+        self.acquire_observation(true, g)
+    }
+    fn acquire_observation<'c>(
+        &'c self,
+        exclusive: bool,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<FixtureReadInspection<'c, 'r, 'p>> {
         self.validate(g)?;
         let lock = path_call(
             self.parent.path,
@@ -568,7 +584,12 @@ impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
                         self.parent.uid,
                         self.parent.id.dev,
                     )?;
-                    match lock.try_lock_shared() {
+                    let acquired = if exclusive {
+                        lock.try_lock()
+                    } else {
+                        lock.try_lock_shared()
+                    };
+                    match acquired {
                         Ok(()) => Ok(lock),
                         Err(TryLockError::WouldBlock) => {
                             Err(err(ErrorCode::Busy, OperationPhase::Admission))
@@ -581,6 +602,7 @@ impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
         let inspection = FixtureReadInspection {
             captured: self,
             lock,
+            exclusive,
         };
         inspection.validate(g)?;
         Ok(inspection)
@@ -693,13 +715,18 @@ impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
         self.capture_target(slot.name(), g)
     }
 }
-/// Selected process-only retained shared-lock inspection. No conversion into
+/// Selected process-only retained shared or exclusive read-only inspection. No conversion into
 /// a FixtureRoot, Fence, RootWitness, existing synchronized member, or
 /// production provider.
+/// ```compile_fail
+/// use samueldb_platform::{FixtureReadInspection, Fence};
+/// fn cannot_write<'c,'r,'p>(r: FixtureReadInspection<'c,'r,'p>) -> Fence<'r,'p> { r }
+/// ```
 #[cfg(feature = "d1c-process-crash-verify")]
 pub struct FixtureReadInspection<'c, 'r, 'p> {
     captured: &'c CapturedFixtureRead<'r, 'p>,
     lock: File,
+    exclusive: bool,
 }
 /// Charged read-only member on the original captured root. Deliberately
 /// distinct from ExistingMember (which claims newly established sync).
@@ -727,6 +754,18 @@ impl FixtureReadMember<'_, '_, '_, '_> {
 }
 #[cfg(feature = "d1c-process-crash-verify")]
 impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
+    /// Indicates exclusively acquired original anchor read-only custody,
+    /// not semantic authorization or a writer token.
+    pub fn is_exclusive_observation(&self) -> bool {
+        self.exclusive
+    }
+    /// Consume actual read-only inspection after its owner has independently
+    /// disposed dependent members. Check exact captured namespace and unlock.
+    pub fn release_read_checked(self, g: &mut RequestGrant<'_>) -> Result<()> {
+        let validation = self.validate(g);
+        let unlock = self.lock.unlock().map_err(io);
+        validation.and(unlock)
+    }
     /// Compare only the explicitly captured synthetic fixture provider label.
     /// This does not certify a media/provider tuple or writable authority.
     pub fn fixture_provider_matches(&self, expected_provider: [u8; 16]) -> bool {
@@ -908,6 +947,71 @@ impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
         } else {
             self.recheck_absent(name, g)
         }
+    }
+    /// Recheck exactly the supplied original captured present/absent roster
+    /// under this actual read-only custody. All fixed layout directories and
+    /// the lock are counted; no discovered extra names or aliases qualify.
+    pub fn recheck_exact_captured_roster<'a>(
+        &self,
+        targets: &[&FixtureReadTarget<'c, 'r, 'p, 'a>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate(g)?;
+        let mut keys = g.try_retained_vector(units(targets.len())?)?;
+        let plan = (|| {
+            let mut counts = [4u64, 0, 0, 0];
+            for target in targets {
+                if !core::ptr::eq(self.captured, target.captured) || !target.name.same_ledger(g) {
+                    return Err(denied());
+                }
+                let name = target.name()?;
+                g.consume_work(1)?;
+                if target.present() {
+                    counts[name.parent().index()] = counts[name.parent().index()]
+                        .checked_add(1)
+                        .ok_or_else(overflow)?;
+                }
+                keys.try_push_owned(name).map_err(|_| overflow())?;
+            }
+            authority_sort_names(keys.as_mut_slice(), g)?;
+            for pair in keys.as_slice().windows(2) {
+                if authority_name_order(pair[0], pair[1], g)? != core::cmp::Ordering::Less {
+                    return Err(denied());
+                }
+            }
+            Ok(counts)
+        })();
+        keys.release_checked()?;
+        let counts = plan?;
+        for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+            path_call(
+                self.captured.parent.path,
+                Parent::Root,
+                Some("store"),
+                g,
+                |root, g| {
+                    path_call(root, role, None, g, |p, g| {
+                        let mut count = 0u64;
+                        for entry in fs::read_dir(p).map_err(io)? {
+                            g.consume_work(1)?;
+                            entry.map_err(io)?;
+                            count = count.checked_add(1).ok_or_else(overflow)?;
+                            if count > counts[role.index()] {
+                                return Err(denied());
+                            }
+                        }
+                        if count != counts[role.index()] {
+                            return Err(denied());
+                        }
+                        Ok(())
+                    })
+                },
+            )?;
+        }
+        for target in targets {
+            self.recheck_target(target, g)?;
+        }
+        self.validate(g)
     }
     /// Compare the exact originally captured WAL object against the old
     /// writer's inert witness. New read-only custody does not share its
@@ -4809,7 +4913,10 @@ struct AuthorityCutMember {
 // Checked temporary name index for exact closed-roster uniqueness. Use an
 // explicit fallible heapsort: no implicit allocator and no unaccounted
 // comparator work or fallible comparator hidden inside std sorting.
-#[cfg(feature = "relocation-authority-fixture")]
+#[cfg(any(
+    feature = "relocation-authority-fixture",
+    feature = "d1c-process-crash-verify"
+))]
 fn authority_name_order(
     left: Name<'_>,
     right: Name<'_>,
@@ -4823,7 +4930,10 @@ fn authority_name_order(
     g.consume_work(units(left.as_str().len().min(right.as_str().len()))?)?;
     Ok(left.as_str().as_bytes().cmp(right.as_str().as_bytes()))
 }
-#[cfg(feature = "relocation-authority-fixture")]
+#[cfg(any(
+    feature = "relocation-authority-fixture",
+    feature = "d1c-process-crash-verify"
+))]
 fn authority_sift_names(
     keys: &mut [Name<'_>],
     mut root: usize,
@@ -4850,7 +4960,10 @@ fn authority_sift_names(
     }
     Ok(())
 }
-#[cfg(feature = "relocation-authority-fixture")]
+#[cfg(any(
+    feature = "relocation-authority-fixture",
+    feature = "d1c-process-crash-verify"
+))]
 fn authority_sort_names(keys: &mut [Name<'_>], g: &mut RequestGrant<'_>) -> Result<()> {
     let length = keys.len();
     for root in (0..length / 2).rev() {
@@ -7790,6 +7903,209 @@ mod tests {
             owner.release_checked().unwrap();
             assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
         }
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    fn selected_read_only_exact_roster_and_exclusive_observation() {
+        let parent = TestPath::new();
+        let bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let foreign_ledger = ResourceLedger::new(bound);
+        let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut owner).unwrap();
+        let store_path = parent.0.join("store");
+        let mut root = FixtureRoot::provision(&store_path, scope(), &mut owner).unwrap();
+        let mut fence = root.acquire(&mut owner).unwrap();
+        let manifest_name = Name::immutable(Parent::Manifests, "manifest0").unwrap();
+        let wal_name = Name::immutable(Parent::Wal, "wal0").unwrap();
+        fence
+            .create_immutable(Name::store_meta(), b"meta", &mut owner)
+            .unwrap();
+        fence
+            .create_immutable(Slot::A.name(), b"current", &mut owner)
+            .unwrap();
+        fence
+            .create_immutable(manifest_name, b"manifest", &mut owner)
+            .unwrap();
+        let active = fence
+            .create_active_wal(wal_name, b"wal bytes", &mut owner)
+            .unwrap();
+        let wal_witness = active.witness();
+        let captured = read_parent.capture_live(&mut owner).unwrap();
+        let meta = captured
+            .capture_target(Name::store_meta(), &mut owner)
+            .unwrap();
+        let a = captured.capture_slot(Slot::A, &mut owner).unwrap();
+        let b = captured.capture_slot(Slot::B, &mut owner).unwrap();
+        let manifest = captured.capture_target(manifest_name, &mut owner).unwrap();
+        let wal = captured.capture_target(wal_name, &mut owner).unwrap();
+        let roster = [&wal, &meta, &manifest, &b, &a];
+        assert!(captured.acquire_exclusive_observation(&mut owner).is_err());
+        drop(active);
+        let original = fence.root_witness();
+        fence.release_read_checked(original, &mut owner).unwrap();
+        let shared = captured.acquire_read(&mut owner).unwrap();
+        assert!(!shared.is_exclusive_observation());
+        shared
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .unwrap();
+        assert!(shared
+            .recheck_exact_captured_roster(&roster[..4], &mut owner)
+            .is_err());
+        let duplicate = [&wal, &meta, &manifest, &b, &a, &b];
+        assert!(shared
+            .recheck_exact_captured_roster(&duplicate, &mut owner)
+            .is_err());
+        assert!(shared
+            .recheck_exact_captured_roster(&roster, &mut foreign)
+            .is_err());
+        assert!(captured.acquire_exclusive_observation(&mut owner).is_err());
+        let extra = store_path.join("data/extra");
+        fs::write(&extra, b"extra").unwrap();
+        assert!(shared
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .is_err());
+        fs::remove_file(extra).unwrap();
+        shared
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .unwrap();
+        let another = captured.acquire_read(&mut owner).unwrap();
+        shared.release_read_checked(&mut owner).unwrap();
+        assert!(captured.acquire_exclusive_observation(&mut owner).is_err());
+        another.release_read_checked(&mut owner).unwrap();
+        let exclusive = captured.acquire_exclusive_observation(&mut owner).unwrap();
+        assert!(exclusive.is_exclusive_observation());
+        assert!(captured.acquire_read(&mut owner).is_err());
+        assert!(root.acquire(&mut owner).is_err());
+        exclusive
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .unwrap();
+        exclusive
+            .matches_prior_wal(&wal, wal_witness, &mut owner)
+            .unwrap();
+        let actual = exclusive.read_captured(&wal, &mut owner).unwrap().unwrap();
+        assert_eq!(actual.bytes(), b"wal bytes");
+        let wal_path = store_path.join("wal/wal0");
+        fs::write(&wal_path, b"bad bytes").unwrap();
+        assert!(exclusive.recheck(&actual, &mut owner).is_err());
+        fs::write(&wal_path, b"wal bytes").unwrap();
+        let alias = store_path.join("wal/alias");
+        fs::hard_link(&wal_path, &alias).unwrap();
+        assert!(exclusive
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .is_err());
+        fs::remove_file(alias).unwrap();
+        exclusive
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .unwrap();
+        actual.release_checked().unwrap();
+        exclusive.release_read_checked(&mut owner).unwrap();
+        let reopened = captured.acquire_exclusive_observation(&mut owner).unwrap();
+        reopened
+            .recheck_exact_captured_roster(&roster, &mut owner)
+            .unwrap();
+        reopened.release_read_checked(&mut owner).unwrap();
+        for target in [meta, a, b, manifest, wal] {
+            target.release_checked().unwrap();
+        }
+        owner.release_checked().unwrap();
+        foreign.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "private subprocess entry; actual original anchor lock contender or abrupt process exit"]
+    fn selected_read_only_exclusive_child() {
+        let path = std::env::var_os("SDB_EXCLUSIVE_TEST_ROOT").unwrap();
+        let mode = std::env::var("SDB_EXCLUSIVE_TEST_MODE").unwrap();
+        let path = Path::new(&path);
+        let (anchor, _) = checked_file(&path.join("lock"), false).unwrap();
+        if mode == "busy" {
+            assert!(lock(&anchor).is_err());
+            std::process::exit(79);
+        }
+        lock(&anchor).unwrap();
+        if mode == "replace" {
+            let member = path.join("wal/wal0");
+            let exact = fs::read(&member).unwrap();
+            fs::remove_file(&member).unwrap();
+            fs::write(&member, exact).unwrap();
+            fs::set_permissions(&member, fs::Permissions::from_mode(0o600)).unwrap();
+        }
+        std::process::exit(78);
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "actual serial read-only exclusive process controller"]
+    fn selected_read_only_exclusive_real_process_restart_and_refusal() {
+        let parent = TestPath::new();
+        let bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+        let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut g).unwrap();
+        let path = parent.0.join("store");
+        let mut root = FixtureRoot::provision(&path, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "wal0").unwrap();
+        let active = fence.create_active_wal(name, b"original", &mut g).unwrap();
+        let old = active.witness();
+        let captured = read_parent.capture_live(&mut g).unwrap();
+        let target = captured.capture_target(name, &mut g).unwrap();
+        let absent = captured.capture_slot(Slot::B, &mut g).unwrap();
+        let roster = [&target, &absent];
+        let child = |mode: &str| {
+            std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::selected_read_only_exclusive_child",
+                ])
+                .env("SDB_EXCLUSIVE_TEST_ROOT", &path)
+                .env("SDB_EXCLUSIVE_TEST_MODE", mode)
+                .status()
+                .unwrap()
+                .code()
+        };
+        assert_eq!(child("busy"), Some(79));
+        drop(active);
+        let prior = fence.root_witness();
+        fence.release_read_checked(prior, &mut g).unwrap();
+        let shared = captured.acquire_read(&mut g).unwrap();
+        shared
+            .recheck_exact_captured_roster(&roster, &mut g)
+            .unwrap();
+        assert_eq!(child("busy"), Some(79));
+        shared.release_read_checked(&mut g).unwrap();
+        assert_eq!(child("exit"), Some(78));
+        let exclusive = captured.acquire_exclusive_observation(&mut g).unwrap();
+        exclusive
+            .recheck_exact_captured_roster(&roster, &mut g)
+            .unwrap();
+        exclusive.matches_prior_wal(&target, old, &mut g).unwrap();
+        assert_eq!(child("busy"), Some(79));
+        exclusive.release_read_checked(&mut g).unwrap();
+        assert_eq!(child("replace"), Some(78));
+        let exclusive = captured.acquire_exclusive_observation(&mut g).unwrap();
+        assert!(exclusive
+            .recheck_exact_captured_roster(&roster, &mut g)
+            .is_err());
+        assert!(exclusive.matches_prior_wal(&target, old, &mut g).is_err());
+        exclusive.release_read_checked(&mut g).unwrap();
+        target.release_checked().unwrap();
+        absent.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 
     #[cfg(feature = "d1c-process-crash-verify")]

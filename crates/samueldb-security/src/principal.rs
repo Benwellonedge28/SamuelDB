@@ -310,3 +310,106 @@ impl<'a> DurablePrincipal<'_, 'a, '_> {
         self.policy.current()
     }
 }
+
+/// Selected owner-bound private settlement authority. This is neither a
+/// portable credential nor a public result. It binds to the exact original
+/// actual Core open, original ordinary owner's current status, separately
+/// provisioned private authorization, and original Registry root/incarnation.
+/// ```compile_fail
+/// use samueldb_security::BoundPrivateSettlementPolicy;
+/// fn forge<'h,'a,'s,'v>() -> BoundPrivateSettlementPolicy<'h,'a,'s,'v> {
+///     BoundPrivateSettlementPolicy { identity: todo!(), provider: todo!(), generation: todo!(), original_policy: todo!(), private_policy: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct BoundPrivateSettlementPolicy<'h, 'a, 's, 'v> {
+    identity: InstanceIdentity<'h, 'a>,
+    provider: [u8; 32],
+    generation: u64,
+    original_policy: &'s crate::DurablePolicy<'s>,
+    private_policy: &'v crate::PrivateSettlementPolicy<'v>,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'h, 'a, 's> DurablePrincipal<'h, 'a, 's> {
+    /// Independently reviewed explicit private policy is mandatory. Bind it
+    /// once during the selected original Core settlement invocation, using
+    /// the actual principal originally captured at open. No source/ordinary
+    /// permission or raw copied identity can perform this binding.
+    pub fn bind_private_settlement<'v>(
+        &self,
+        policy: &'v crate::PrivateSettlementPolicy<'v>,
+        permit: &samueldb_core::PrivateSettlementPermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivateSettlementScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<BoundPrivateSettlementPolicy<'h, 'a, 's, 'v>> {
+        self.policy.current()?;
+        policy.current()?;
+        let id = permit.identity();
+        if !permit.same_ledger(grant)
+            || !self.identity.same_instance(id.instance())
+            || self.provider != id.provider()
+            || self.generation != id.generation()
+            || self.policy.scope() != permit.original().scope()
+            || self.policy.store() != id.store_id()
+            || observed.successor_generation == id.generation()
+        {
+            return Err(denied());
+        }
+        let identity = id.instance().project_to_host(host)?;
+        let bound = BoundPrivateSettlementPolicy {
+            identity,
+            provider: self.provider,
+            generation: self.generation,
+            original_policy: self.policy,
+            private_policy: policy,
+        };
+        bound.authorize_handoff(permit, observed, grant)?;
+        policy.bind_once()?;
+        self.policy.current()?;
+        permit.validate_current()?;
+        Ok(bound)
+    }
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'a> BoundPrivateSettlementPolicy<'_, 'a, '_, '_> {
+    /// Re-evaluate live policy during exact selected owner callback, including
+    /// original scope/operation, nonreused settlement ID, independent successor
+    /// identity and complete plan/preimage bytes. This check is not durable
+    /// settlement, physical exclusion or successor admission. The static owner
+    /// must supply the correctly observed actual current policy scope, never
+    /// reconstruct authority by copying untrusted request metadata. Repeat at
+    /// each designated selected owner boundary; no portable permit is minted.
+    pub fn authorize_handoff(
+        &self,
+        permit: &samueldb_core::PrivateSettlementPermit<'_, 'a>,
+        observed: crate::PrivateSettlementScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.original_policy.current()?;
+        permit.validate_current()?;
+        let id = permit.identity();
+        if !permit.same_ledger(grant)
+            || !self.identity.same_instance(id.instance())
+            || self.provider != id.provider()
+            || self.generation != id.generation()
+            || self.original_policy.store() != id.store_id()
+            || self.original_policy.scope() != permit.original().scope()
+            || self.original_policy.principal() != observed.principal
+            || observed.original != permit.original()
+            || observed.settlement_id != permit.settlement_id()
+            || observed.successor_owner != permit.successor_provider()
+            || observed.successor_generation != permit.successor_generation()
+        {
+            return Err(denied());
+        }
+        grant.check_input_bytes(crate::units(permit.basis().len())?)?;
+        grant.consume_work(crate::units(permit.basis().len())?)?;
+        if observed.plan != permit.basis() {
+            return Err(denied());
+        }
+        self.private_policy.check_scope(observed, grant)?;
+        self.original_policy.current()?;
+        permit.validate_current()
+    }
+}

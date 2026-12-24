@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 private-staging-retirement-fixture = ["d1c-id1"]
+private-staging-settlement-fixture = ["private-staging-retirement-fixture", "samueldb-registry/private-staging-settlement-fixture", "samueldb-resource/private-disposal-fixture"]
 relocation-authority-fixture = ["d1c-id1", "samueldb-registry/relocation-fixture"]
 default = []
 d1c-id1 = ["dep:samueldb-error", "dep:samueldb-resource", "dep:samueldb-registry", "samueldb-error/d1c-id1", "samueldb-resource/d1c-id1", "samueldb-registry/d1c-id1"]

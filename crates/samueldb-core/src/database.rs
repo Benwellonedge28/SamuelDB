@@ -2854,10 +2854,387 @@ impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, '
         let settled = owned.release_checked();
         db.gate.end_private_stage_resolution(
             self.child,
-            result.as_ref().is_ok_and(|v| v.outcome.is_ok()) && settled.is_ok(),
+            if settled.is_ok() {
+                result
+                    .as_ref()
+                    .ok()
+                    .and_then(PrivateStageResolution::private_commit_coordinates)
+            } else {
+                None
+            },
         )?;
         settled?;
         result
+    }
+}
+
+/// Exact selected original, terminal and reviewed successor settlement preimage.
+/// No public ordinary attempt, receipt, lease or successor writer token.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateSettlementPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    terminal: PrivateStageCommitCoordinates,
+    child: ChildId,
+    settlement: [u8; 16],
+    successor_provider: [u8; 32],
+    successor_generation: u64,
+    basis: &'p [u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    gate: &'p Gate<'a>,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'p, 'a> PrivateSettlementPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn terminal(&self) -> PrivateStageCommitCoordinates {
+        self.terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        self.child.sequence
+    }
+    pub const fn successor_provider(&self) -> [u8; 32] {
+        self.successor_provider
+    }
+    pub const fn successor_generation(&self) -> u64 {
+        self.successor_generation
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.gate
+            .validate_private_settlement(self.child, self.settlement, self.terminal)
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+}
+
+/// Exact private owner observation after actual original physical/logical
+/// custody disposal. The selected static owner must establish all independent
+/// proofs; ordinary callback success or a diagnostic replay cannot substitute.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateSettlementObservation<'p, 'a> {
+    permit: &'p PrivateSettlementPermit<'p, 'a>,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'p, 'a> PrivateSettlementObservation<'p, 'a> {
+    pub fn from_owner(
+        permit: &'p PrivateSettlementPermit<'p, 'a>,
+        original: OriginalOperation<'_>,
+        terminal: PrivateStageCommitCoordinates,
+    ) -> Result<Self> {
+        if original != permit.original || terminal != permit.terminal {
+            return Err(denied());
+        }
+        permit.validate_current()?;
+        Ok(Self { permit })
+    }
+}
+
+/// Explicit selected static owner. First callback is read-only inspection of
+/// genuine current physical, typed replay, exact full plan and Security basis;
+/// second consumes owner dependencies exactly once after irreversible S1;
+/// third repeats current independent authorization before Registry S4.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub trait PrivateSettlementPort<'a, E>: PrivateStagingRetirementPort<'a> {
+    fn verify_private_settlement(
+        &self,
+        permit: &PrivateSettlementPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+    fn dispose_private_dependencies<'p>(
+        &self,
+        permit: &'p PrivateSettlementPermit<'p, 'a>,
+        instance: &Self::InstanceToken,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateSettlementObservation<'p, 'a>>;
+    fn recheck_private_settlement_authorization(
+        &self,
+        permit: &PrivateSettlementPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+}
+
+/// Local private claim-transfer observation, not a serving Registry port.
+#[cfg(feature = "private-staging-settlement-fixture")]
+#[must_use]
+pub struct PrivateSettlement {
+    successor: u64,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl PrivateSettlement {
+    pub const fn successor_ordinal(&self) -> u64 {
+        self.successor
+    }
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    pub fn private_settlement_id(&self) -> [u8; 16] {
+        let mut id = [0; 16];
+        id[..8].copy_from_slice(&self.database.identity.incarnation().to_be_bytes());
+        id[8..].copy_from_slice(&self.child.sequence.to_be_bytes());
+        id
+    }
+
+    /// Deterministic local record preimage. No public wire format. The static
+    /// owner separately validates the exact complete evidence basis.
+    pub fn private_settlement_record<Q>(
+        &self,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        terminal: PrivateStageCommitCoordinates,
+        basis: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<samueldb_resource::ChargedBuffer<'a, Vec<u8>>> {
+        use samueldb_resource::ChargedBuffer;
+        let original = self.original;
+        let kind = original.kind().as_bytes();
+        let key = original.key();
+        let scope = original.scope();
+        let kind_len = u64::try_from(kind.len()).map_err(|_| denied())?;
+        let key_len = u64::try_from(key.len()).map_err(|_| denied())?;
+        let basis_len = u64::try_from(basis.len()).map_err(|_| denied())?;
+        let incarnation = self.database.identity.incarnation().to_be_bytes();
+        let generation = self.database.identity.generation().to_be_bytes();
+        let old_provider = self.database.identity.provider();
+        let new_provider = successor.descriptor().provider_qualification();
+        let new_generation = successor.generation().to_be_bytes();
+        let store = original.store_id().bytes();
+        let tenant = scope.tenant();
+        let client = scope.client();
+        let scope_rev = scope.scope_revision().to_be_bytes();
+        let window = original.window().to_be_bytes();
+        let digest = original.digest();
+        let position = terminal.position.to_be_bytes();
+        let wal_object = terminal.wal_object.to_be_bytes();
+        let ordinal = terminal.wal_ordinal.to_be_bytes();
+        let settlement = self.private_settlement_id();
+        let kind_len = kind_len.to_be_bytes();
+        let key_len = key_len.to_be_bytes();
+        let basis_len = basis_len.to_be_bytes();
+        let parts: &[&[u8]] = &[
+            &settlement,
+            &incarnation,
+            &generation,
+            &old_provider,
+            &new_provider,
+            &new_generation,
+            &store,
+            &tenant,
+            &client,
+            &scope_rev,
+            &window,
+            &kind_len,
+            kind,
+            &key_len,
+            key,
+            &digest,
+            &terminal.transaction,
+            &terminal.object,
+            &position,
+            &terminal.wal_writer,
+            &wal_object,
+            &ordinal,
+            &basis_len,
+            basis,
+        ];
+        let count = parts
+            .iter()
+            .try_fold(0_u64, |total, bytes| {
+                total.checked_add(u64::try_from(bytes.len()).ok()?)
+            })
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(count)?;
+        grant.consume_work(count)?;
+        let mut exact: ChargedBuffer<'a, Vec<u8>> = grant.try_retained_vector(count)?;
+        for part in parts {
+            for &byte in *part {
+                exact.try_push(byte)?;
+            }
+        }
+        Ok(exact)
+    }
+
+    /// Same original outcome after a lost local reply, using the exact
+    /// original live Core and Registry roots and complete retained record.
+    /// Never invokes owner callbacks or reconstructs a serving port.
+    pub fn resolve_private_settlement(
+        &self,
+        settlement: [u8; 16],
+        exact: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<u64> {
+        if settlement != self.private_settlement_id() {
+            return Err(denied());
+        }
+        self.database
+            .with_port(|p| p.resolve_private_handoff(settlement, exact, grant))
+            .and_then(|ordinal| {
+                let n = u64::try_from(exact.len()).map_err(|_| denied())?;
+                grant.consume_work(n)?;
+                self.database
+                    .gate
+                    .verify_settled_record(self.child, settlement, exact)?;
+                Ok(ordinal)
+            })
+    }
+
+    /// S1–S4 actual local private settlement. Selection is irreversible;
+    /// any failure after S1 holds the exact original owner/claim. The
+    /// separately reviewed active successor is only a reserved nonserving
+    /// local claim. No ordinary or private successor writer admission.
+    pub fn settle_private_stage<E, Q>(
+        &self,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        basis: &[u8],
+        evidence: &mut E,
+        successor_grant: RequestGrant<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateSettlement>
+    where
+        P: PrivateSettlementPort<'a, E>,
+    {
+        use samueldb_resource::PrivateDisposalEscrow;
+        let db = self.database;
+        if basis.is_empty()
+            || !db.same_ledger(grant)?
+            || !db.same_ledger(&successor_grant)?
+            || !grant.held().fits(db.context.ceiling)
+            || !successor_grant.held().fits(db.context.ceiling)
+        {
+            return Err(denied());
+        }
+        let (terminal, child_identity) = db.gate.private_settlement_basis(self.child)?;
+        let lease_identity = db.with_port(QualifiedPort::private_lease_identity)?;
+        let owner = db.adapter_cleanup()?;
+        let settlement = self.private_settlement_id();
+        let exact = self.private_settlement_record(successor, terminal, basis, grant)?;
+        // A second retained independent exact copy is used only for local
+        // comparison while the original Registry record owns the first.
+        let count = u64::try_from(exact.as_slice().len()).map_err(|_| denied())?;
+        grant.consume_work(count)?;
+        let mut compare = grant.try_retained_vector(count)?;
+        let mut original_record = grant.try_retained_vector(count)?;
+        grant.consume_work(count)?;
+        for &byte in exact.as_slice() {
+            compare.try_push(byte)?;
+            original_record.try_push(byte)?;
+        }
+        let mut child_escrow = PrivateDisposalEscrow::prepare(grant, child_identity)?;
+        let mut lease_escrow = match PrivateDisposalEscrow::prepare(grant, lease_identity) {
+            Ok(v) => v,
+            Err(e) => {
+                child_escrow.cancel_before_binding()?;
+                return Err(e);
+            }
+        };
+        let child_expectation = child_escrow.expectation();
+        let prepared = db.with_port(|p| {
+            p.prepare_private_handoff(
+                successor,
+                settlement,
+                exact,
+                successor_grant,
+                lease_escrow.expectation(),
+                child_expectation,
+            )
+        });
+        let prepared = match prepared {
+            Ok(v) => v,
+            Err(e) => {
+                child_escrow.cancel_before_binding()?;
+                lease_escrow.cancel_before_binding()?;
+                return Err(e);
+            }
+        };
+        let attempt = grant.split_attempt(grant.held());
+        let (mut owned, lineage) = match attempt {
+            Ok(v) => v,
+            Err(e) => {
+                child_escrow.cancel_before_binding()?;
+                lease_escrow.cancel_before_binding()?;
+                return Err(e);
+            }
+        };
+        let permit = PrivateSettlementPermit {
+            identity: db.identity.project_same_instance(),
+            original: self.original,
+            terminal,
+            child: self.child,
+            settlement,
+            successor_provider: successor.descriptor().provider_qualification(),
+            successor_generation: successor.generation(),
+            basis,
+            lineage,
+            gate: &db.gate,
+        };
+        let preflight =
+            owner.verify_private_settlement(&permit, &db.instance, evidence, &mut owned);
+        if let Err(e) = preflight {
+            child_escrow.cancel_before_binding()?;
+            lease_escrow.cancel_before_binding()?;
+            owned.release_checked()?;
+            return Err(e);
+        }
+        if let Err(e) = db.gate.reserve_private_settlement(
+            self.child,
+            settlement,
+            terminal,
+            original_record,
+            child_expectation,
+        ) {
+            child_escrow.cancel_before_binding()?;
+            lease_escrow.cancel_before_binding()?;
+            owned.release_checked()?;
+            return Err(e);
+        }
+        // All errors after this point conservatively retain original claims.
+        let handoff = db.with_port(|p| p.select_private_handoff(prepared))?;
+        let observed =
+            owner.dispose_private_dependencies(&permit, &db.instance, evidence, &mut owned)?;
+        if !core::ptr::eq(observed.permit, &permit) {
+            return Err(denied());
+        }
+        permit.validate_current()?;
+        let child = db.gate.take_private_child(self.child, settlement)?;
+        if let Err(mut unresolved) = child_escrow.bind(child) {
+            unresolved.retain_unresolved();
+            return Err(denied());
+        }
+        let child_receipt = child_escrow.settle()?;
+        db.gate
+            .attest_private_child(self.child, settlement, &child_receipt)?;
+        let lease = handoff.take_old_lease(&child_receipt)?;
+        if let Err(mut unresolved) = lease_escrow.bind(lease) {
+            unresolved.retain_unresolved();
+            return Err(denied());
+        }
+        let lease_receipt = lease_escrow.settle()?;
+        handoff.attest_old_lease_settled(&lease_receipt)?;
+        owner.recheck_private_settlement_authorization(
+            &permit,
+            &db.instance,
+            evidence,
+            &mut owned,
+        )?;
+        owned.release_checked()?;
+        let successor = handoff.transfer(compare.as_slice())?;
+        compare.release_checked()?;
+        Ok(PrivateSettlement { successor })
     }
 }
 
@@ -3336,6 +3713,8 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         match observation {
             Ok(DurableDisposition::DecidedUnpublished) => {
                 let child = self.gate.private_staging_child()?;
+                #[cfg(feature = "private-staging-settlement-fixture")]
+                self.with_port(|p| p.mark_private_staging_original(child.sequence))?;
                 Ok(PrivateStagingInspection {
                     database: self,
                     original,

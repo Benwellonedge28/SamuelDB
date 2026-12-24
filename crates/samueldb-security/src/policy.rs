@@ -1239,3 +1239,308 @@ mod restore_scope_tests {
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }
+
+/// Inert exact independently reviewed private import policy scope. Complete
+/// original and proposed operation identities remain borrowed, canonical plan
+/// bytes are compared in full; Security neither derives nor executes them.
+#[cfg(feature = "private-staging-settlement-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivateSettlementScope<'s> {
+    pub source_store: samueldb_core::database_id::StoreId,
+    pub original: samueldb_core::context::OriginalOperation<'s>,
+    pub import_id: [u8; 16],
+    pub settlement_id: [u8; 16],
+    pub successor: samueldb_core::context::OriginalOperation<'s>,
+    pub successor_owner: [u8; 32],
+    pub successor_generation: u64,
+    pub plan: &'s [u8],
+    pub plan_digest: [u8; 32],
+    pub principal: [u8; 16],
+    pub policy_revision: u64,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl PrivateSettlementScope<'_> {
+    fn validate(&self, g: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        let lengths = [
+            self.original.kind().len(),
+            self.original.key().len(),
+            self.successor.kind().len(),
+            self.successor.key().len(),
+            self.plan.len(),
+        ];
+        let n = lengths.into_iter().try_fold(0u64, |total, len| {
+            total.checked_add(crate::units(len)?).ok_or_else(denied)
+        })?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n.checked_add(1).ok_or_else(denied)?)?;
+        if self.source_store == self.original.store_id()
+            || self.original.store_id() != self.successor.store_id()
+            || self.original.scope() != self.successor.scope()
+            || (self.original.window() == self.successor.window()
+                && self.original.kind() == self.successor.kind()
+                && self.original.key() == self.successor.key())
+            || self.original.digest() == [0; 32]
+            || self.successor.digest() == [0; 32]
+            || self.import_id == [0; 16]
+            || self.settlement_id == [0; 16]
+            || self.successor_owner == [0; 32]
+            || self.plan.is_empty()
+            || self.plan_digest == [0; 32]
+            || self.principal == [0; 16]
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+
+/// Owner-provisioned selected policy with independent one-way revocation.
+/// Construction gives metadata only: a real current original Core invocation
+/// and its exact original principal binding are additionally mandatory.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateSettlementPolicy<'s> {
+    scope: PrivateSettlementScope<'s>,
+    rights: crate::PrivateSettlementRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'s> PrivateSettlementPolicy<'s> {
+    pub fn new(
+        scope: PrivateSettlementScope<'s>,
+        rights: crate::PrivateSettlementRights,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(grant)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
+    pub(crate) fn current(&self) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire) || !self.rights.permits_handoff()
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current()?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current()
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivateSettlementScope<'_>,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current()?;
+        observed.validate(grant)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current()
+    }
+}
+
+#[cfg(all(test, feature = "private-staging-settlement-fixture"))]
+mod private_settlement_policy_tests {
+    use super::*;
+    use crate::PrivateSettlementRights;
+    use samueldb_core::{
+        context::{DurableScope, OriginalOperation},
+        database_id::StoreId,
+    };
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    fn scope() -> PrivateSettlementScope<'static> {
+        let store = StoreId::new([1; 16]).unwrap();
+        let scope = DurableScope::new([2; 16], [3; 16], 4).unwrap();
+        PrivateSettlementScope {
+            source_store: StoreId::new([7; 16]).unwrap(),
+            original: OriginalOperation::new(store, scope, 1, "d1c.create", b"old", [5; 32])
+                .unwrap(),
+            import_id: [6; 16],
+            settlement_id: [8; 16],
+            successor: OriginalOperation::new(store, scope, 2, "d1c.row", b"new", [9; 32]).unwrap(),
+            successor_owner: [10; 32],
+            successor_generation: 2,
+            plan: b"complete plan and preimage",
+            plan_digest: [11; 32],
+            principal: [12; 16],
+            policy_revision: 4,
+        }
+    }
+    fn limit(n: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::InputBytes, n)
+            .with(Dimension::WorkUnits, n)
+    }
+    #[test]
+    fn private_authorization_requires_both_explicit_rights_and_one_binding() {
+        let l = ResourceLedger::new(limit(10000));
+        let mut g = l.admit(Estimate::known(limit(10000))).unwrap();
+        for (s, n) in [(false, false), (true, false), (false, true), (true, true)] {
+            let p =
+                PrivateSettlementPolicy::new(scope(), PrivateSettlementRights::new(s, n), &mut g)
+                    .unwrap();
+            assert_eq!(p.check_scope(scope(), &mut g).is_ok(), s && n);
+            assert_eq!(p.bind_once().is_ok(), s && n);
+            assert!(p.bind_once().is_err());
+            p.revoke();
+            assert!(p.check_scope(scope(), &mut g).is_err());
+        }
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn exact_scope_refuses_foreign_changed_stale_or_replayed_labels() {
+        let l = ResourceLedger::new(limit(10000));
+        let mut g = l.admit(Estimate::known(limit(10000))).unwrap();
+        let s = scope();
+        let p = PrivateSettlementPolicy::new(s, PrivateSettlementRights::new(true, true), &mut g)
+            .unwrap();
+        for bad in [
+            PrivateSettlementScope {
+                source_store: StoreId::new([13; 16]).unwrap(),
+                ..s
+            },
+            PrivateSettlementScope {
+                import_id: [13; 16],
+                ..s
+            },
+            PrivateSettlementScope {
+                settlement_id: [13; 16],
+                ..s
+            },
+            PrivateSettlementScope {
+                principal: [13; 16],
+                ..s
+            },
+            PrivateSettlementScope {
+                policy_revision: 3,
+                ..s
+            },
+            PrivateSettlementScope {
+                successor_owner: [13; 32],
+                ..s
+            },
+            PrivateSettlementScope {
+                successor_generation: 3,
+                ..s
+            },
+            PrivateSettlementScope {
+                plan: b"complete plan and PREIMAGE",
+                ..s
+            },
+            PrivateSettlementScope {
+                plan_digest: [13; 32],
+                ..s
+            },
+            PrivateSettlementScope {
+                original: OriginalOperation::new(
+                    s.original.store_id(),
+                    s.original.scope(),
+                    1,
+                    "d1c.create",
+                    b"OLD",
+                    s.original.digest(),
+                )
+                .unwrap(),
+                ..s
+            },
+            PrivateSettlementScope {
+                successor: OriginalOperation::new(
+                    s.original.store_id(),
+                    s.original.scope(),
+                    2,
+                    "d1c.row",
+                    b"new",
+                    [13; 32],
+                )
+                .unwrap(),
+                ..s
+            },
+            PrivateSettlementScope {
+                original: OriginalOperation::new(
+                    s.original.store_id(),
+                    DurableScope::new([2; 16], [3; 16], 3).unwrap(),
+                    1,
+                    "d1c.create",
+                    b"old",
+                    s.original.digest(),
+                )
+                .unwrap(),
+                ..s
+            },
+        ] {
+            assert!(p.check_scope(bad, &mut g).is_err());
+        }
+        assert!(p.check_scope(s, &mut g).is_ok());
+        p.revoke();
+        assert!(p.check_scope(s, &mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn no_source_identity_alias_or_retry_of_original_and_work_refusal() {
+        let l = ResourceLedger::new(limit(10000));
+        let mut g = l.admit(Estimate::known(limit(10000))).unwrap();
+        let s = scope();
+        let rights = PrivateSettlementRights::new(true, true);
+        for bad in [
+            PrivateSettlementScope {
+                source_store: s.original.store_id(),
+                ..s
+            },
+            PrivateSettlementScope {
+                settlement_id: [0; 16],
+                ..s
+            },
+            PrivateSettlementScope {
+                import_id: [0; 16],
+                ..s
+            },
+            PrivateSettlementScope { plan: b"", ..s },
+            PrivateSettlementScope {
+                plan_digest: [0; 32],
+                ..s
+            },
+            PrivateSettlementScope {
+                successor: OriginalOperation::new(
+                    s.original.store_id(),
+                    s.original.scope(),
+                    1,
+                    "d1c.create",
+                    b"old",
+                    [13; 32],
+                )
+                .unwrap(),
+                ..s
+            },
+        ] {
+            assert!(PrivateSettlementPolicy::new(bad, rights, &mut g).is_err());
+        }
+        let p = PrivateSettlementPolicy::new(s, rights, &mut g).unwrap();
+        let small = ResourceLedger::new(limit(1));
+        let mut sg = small.admit(Estimate::known(limit(1))).unwrap();
+        assert!(p.check_scope(s, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}

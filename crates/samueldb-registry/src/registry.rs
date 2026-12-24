@@ -40,6 +40,8 @@ enum LeaseState {
     Adopted,
     #[cfg(feature = "relocation-fixture")]
     Excluded,
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    PendingPrivateSuccessor,
 }
 struct LeaseRecord<'a> {
     id: u64,
@@ -49,9 +51,19 @@ struct LeaseRecord<'a> {
     store: Option<[u8; 16]>,
     #[cfg(feature = "relocation-fixture")]
     exclusion: Option<relocation::RelocationRecord>,
-    #[cfg(feature = "relocation-fixture")]
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    handoff: Option<PrivateHandoffRecord<'a>>,
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    private_original: Option<u64>,
+    #[cfg(any(
+        feature = "relocation-fixture",
+        feature = "private-staging-settlement-fixture"
+    ))]
     grant: Option<RequestGrant<'a>>,
-    #[cfg(not(feature = "relocation-fixture"))]
+    #[cfg(not(any(
+        feature = "relocation-fixture",
+        feature = "private-staging-settlement-fixture"
+    )))]
     grant: RequestGrant<'a>,
 }
 struct State<'a> {
@@ -248,9 +260,19 @@ impl<'a> Registry<'a> {
                 store: None,
                 #[cfg(feature = "relocation-fixture")]
                 exclusion: None,
-                #[cfg(feature = "relocation-fixture")]
+                #[cfg(feature = "private-staging-settlement-fixture")]
+                handoff: None,
+                #[cfg(feature = "private-staging-settlement-fixture")]
+                private_original: None,
+                #[cfg(any(
+                    feature = "relocation-fixture",
+                    feature = "private-staging-settlement-fixture"
+                ))]
                 grant: Some(grant),
-                #[cfg(not(feature = "relocation-fixture"))]
+                #[cfg(not(any(
+                    feature = "relocation-fixture",
+                    feature = "private-staging-settlement-fixture"
+                )))]
                 grant,
             });
             s.next_lease = next;
@@ -394,7 +416,11 @@ impl<'a> Registry<'a> {
 
     pub(crate) fn validate_cleanup_port<P>(&self, token: &QualifiedPort<'_, 'a, P>) -> Result<()> {
         let s = self.lock()?;
-        self.matching_record(&s, token)?;
+        let _record = self.matching_record(&s, token)?;
+        #[cfg(feature = "private-staging-settlement-fixture")]
+        if _record.handoff.is_some() {
+            return Err(unavailable());
+        }
         Ok(())
     }
 
@@ -416,6 +442,13 @@ impl<'a> Registry<'a> {
         }
         #[cfg(feature = "relocation-fixture")]
         if record.exclusion.is_some() || record.phase == LeaseState::Excluded {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "private-staging-settlement-fixture")]
+        if record.private_original.is_some()
+            || record.handoff.is_some()
+            || record.phase == LeaseState::PendingPrivateSuccessor
+        {
             return Err(unavailable());
         }
         // Adopted generation remains pinned to this exact adapter after retirement.
@@ -442,6 +475,10 @@ impl<'a> Registry<'a> {
             return Err(refusal(ErrorCode::Denied));
         }
         let record = self.matching_record(state, token)?;
+        #[cfg(feature = "private-staging-settlement-fixture")]
+        if record.private_original.is_some() || record.handoff.is_some() {
+            return Err(unavailable());
+        }
         if record.phase != LeaseState::Adopted
             || record.store != Some(plan.store.0)
             || record
@@ -492,6 +529,10 @@ impl<'a> Registry<'a> {
         let grant = {
             let mut s = self.lock()?;
             let record = self.matching_record(&s, token)?;
+            #[cfg(feature = "private-staging-settlement-fixture")]
+            if record.private_original.is_some() || record.handoff.is_some() {
+                return Err(unavailable());
+            }
             let (pending, adopted) = match record.phase {
                 LeaseState::Pending => {
                     (s.pending.checked_sub(1).ok_or_else(unavailable)?, s.adopted)
@@ -501,6 +542,8 @@ impl<'a> Registry<'a> {
                 }
                 #[cfg(feature = "relocation-fixture")]
                 LeaseState::Excluded => return Err(unavailable()),
+                #[cfg(feature = "private-staging-settlement-fixture")]
+                LeaseState::PendingPrivateSuccessor => return Err(unavailable()),
             };
             #[cfg(feature = "relocation-fixture")]
             let excluded = record.exclusion.is_some();
@@ -520,7 +563,19 @@ impl<'a> Registry<'a> {
                 }
                 grant
             };
-            #[cfg(not(feature = "relocation-fixture"))]
+            #[cfg(all(
+                not(feature = "relocation-fixture"),
+                feature = "private-staging-settlement-fixture"
+            ))]
+            let grant = slot
+                .take()
+                .ok_or_else(unavailable)?
+                .grant
+                .ok_or_else(unavailable)?;
+            #[cfg(not(any(
+                feature = "relocation-fixture",
+                feature = "private-staging-settlement-fixture"
+            )))]
             let grant = slot.take().ok_or_else(unavailable)?.grant;
             s.pending = pending;
             s.adopted = adopted;
@@ -530,6 +585,353 @@ impl<'a> Registry<'a> {
         // Move exact original ticket outside gate. A selected excluded slot
         // retains its already charged book capacity but no unsettled grant.
         Ok(ReleasedLease { grant })
+    }
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+use samueldb_resource::{
+    PrivateDisposalExpectation, PrivateDisposalIdentity, PrivateDisposalReceipt,
+};
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum PrivateHandoffState {
+    Reserved,
+    LeaseDisposal,
+    LeaseSettled,
+    Transferred,
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+struct PrivateHandoffRecord<'a> {
+    old_id: u64,
+    old_key: BindingKey,
+    successor_id: u64,
+    successor_key: BindingKey,
+    settlement: [u8; 16],
+    basis: ChargedBuffer<'a, Vec<u8>>,
+    successor_grant: Option<RequestGrant<'a>>,
+    disposal: PrivateDisposalExpectation<'a>,
+    child_disposal: PrivateDisposalExpectation<'a>,
+    state: PrivateHandoffState,
+}
+
+/// Only trusted Core prepares this local nonserving reservation. No ordinary
+/// QualifiedPort is produced by a private handoff.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateHandoffReservation<'r, 'a> {
+    root: &'r Registry<'a>,
+    old_id: u64,
+    old_key: BindingKey,
+    slot: usize,
+    successor_key: BindingKey,
+    settlement: [u8; 16],
+    basis: ChargedBuffer<'a, Vec<u8>>,
+    successor_grant: RequestGrant<'a>,
+    disposal: PrivateDisposalExpectation<'a>,
+    child_disposal: PrivateDisposalExpectation<'a>,
+}
+
+/// Exact original rooted local operation. No public adoption, lease or
+/// dispatch methods. This object is also the same-original readback witness.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateHandoff<'r, 'a> {
+    root: &'r Registry<'a>,
+    slot: usize,
+    old_id: u64,
+    successor_id: u64,
+    settlement: [u8; 16],
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'a> Registry<'a> {
+    pub(crate) fn mark_private_staging_original<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+        child: u64,
+    ) -> Result<()> {
+        let mut s = self.lock()?;
+        let r = self.matching_record(&s, token)?;
+        if child == 0
+            || r.phase != LeaseState::Adopted
+            || r.store.is_none()
+            || r.handoff.is_some()
+            || r.private_original.is_some()
+        {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "relocation-fixture")]
+        if r.exclusion.is_some() {
+            return Err(unavailable());
+        }
+        s.book.as_mut_slice()[token.slot]
+            .as_mut()
+            .ok_or_else(unavailable)?
+            .private_original = Some(child);
+        Ok(())
+    }
+
+    pub(crate) fn private_lease_identity<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+    ) -> Result<PrivateDisposalIdentity<'a>> {
+        let s = self.lock()?;
+        let r = self.matching_record(&s, token)?;
+        if r.phase != LeaseState::Adopted || r.store.is_none() || r.handoff.is_some() {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "relocation-fixture")]
+        if r.exclusion.is_some() {
+            return Err(unavailable());
+        }
+        Ok(r.grant
+            .as_ref()
+            .ok_or_else(unavailable)?
+            .private_disposal_identity())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn prepare_private_handoff<'r, P, Q>(
+        &'r self,
+        token: &QualifiedPort<'_, 'a, P>,
+        successor: &ActiveBinding<'r, 'a, Q>,
+        settlement: [u8; 16],
+        basis: ChargedBuffer<'a, Vec<u8>>,
+        successor_grant: RequestGrant<'a>,
+        disposal: PrivateDisposalExpectation<'a>,
+        child_disposal: PrivateDisposalExpectation<'a>,
+    ) -> Result<PrivateHandoffReservation<'r, 'a>> {
+        let state = self.lock()?;
+        let record = self.matching_record(&state, token)?;
+        if !core::ptr::eq(self, successor.root)
+            || successor.key.scope != token.key.scope
+            || successor.key.generation <= token.key.generation
+            || successor.key.descriptor.role() != Role::LocalDurableEnginePort
+            || state.active != Some(successor.key)
+            || record.phase != LeaseState::Adopted
+            || record.store.is_none()
+            || record.handoff.is_some()
+            || settlement[..8] != token.lease_id.to_be_bytes()
+            || !record
+                .private_original
+                .is_some_and(|child| settlement[8..] == child.to_be_bytes())
+            || basis.as_slice().is_empty()
+            || !state.book.same_ledger(&successor_grant)
+            || !basis.same_ledger(&successor_grant)
+            || !disposal.matches_original(
+                &record
+                    .grant
+                    .as_ref()
+                    .ok_or_else(unavailable)?
+                    .private_disposal_identity(),
+            )
+            || successor_grant.held().get(Dimension::RetainedBytes)
+                < Self::required_lease_retained_bytes()?
+            || state.next_lease == u64::MAX
+            || state.pending == u64::MAX
+        {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "relocation-fixture")]
+        if record.exclusion.is_some() {
+            return Err(unavailable());
+        }
+        Ok(PrivateHandoffReservation {
+            root: self,
+            old_id: token.lease_id,
+            old_key: token.key,
+            slot: token.slot,
+            successor_key: successor.key,
+            settlement,
+            basis,
+            successor_grant,
+            disposal,
+            child_disposal,
+        })
+    }
+
+    pub(crate) fn select_private_handoff<'r, P>(
+        &'r self,
+        token: &QualifiedPort<'_, 'a, P>,
+        preparation: PrivateHandoffReservation<'r, 'a>,
+    ) -> Result<PrivateHandoff<'r, 'a>> {
+        let mut s = self.lock()?;
+        let record = self.matching_record(&s, token)?;
+        if !core::ptr::eq(self, preparation.root)
+            || preparation.old_id != record.id
+            || preparation.old_key != record.key
+            || preparation.slot != token.slot
+            || !record
+                .private_original
+                .is_some_and(|child| preparation.settlement[8..] == child.to_be_bytes())
+            || record.phase != LeaseState::Adopted
+            || record.handoff.is_some()
+            || s.active != Some(preparation.successor_key)
+            || !preparation.disposal.matches_original(
+                &record
+                    .grant
+                    .as_ref()
+                    .ok_or_else(unavailable)?
+                    .private_disposal_identity(),
+            )
+        {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "relocation-fixture")]
+        if record.exclusion.is_some() {
+            return Err(unavailable());
+        }
+        let next = s.next_lease.checked_add(1).ok_or_else(overflow)?;
+        let record = s.book.as_mut_slice()[token.slot]
+            .as_mut()
+            .ok_or_else(unavailable)?;
+        record.handoff = Some(PrivateHandoffRecord {
+            old_id: preparation.old_id,
+            old_key: preparation.old_key,
+            successor_id: next,
+            successor_key: preparation.successor_key,
+            settlement: preparation.settlement,
+            basis: preparation.basis,
+            successor_grant: Some(preparation.successor_grant),
+            disposal: preparation.disposal,
+            child_disposal: preparation.child_disposal,
+            state: PrivateHandoffState::Reserved,
+        });
+        s.next_lease = next;
+        Ok(PrivateHandoff {
+            root: self,
+            slot: token.slot,
+            old_id: preparation.old_id,
+            successor_id: next,
+            settlement: preparation.settlement,
+        })
+    }
+    pub(crate) fn resolve_private_handoff<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+        settlement: [u8; 16],
+        basis: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<u64> {
+        if token.released || !core::ptr::eq(self, token.root) {
+            return Err(unavailable());
+        }
+        let n = u64::try_from(basis.len()).map_err(|_| overflow())?;
+        {
+            let s = self.lock()?;
+            if !s.book.same_ledger(grant) {
+                return Err(unavailable());
+            }
+        }
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        let s = self.lock()?;
+        let r = s
+            .book
+            .as_slice()
+            .get(token.slot)
+            .and_then(Option::as_ref)
+            .ok_or_else(unavailable)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if h.old_id != token.lease_id
+            || h.old_key != token.key
+            || h.state != PrivateHandoffState::Transferred
+            || h.settlement != settlement
+            || h.basis.as_slice() != basis
+            || r.id != h.successor_id
+            || r.key != h.successor_key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+            || r.grant.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok(h.successor_id)
+    }
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'a> PrivateHandoff<'_, 'a> {
+    fn record<'s>(&self, s: &'s mut State<'a>) -> Result<&'s mut LeaseRecord<'a>> {
+        let r = s
+            .book
+            .as_mut_slice()
+            .get_mut(self.slot)
+            .and_then(Option::as_mut)
+            .ok_or_else(unavailable)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if h.old_id != self.old_id
+            || h.successor_id != self.successor_id
+            || h.settlement != self.settlement
+        {
+            return Err(unavailable());
+        }
+        Ok(r)
+    }
+
+    /// Core must first prove actual private child and all provider debts
+    /// settled. One exact original lease is moved out; no ordinary release.
+    pub fn take_old_lease(
+        &self,
+        child_receipt: &PrivateDisposalReceipt<'a>,
+    ) -> Result<RequestGrant<'a>> {
+        let mut s = self.root.lock()?;
+        let r = self.record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::Reserved
+            || !h.child_disposal.matches_receipt(child_receipt)
+            || r.id != h.old_id
+            || r.key != h.old_key
+            || r.phase != LeaseState::Adopted
+        {
+            return Err(unavailable());
+        }
+        let grant = r.grant.take().ok_or_else(unavailable)?;
+        h.state = PrivateHandoffState::LeaseDisposal;
+        Ok(grant)
+    }
+
+    pub fn attest_old_lease_settled(&self, receipt: &PrivateDisposalReceipt<'a>) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let r = self.record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::LeaseDisposal
+            || r.grant.is_some()
+            || !h.disposal.matches_receipt(receipt)
+        {
+            return Err(unavailable());
+        }
+        h.state = PrivateHandoffState::LeaseSettled;
+        Ok(())
+    }
+
+    /// Single local Registry claim transfer, exact old record retained as
+    /// immutable provenance. No vacancy and no serving successor token.
+    pub fn transfer(&self, basis: &[u8]) -> Result<u64> {
+        let mut s = self.root.lock()?;
+        let active = s.active;
+        let pending = s.pending.checked_add(1).ok_or_else(overflow)?;
+        let adopted = s.adopted.checked_sub(1).ok_or_else(unavailable)?;
+        let r = self.record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::LeaseSettled
+            || r.id != h.old_id
+            || r.key != h.old_key
+            || r.phase != LeaseState::Adopted
+            || r.grant.is_some()
+            || h.basis.as_slice() != basis
+            || active != Some(h.successor_key)
+        {
+            return Err(unavailable());
+        }
+        let new_grant = h.successor_grant.take().ok_or_else(unavailable)?;
+        r.id = h.successor_id;
+        r.key = h.successor_key;
+        r.phase = LeaseState::PendingPrivateSuccessor;
+        r.grant = Some(new_grant);
+        h.state = PrivateHandoffState::Transferred;
+        s.pending = pending;
+        s.adopted = adopted;
+        Ok(self.successor_id)
     }
 }
 
@@ -543,11 +945,24 @@ impl Drop for Registry<'_> {
             .get_mut()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         for record in state.book.as_mut_slice().iter_mut().flatten() {
-            #[cfg(feature = "relocation-fixture")]
+            #[cfg(feature = "private-staging-settlement-fixture")]
+            if let Some(handoff) = record.handoff.as_mut() {
+                handoff.basis.retain_unresolved();
+                if let Some(grant) = handoff.successor_grant.as_mut() {
+                    grant.retain_unresolved();
+                }
+            }
+            #[cfg(any(
+                feature = "relocation-fixture",
+                feature = "private-staging-settlement-fixture"
+            ))]
             if let Some(grant) = record.grant.as_mut() {
                 grant.retain_unresolved();
             }
-            #[cfg(not(feature = "relocation-fixture"))]
+            #[cfg(not(any(
+                feature = "relocation-fixture",
+                feature = "private-staging-settlement-fixture"
+            )))]
             record.grant.retain_unresolved();
         }
     }
@@ -2706,7 +3121,8 @@ mod d1c_tests {
             Quantities::ZERO
                 .with(Dimension::MemoryBytes, 1_000_000)
                 .with(Dimension::RetainedBytes, 1_000_000)
-                .with(Dimension::WorkUnits, 1_000_000),
+                .with(Dimension::WorkUnits, 1_000_000)
+                .with(Dimension::InputBytes, 1_000_000),
         )
     }
     fn root(l: &ResourceLedger, capacity: u64) -> Registry<'_> {
@@ -2758,6 +3174,150 @@ mod d1c_tests {
             role: Role::LocalDurableEnginePort,
             scope: scope(),
         }
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    #[test]
+    fn private_handoff_preserves_claim_and_requires_original_child_receipt() {
+        use samueldb_resource::PrivateDisposalEscrow;
+        let l = ledger();
+        let mut r = root(&l, 3);
+        let mut owner = r.bootstrap().unwrap();
+        let a = 17u8;
+        let b = 19u8;
+        let approved = owner
+            .prepare_d1c_static(&a, desc(), scope(), review(&a))
+            .unwrap();
+        let binding = owner.bind_approved_static(approved, 0).unwrap();
+        let old_view = owner.view().unwrap();
+        let mut original = binding
+            .acquire(
+                &old_view,
+                old_view.negotiate(request()).unwrap(),
+                Role::LocalDurableEnginePort,
+                scope(),
+                grant(&l, 3),
+            )
+            .unwrap();
+        let mut claim = grant(&l, 30);
+        original
+            .claim_durable_store(&old_view, [8; 16], &mut claim)
+            .unwrap();
+        original.adopt_pending(&old_view).unwrap();
+        original.mark_private_staging_original(7).unwrap();
+        assert!(original.adapter_after_live_validation().is_err());
+        assert!(original.release_after_owner_drain().is_err());
+        owner.retire(binding.generation()).unwrap();
+        let approved = owner
+            .prepare_d1c_static(&b, desc(), scope(), review(&b))
+            .unwrap();
+        let next = owner
+            .bind_approved_static(approved, owner.usage().unwrap().generation)
+            .unwrap();
+        let v = owner.view().unwrap();
+        let mut precharge = l
+            .admit(Estimate::known(
+                Quantities::ZERO
+                    .with(Dimension::MemoryBytes, 10000)
+                    .with(Dimension::RetainedBytes, 10000)
+                    .with(Dimension::WorkUnits, 10000),
+            ))
+            .unwrap();
+        let child = grant(&l, 3);
+        let mut child_escrow =
+            PrivateDisposalEscrow::prepare(&mut precharge, child.private_disposal_identity())
+                .unwrap();
+        let mut lease_escrow = PrivateDisposalEscrow::prepare(
+            &mut precharge,
+            original.private_lease_identity().unwrap(),
+        )
+        .unwrap();
+        let sibling = grant(&l, 3);
+        let mut sibling_escrow =
+            PrivateDisposalEscrow::prepare(&mut precharge, sibling.private_disposal_identity())
+                .unwrap();
+        assert!(sibling_escrow.bind(sibling).is_ok());
+        let wrong = sibling_escrow.settle().unwrap();
+        let mut id = [0; 16];
+        id[..8].copy_from_slice(&original.instance_sequence().to_be_bytes());
+        id[8..].copy_from_slice(&7u64.to_be_bytes());
+        let mut basis = precharge.try_retained_vector(4).unwrap();
+        for byte in b"plan" {
+            basis.try_push(*byte).unwrap();
+        }
+        let prepared = original
+            .prepare_private_handoff(
+                &next,
+                id,
+                basis,
+                grant(&l, 3),
+                lease_escrow.expectation(),
+                child_escrow.expectation(),
+            )
+            .unwrap();
+        let handoff = original.select_private_handoff(prepared).unwrap();
+        assert!(handoff.take_old_lease(&wrong).is_err());
+        assert!(handoff.transfer(b"plan").is_err());
+        assert_eq!(owner.usage().unwrap().adopted, 1);
+        let mut ordinary = next
+            .acquire(
+                &v,
+                v.negotiate(request()).unwrap(),
+                Role::LocalDurableEnginePort,
+                scope(),
+                grant(&l, 3),
+            )
+            .unwrap();
+        assert!(ordinary
+            .claim_durable_store(&v, [8; 16], &mut claim)
+            .is_err());
+        assert!(child_escrow.bind(child).is_ok());
+        let receipt = child_escrow.settle().unwrap();
+        let old_lease = handoff.take_old_lease(&receipt).unwrap();
+        assert!(handoff.take_old_lease(&receipt).is_err());
+        assert!(lease_escrow.bind(old_lease).is_ok());
+        assert!(handoff.attest_old_lease_settled(&wrong).is_err());
+        let receipt = lease_escrow.settle().unwrap();
+        handoff.attest_old_lease_settled(&receipt).unwrap();
+        assert!(handoff.transfer(b"wrong").is_err());
+        let successor = handoff.transfer(b"plan").unwrap();
+        assert!(successor > original.instance_sequence());
+        assert_eq!(
+            (
+                owner.usage().unwrap().pending,
+                owner.usage().unwrap().adopted
+            ),
+            (2, 0)
+        );
+        assert!(handoff.transfer(b"plan").is_err());
+        assert!(ordinary
+            .claim_durable_store(&v, [8; 16], &mut claim)
+            .is_err());
+        assert!(original.release_after_owner_drain().is_err());
+        let mut resolve = l
+            .admit(Estimate::known(
+                Quantities::ZERO
+                    .with(Dimension::InputBytes, 20)
+                    .with(Dimension::WorkUnits, 20),
+            ))
+            .unwrap();
+        assert!(original
+            .resolve_private_handoff([9; 16], b"plan", &mut resolve)
+            .is_err());
+        assert!(original
+            .resolve_private_handoff(id, b"wrong", &mut resolve)
+            .is_err());
+        assert_eq!(
+            original
+                .resolve_private_handoff(id, b"plan", &mut resolve)
+                .unwrap(),
+            successor
+        );
+        ordinary
+            .release_after_owner_drain()
+            .unwrap()
+            .settle()
+            .unwrap();
     }
 
     #[test]

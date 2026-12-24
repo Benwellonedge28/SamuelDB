@@ -138,6 +138,42 @@ impl ResourceLedger {
         }
     }
 
+    /// Exact selected owner disposal of two distinct reservations from this
+    /// existing ledger, in one checked accounting transition. Neither can
+    /// refund independently on failure. No provider or owner callback.
+    #[cfg(feature = "private-disposal-fixture")]
+    pub(crate) fn release_private_pair_checked(
+        &self,
+        original: u64,
+        original_held: Quantities,
+        marker: u64,
+        marker_held: Quantities,
+    ) -> Result<()> {
+        let mut state = self.state.lock().map_err(|_| unavailable())?;
+        let next = if original == marker {
+            Err(unavailable())
+        } else {
+            original_held
+                .checked_add(marker_held)
+                .and_then(|sum| state.held.checked_sub(sum))
+        };
+        match next {
+            Ok(value) => {
+                state.held = value;
+                if let Some(excess) = state.excess.as_mut() {
+                    if excess.ticket_id == original || excess.ticket_id == marker {
+                        excess.disposed = true;
+                    }
+                }
+                Ok(())
+            }
+            Err(_) => {
+                state.fenced = true;
+                Err(unavailable())
+            }
+        }
+    }
+
     pub(crate) fn release_checked(&self, id: u64, quantity: Quantities) -> Result<()> {
         // Known cleanup remains possible on an explicitly fenced ledger;
         // poisoned accounting or an underflow cannot prove settlement.
@@ -294,5 +330,63 @@ mod tests {
         remainder.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
         assert_eq!(ledger.snapshot().unwrap().consumed(), settled.consumed());
+    }
+}
+
+#[cfg(all(test, feature = "private-disposal-fixture"))]
+mod private_disposal_accounting_tests {
+    use super::*;
+    use crate::PrivateDisposalEscrow;
+
+    #[test]
+    fn selected_drop_and_failed_pair_keep_original_accounted() {
+        let q = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 8192)
+            .with(Dimension::RetainedBytes, 8192);
+        let ledger = ResourceLedger::new(q);
+        let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+        let original = parent
+            .split(Quantities::ZERO.with(Dimension::RetainedBytes, 7))
+            .unwrap();
+        let expected = original.private_disposal_identity();
+        let mut escrow = PrivateDisposalEscrow::prepare(&mut parent, expected).unwrap();
+        assert!(escrow.bind(original).is_ok());
+        let independently_held = parent.held();
+        // Dropping unresolved bound escrow neither silently refunds marker
+        // nor original, even though the separate parent can settle.
+        drop(escrow);
+        parent.release_checked().unwrap();
+        let state = ledger.state.lock().unwrap();
+        assert!(state.fenced);
+        assert_eq!(state.held, q.checked_sub(independently_held).unwrap());
+        drop(state);
+
+        // Inject accounting underflow into the atomic pair primitive itself;
+        // neither partial refund nor successful marker is possible.
+        let ledger = ResourceLedger::new(q);
+        let first = ledger
+            .admit(Estimate::known(
+                Quantities::ZERO.with(Dimension::MemoryBytes, 3),
+            ))
+            .unwrap();
+        let second = ledger
+            .admit(Estimate::known(
+                Quantities::ZERO.with(Dimension::MemoryBytes, 2),
+            ))
+            .unwrap();
+        let false_amount = q;
+        assert!(ledger
+            .release_private_pair_checked(1, first.held(), 2, false_amount)
+            .is_err());
+        {
+            let observed = ledger.state.lock().unwrap();
+            assert!(observed.fenced);
+            assert_eq!(
+                observed.held,
+                Quantities::ZERO.with(Dimension::MemoryBytes, 5)
+            );
+        }
+        first.release_checked().unwrap();
+        second.release_checked().unwrap();
     }
 }

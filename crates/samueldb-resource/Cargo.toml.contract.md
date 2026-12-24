@@ -233,3 +233,7 @@ The previously tested exact res0-rank owner cell now has an explicit, default-of
 ## Rev245 independently enrolled provider diagnostic accounting
 **REQ-B85AD9EA503673CA220F-R245-01.** historical-diagnostic-drain-fixture optional selector implies existing D1C-ID1 only. No new graph edge, default selection or external dependency.
 **TEST-B85AD9EA503673CA220F-R245-01 (Pass, local selected/default-off).** Selected Resource exact marker/charge tests, ordinary D1C and G1-V regression, strict Clippy, format; nonselected marker import refused.
+
+## Rev258 — Private disposal selector
+
+private-disposal-fixture opts into existing d1c-id1 Resource exact original disposal escrow, no dependency, default activation or publication edge. Core and Registry independently select/forward this feature only for the approved private settlement path.

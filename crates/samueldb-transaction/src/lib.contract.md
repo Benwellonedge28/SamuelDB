@@ -402,3 +402,7 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev257 — private original terminal and inert prospective image exports
 
 **REQ-089B5A02FD931DE60462-R257-01.** Existing default-off d1c-id1 MAY export PrivateCreateTerminal and ProspectivePrivateImportImage as inert exact original replay observation and owned prospective bytes. Neither issues a receipt, grant, writer, resolved public child or authority. Existing selected feature edges remain unchanged; companion [state.contract.md](state.contract.md) defines validation and ownership.
+
+## Rev258 — private-only selected original logical disposition exports
+
+**REQ-089B5A02FD931DE60462-R258-01.** Only default-off private-staging-settlement-fixture exports PrivateOriginalLogicalDrain and PrivateImportSettlementDisposition; both are inert exact selected proof inputs/outputs, no constructor from caller labels, no child/lease release authority or public receipt. Original actual Catalog/replay disposal, full roster preflight and checked once-only old diagnostic/marker disposal own source details in [transaction.contract.md](transaction.contract.md) and [state.contract.md](state.contract.md).

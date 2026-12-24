@@ -95,6 +95,52 @@ impl<'h, 'a, P> QualifiedPort<'h, 'a, P> {
     pub fn local_source_frozen(&self) -> Result<bool> {
         self.root.local_source_frozen(self)
     }
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn mark_private_staging_original(&self, child: u64) -> Result<()> {
+        self.root.mark_private_staging_original(self, child)
+    }
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn private_lease_identity(&self) -> Result<samueldb_resource::PrivateDisposalIdentity<'a>> {
+        self.root.private_lease_identity(self)
+    }
+    /// Exact selected Core preflight. Never yields a serving port.
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn prepare_private_handoff<Q>(
+        &self,
+        successor: &ActiveBinding<'h, 'a, Q>,
+        settlement: [u8; 16],
+        basis: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+        successor_grant: RequestGrant<'a>,
+        disposal: samueldb_resource::PrivateDisposalExpectation<'a>,
+        child_disposal: samueldb_resource::PrivateDisposalExpectation<'a>,
+    ) -> Result<crate::PrivateHandoffReservation<'h, 'a>> {
+        self.root.prepare_private_handoff(
+            self,
+            successor,
+            settlement,
+            basis,
+            successor_grant,
+            disposal,
+            child_disposal,
+        )
+    }
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn select_private_handoff(
+        &self,
+        preparation: crate::PrivateHandoffReservation<'h, 'a>,
+    ) -> Result<crate::PrivateHandoff<'h, 'a>> {
+        self.root.select_private_handoff(self, preparation)
+    }
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn resolve_private_handoff(
+        &self,
+        settlement: [u8; 16],
+        basis: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<u64> {
+        self.root
+            .resolve_private_handoff(self, settlement, basis, grant)
+    }
     pub fn adopt_pending(&mut self, view: &RegistryView<'_, 'a>) -> Result<()> {
         self.root.adopt_pending(self, view)
     }

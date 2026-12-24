@@ -316,3 +316,9 @@ The previously tested exact reg0-observation owner cell now has an explicit, def
 
 ## Rev252 selected inert relocation module
 Only explicit relocation-fixture selects public inert relocation record/candidate/codec types. Public candidate shapes do not confer physical writer authority; opaque structural transition is not an ordinary permit, and readback intent cannot mint it. Ordinary D1C registry local lease and G1-V/static provider interfaces unchanged.
+
+## Revision 258 — selected private settlement
+
+Selected exports opaque nonserving private handoff/reservation only. No ordinary QualifiedPort is minted for pending successor.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.

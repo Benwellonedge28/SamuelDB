@@ -434,3 +434,7 @@ Older contract body preserved. Local scoped actual verification evidence is sepa
 **REQ-FCDD48502AC6CA333DC8-R252-01.** Only existing default-off historical-point-policy-fixture exports HistoricalB1FixtureSourcePolicy and explicit B1 authority binding. Independent scoped expected metadata, not physical proof or public authorization. H1 and B1 gates remain distinct and ordinary production release held. No new dependency or selector.
 
 **TEST-FCDD48502AC6CA333DC8-R252-01 (NotRun in design; verifies REQ-FCDD48502AC6CA333DC8-R252-01).** Selected external B1 linked host exercises exact expected source and permission gate; ordinary selected H1 prior profile still compiles and preserves refusal. Scoped evidence separate.
+
+## Rev258 exact selected private policy surface
+
+Only `private-staging-settlement-fixture` exposes the inert `PrivateSettlementScope`, independently provisioned `PrivateSettlementPolicy`, explicit `PrivateSettlementRights`, and non-copyable `BoundPrivateSettlementPolicy`. Binding requires the actual original Core selected invocation and original DurablePrincipal; this is not a new ordinary action, source/archive entitlement, writer or settlement receipt. Owner checks and physical/accounting settlement remain separate. Verify default-off isolation, selected compilation, opaque construction refusal and actual selected static host.

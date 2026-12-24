@@ -112,3 +112,6 @@ mod discovery;
 
 #[cfg(feature = "relocation-fixture")]
 pub use registry::relocation;
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use registry::{PrivateHandoff, PrivateHandoffReservation};

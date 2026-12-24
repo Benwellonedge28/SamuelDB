@@ -382,3 +382,7 @@ Expose NativeSourceDrained only as the opaque result of original Native owner ch
 ## Rev257 selected original-bound read custody
 
 Re-export NativeDrainedRead and NativeDrainedReadView only under the existing process-verification feature. The proof borrows the exact original read owner, prior Native checked drain and independently expected bytes, and enables only rechecked access to actual retained four-member byte slices. The view is inert data and non-authoritative; no additional feature, dependency, writer provider, logical replay or claim-settlement entry point is introduced.
+
+## Rev258 selected physical disposition result
+
+Expose NativePrivateReadDisposed only under the existing selected process-verification profile. Its original exact opaque comparison is inert physical read-owner disposition (not a Core/Registry claim transfer, authorization, private writer, logical receipt or Resource settlement for another owner). No dependency or default feature activation. Exclusive read-only recheck remains independently selected and does not confer any writer capability.

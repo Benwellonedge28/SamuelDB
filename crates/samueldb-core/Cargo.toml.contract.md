@@ -256,3 +256,9 @@ relocation-authority-fixture selects existing d1c-id1 and forwards Registry relo
 ## Rev254 selected private staging owner retirement
 **REQ-A5DB309D1B6B5B76B446-R254-01.** The separately default-off private-staging-retirement-fixture selects exactly existing d1c-id1, using the same static dependencies and existing admitted graph. No dependencies, lock file, default selector or ordinary feature changes. It is independent of relocation and historical release selectors, and may combine with those selected D1C fixtures without activating production writer admission.
 **TEST-A5DB309D1B6B5B76B446-R254-01 (Pass, local selected fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: wrong original store leaves Ready; exact actual owner DecidedUnpublished can retain original operation witness; incomplete retire refuses; exact owner drain confirms local provider retirement while original claim/debt remain; ordinary close/readmission/new dispatch refuse before owner initialization, dropped witness retains custody. Unknown, stale owner dispatch and unexpected Completed return no selected witness. Private witness construction compile-negative. Physical Native inspection, independent held-target replay, next writer admission, external authority and production qualification are separately owned; no production qualification asserted.
+
+## Revision 258 — selected private settlement
+
+Separate default-off private-staging-settlement-fixture forwards only already owned Registry private claim and Resource escrow selectors and the earlier retirement prerequisite. No new direct dependency, ordinary D1C mode or writer activation.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.

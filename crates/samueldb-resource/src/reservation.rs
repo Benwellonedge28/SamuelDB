@@ -958,3 +958,284 @@ mod diagnostic_drain_tests {
         root.retain_unresolved();
     }
 }
+
+/// Exact original Resource reservation identity plus observed held quantities.
+/// This comparison label has no settlement or owner-admission capability.
+#[cfg(feature = "private-disposal-fixture")]
+#[derive(Clone, Copy)]
+pub struct PrivateDisposalIdentity<'a> {
+    ledger: &'a ResourceLedger,
+    id: u64,
+    attempt_root: Option<u64>,
+    held: Quantities,
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl PartialEq for PrivateDisposalIdentity<'_> {
+    fn eq(&self, other: &Self) -> bool {
+        core::ptr::eq(self.ledger, other.ledger)
+            && self.id == other.id
+            && self.attempt_root == other.attempt_root
+            && self.held == other.held
+    }
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl Eq for PrivateDisposalIdentity<'_> {}
+
+/// Exact original and precharged unique escrow marker, retained outside
+/// the owner gate. This comparison token is not an accounting result.
+#[cfg(feature = "private-disposal-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivateDisposalExpectation<'a> {
+    original: PrivateDisposalIdentity<'a>,
+    marker: u64,
+}
+
+/// Move-only checked Resource result. Does not attest provider drain,
+/// private operation terminal, owner identity, or successor admission.
+/// ```compile_fail
+/// fn forge<'a>() -> samueldb_resource::PrivateDisposalReceipt<'a> {
+///     samueldb_resource::PrivateDisposalReceipt { expectation: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-disposal-fixture")]
+#[must_use]
+pub struct PrivateDisposalReceipt<'a> {
+    expectation: PrivateDisposalExpectation<'a>,
+}
+
+/// Selected disposal escrow. Precharge before any owner gate selection,
+/// bind the exact moved original once outside the gate, and settle only
+/// after its actual owner proves all dependent work physically drained.
+/// No public release/refund path from a bound or unresolved escrow.
+#[cfg(feature = "private-disposal-fixture")]
+#[must_use]
+pub struct PrivateDisposalEscrow<'a> {
+    expectation: PrivateDisposalExpectation<'a>,
+    marker: Option<RequestGrant<'a>>,
+    original: Option<RequestGrant<'a>>,
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl<'a> RequestGrant<'a> {
+    /// Lock-free read-only identity observation; never another reservation.
+    pub fn private_disposal_identity(&self) -> PrivateDisposalIdentity<'a> {
+        PrivateDisposalIdentity {
+            ledger: self.ledger,
+            id: self.id,
+            attempt_root: self.attempt_root,
+            held: self.held,
+        }
+    }
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl<'a> PrivateDisposalIdentity<'a> {
+    pub fn matches_grant(self, g: &RequestGrant<'a>) -> bool {
+        g.release_on_drop && self == g.private_disposal_identity()
+    }
+    pub fn matches_receipt(self, receipt: &PrivateDisposalReceipt<'a>) -> bool {
+        self == receipt.expectation.original
+    }
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl<'a> PrivateDisposalExpectation<'a> {
+    /// Check the complete exact original reservation identity before the
+    /// owner gate selects this escrow. This comparison never settles it.
+    pub fn matches_original(self, identity: &PrivateDisposalIdentity<'a>) -> bool {
+        self.original == *identity
+    }
+    pub fn matches_receipt(self, receipt: &PrivateDisposalReceipt<'a>) -> bool {
+        self == receipt.expectation
+    }
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl<'a> PrivateDisposalEscrow<'a> {
+    /// Measured conservative bound for inline escrow and eventual receipt,
+    /// separately precharged from an independent same-ledger grant.
+    pub fn reservation_bound() -> Result<Quantities> {
+        let bytes = size_of::<Self>()
+            .checked_add(size_of::<PrivateDisposalReceipt<'a>>())
+            .ok_or_else(overflow)?;
+        let bytes = u64::try_from(bytes).map_err(|_| overflow())?;
+        Ok(Quantities::ZERO
+            .with(Dimension::MemoryBytes, bytes)
+            .with(Dimension::RetainedBytes, bytes))
+    }
+    pub fn prepare(
+        precharge: &mut RequestGrant<'a>,
+        expected: PrivateDisposalIdentity<'a>,
+    ) -> Result<Self> {
+        if !precharge.release_on_drop
+            || !core::ptr::eq(precharge.ledger, expected.ledger)
+            || precharge.id == expected.id
+        {
+            return Err(samueldb_error::G1vError::refusal(
+                samueldb_error::ErrorCode::Denied,
+                samueldb_error::OperationPhase::Scope,
+            ));
+        }
+        let marker = precharge.split(Self::reservation_bound()?)?;
+        Ok(Self {
+            expectation: PrivateDisposalExpectation {
+                original: expected,
+                marker: marker.id,
+            },
+            marker: Some(marker),
+            original: None,
+        })
+    }
+    pub fn expectation(&self) -> PrivateDisposalExpectation<'a> {
+        self.expectation
+    }
+
+    /// No accounting lock or refund; wrong input is returned with its exact
+    /// ownership intact. Caller retains/fences it if its disposition is
+    /// unknown, never substitutes it or settles it through this escrow.
+    pub fn bind(
+        &mut self,
+        original: RequestGrant<'a>,
+    ) -> core::result::Result<(), RequestGrant<'a>> {
+        if self.original.is_some()
+            || self.marker.is_none()
+            || !self.expectation.original.matches_grant(&original)
+        {
+            return Err(original);
+        }
+        self.original = Some(original);
+        Ok(())
+    }
+    /// Only before the owner has selected the irreversible transition and
+    /// while the original grant has not been moved. Refund marker alone.
+    pub fn cancel_before_binding(mut self) -> Result<()> {
+        if self.original.is_some() {
+            return Err(crate::unavailable());
+        }
+        self.marker
+            .take()
+            .ok_or_else(crate::unavailable)?
+            .release_checked()
+    }
+    /// Called only after owner independently knows all dependent disposals.
+    /// Both original and marker refund in one checked Resource transition;
+    /// on any failed accounting result no receipt and no Drop retry.
+    pub fn settle(mut self) -> Result<PrivateDisposalReceipt<'a>> {
+        let mut original = self.original.take().ok_or_else(crate::unavailable)?;
+        let Some(mut marker) = self.marker.take() else {
+            original.retain_unresolved();
+            return Err(crate::unavailable());
+        };
+        if !self.expectation.original.matches_grant(&original)
+            || !marker.release_on_drop
+            || !core::ptr::eq(original.ledger, marker.ledger)
+            || marker.id != self.expectation.marker
+            || original.id == marker.id
+        {
+            original.retain_unresolved();
+            marker.retain_unresolved();
+            return Err(crate::unavailable());
+        }
+        original.release_on_drop = false;
+        marker.release_on_drop = false;
+        original.ledger.release_private_pair_checked(
+            original.id,
+            original.held,
+            marker.id,
+            marker.held,
+        )?;
+        Ok(PrivateDisposalReceipt {
+            expectation: self.expectation,
+        })
+    }
+}
+#[cfg(feature = "private-disposal-fixture")]
+impl Drop for PrivateDisposalEscrow<'_> {
+    fn drop(&mut self) {
+        if let Some(original) = self.original.as_mut() {
+            original.retain_unresolved();
+        }
+        if let Some(marker) = self.marker.as_mut() {
+            marker.retain_unresolved();
+        }
+    }
+}
+
+#[cfg(all(test, feature = "private-disposal-fixture"))]
+mod private_disposal_tests {
+    use super::*;
+    use crate::Estimate;
+
+    fn budget() -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, 16384)
+            .with(Dimension::RetainedBytes, 16384)
+            .with(Dimension::WorkUnits, 16)
+    }
+    #[test]
+    fn exact_escrow_receipt_foreign_sibling_and_one_time_original() {
+        let ledger = ResourceLedger::new(budget());
+        let foreign = ResourceLedger::new(budget());
+        let mut parent = ledger.admit(Estimate::known(budget())).unwrap();
+        let q = Quantities::ZERO.with(Dimension::RetainedBytes, 9);
+        let (original, lineage) = parent.split_attempt(q).unwrap();
+        let sibling = parent.split(q).unwrap();
+        let other = foreign.admit(Estimate::known(q)).unwrap();
+        let identity = original.private_disposal_identity();
+        assert!(identity.matches_grant(&original));
+        assert!(lineage.matches_root_grant(&original));
+        let mut escrow = PrivateDisposalEscrow::prepare(&mut parent, identity).unwrap();
+        let expected = escrow.expectation();
+        assert!(expected.matches_original(&identity));
+        assert!(!expected.matches_original(&sibling.private_disposal_identity()));
+        assert!(!expected.matches_original(&other.private_disposal_identity()));
+        let spare = PrivateDisposalEscrow::prepare(&mut parent, identity).unwrap();
+        let unused = spare.expectation();
+        assert!(expected != unused);
+        let sibling = escrow.bind(sibling).err().unwrap();
+        let other = escrow.bind(other).err().unwrap();
+        assert!(!identity.matches_grant(&sibling));
+        sibling.release_checked().unwrap();
+        other.release_checked().unwrap();
+        spare.cancel_before_binding().unwrap();
+        assert!(escrow.bind(original).is_ok());
+        let receipt = escrow.settle().unwrap();
+        assert!(expected.matches_receipt(&receipt));
+        assert!(identity.matches_receipt(&receipt));
+        assert!(!unused.matches_receipt(&receipt));
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn shortage_and_known_cancel_preserve_original() {
+        let ledger = ResourceLedger::new(budget());
+        let mut parent = ledger.admit(Estimate::known(budget())).unwrap();
+        let original = parent
+            .split(Quantities::ZERO.with(Dimension::RetainedBytes, 1))
+            .unwrap();
+        let id = original.private_disposal_identity();
+        let mut insufficient = parent.split(Quantities::ZERO).unwrap();
+        let before = ledger.snapshot().unwrap();
+        assert!(PrivateDisposalEscrow::prepare(&mut insufficient, id).is_err());
+        assert_eq!(ledger.snapshot().unwrap(), before);
+        insufficient.release_checked().unwrap();
+        let escrow = PrivateDisposalEscrow::prepare(&mut parent, id).unwrap();
+        escrow.cancel_before_binding().unwrap();
+        assert!(id.matches_grant(&original));
+        original.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn bound_cancel_refuses_and_unknown_is_sticky() {
+        let ledger = ResourceLedger::new(budget());
+        let mut parent = ledger.admit(Estimate::known(budget())).unwrap();
+        let original = parent
+            .split(Quantities::ZERO.with(Dimension::RetainedBytes, 1))
+            .unwrap();
+        let mut escrow =
+            PrivateDisposalEscrow::prepare(&mut parent, original.private_disposal_identity())
+                .unwrap();
+        assert!(escrow.bind(original).is_ok());
+        assert!(escrow.cancel_before_binding().is_err());
+        assert!(ledger.snapshot().is_err());
+        parent.release_checked().unwrap();
+    }
+}

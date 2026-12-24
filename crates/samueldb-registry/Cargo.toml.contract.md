@@ -216,3 +216,9 @@ The previously tested exact reg0-observation owner cell now has an explicit, def
 
 ## Rev252 default-off relocation fixture selector
 relocation-fixture implies existing d1c-id1 only; no new dependency edge, no default selection or production admission. Actual canonical inert relocation reference is compiled only under this selected library profile (prior direct ordinary D1C tests also exercise reference without exposing module externally).
+
+## Revision 258 — selected private settlement
+
+Separate default-off private-staging-settlement-fixture forwards existing D1C and Resource disposal selector; no ordinary provider activation or new dependency.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.

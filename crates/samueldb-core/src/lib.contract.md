@@ -367,3 +367,9 @@ Core reexports only Registry inert selected relocation coordinates under relocat
 ## Rev257 exact original private-stage terminal observation
 **REQ-C678E1C40DDC585FB889-R257-01.** The existing default-off selected private staging feature exports opaque PrivateStageResolution, PrivateStageResolutionPermit, PrivateStageResolutionObservation, PrivateStageResolutionPort and inert coordinates/nonpositive classification. These typed diagnostics do not change ordinary EnginePort, feature graph, dependency or authority. Only exact original selected owner permit and matching independent typed terminal observation may create a positive opaque result; no ordinary receipt or writer.
 **TEST-C678E1C40DDC585FB889-R257-01 (Pass, local Core fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: positive actual selected owner diagnostic exact original physical coordinates; explicit absent/incomplete/conflicting/unknown retain unresolved; wrong independently observed original key and zero commit position or terminal ordinal refuse; pre-review and after uncertain review/retirement refuse without callback, foreign ledger nonmutation; every selected observation at most once; original child/claim held, ordinary writer/close/reopen denied; opaque result and permit construction compile-negative. Actual Native/Transaction linked current original terminal verification separately recorded. Production settlement/transfer not qualified.
+
+## Revision 258 — selected private settlement
+
+Exports exact selected private settlement permit, static owner contract, private disposition observation and inert pending-successor result only with selected settlement feature. No public receipt or serving port.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.

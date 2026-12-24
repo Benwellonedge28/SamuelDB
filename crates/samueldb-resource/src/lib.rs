@@ -69,3 +69,9 @@ mod priority;
 
 #[cfg(feature = "historical-diagnostic-drain-fixture")]
 pub use reservation::{DiagnosticDrainCharge, DiagnosticDrainExpectation, DiagnosticDrainSettled};
+
+#[cfg(feature = "private-disposal-fixture")]
+pub use reservation::{
+    PrivateDisposalEscrow, PrivateDisposalExpectation, PrivateDisposalIdentity,
+    PrivateDisposalReceipt,
+};

@@ -894,6 +894,19 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
         Ok(())
     }
 
+    /// Project inert exact original root/lease identity only after the full
+    /// private inventory cleanup comparison; does not retain Catalog state
+    /// or grant any serving/settlement authority.
+    pub fn retirement_identity(
+        &self,
+        cleanup: &samueldb_core::context::DurableCleanupPermit<'_, 'a>,
+        original: samueldb_core::context::OriginalOperation<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<InstanceIdentity<'h, 'a>> {
+        self.validate_retirement_owner(cleanup, original, g)?;
+        Ok(self.binding.identity.project_same_instance())
+    }
+
     /// Exact current capacity preflight for the coordinator before physical
     /// reservation; the actual append still checks the prepaid slot.
     pub fn validate_append_capacity(

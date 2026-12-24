@@ -91,3 +91,8 @@ pub use database::{
     PrivateStagingDrain, PrivateStagingDrainObservation, PrivateStagingInspection,
     PrivateStagingRetirementPort,
 };
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use database::{
+    PrivateSettlement, PrivateSettlementObservation, PrivateSettlementPermit, PrivateSettlementPort,
+};

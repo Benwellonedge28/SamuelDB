@@ -3581,6 +3581,28 @@ struct LocalReservation {
     prefix_digest: [u8; 32],
     prefix_len: usize,
 }
+/// Exact original logical dependency disposal marker; only produced by
+/// successful selected concrete Native consumption plus checked disposal of
+/// the actual original private Catalog/replay custody. Not a public receipt.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateOriginalLogicalDrain<'h, 'a> {
+    pub(crate) identity: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
+    pub(crate) store: samueldb_core::database_id::StoreId,
+    pub(crate) scope: samueldb_core::context::DurableScope,
+    pub(crate) provider: [u8; 32],
+    pub(crate) generation: u64,
+    pub(crate) child: u64,
+    pub(crate) window: u64,
+    pub(crate) key: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    pub(crate) digest: [u8; 32],
+    pub(crate) terminal: samueldb_core::PrivateStageCommitCoordinates,
+    pub(crate) coordinates: (u64, u64, u128),
+    pub(crate) context: samueldb_wal::WalContext,
+    pub(crate) prefix_digest: [u8; 32],
+    pub(crate) prefix_len: usize,
+    pub(crate) prefix: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+}
+
 /// One actual native-fixture create-only coordinator. It owns the exact
 /// provider/instance/object across all dispatches (no raw label substitution).
 /// The root remains private and cannot create public DB readiness or receipts.
@@ -4366,6 +4388,89 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalCreateCoordinat
             Err(e) => {
                 replay.retain_unresolved();
                 catalog.retain_unresolved();
+                Err(e)
+            }
+        }
+    }
+
+    /// Selected actual original retirement plus an exact private logical
+    /// disposal marker. No marker is constructed retroactively from replay.
+    /// On pre-effect refusal the original slot is preserved; post-effect
+    /// unknown retains original marker backing as unresolved.
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub fn retire_for_inspection_with_disposition<T>(
+        slot: &mut Option<Self>,
+        permit: &samueldb_core::PrivateStagingCleanupPermit<'_, 'a>,
+        exact: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+        consume: impl FnOnce(
+            P::ReachableObject,
+            &mut samueldb_resource::RequestGrant<'a>,
+        ) -> samueldb_error::Result<T>,
+    ) -> samueldb_error::Result<(T, PrivateOriginalLogicalDrain<'h, 'a>)> {
+        permit.validate_current()?;
+        if !permit.same_ledger(g) {
+            return Err(crate::replay_denied());
+        }
+        let old = slot.as_ref().ok_or_else(crate::replay_denied)?;
+        let prior = old.committed.ok_or_else(crate::replay_denied)?;
+        let original = permit.original();
+        let identity = old
+            .catalog
+            .retirement_identity(permit.cleanup(), original, g)?;
+        let last = old
+            .replay
+            .entries()
+            .last()
+            .ok_or_else(crate::replay_denied)?;
+        let terminal = samueldb_core::PrivateStageCommitCoordinates {
+            transaction: prior.tx,
+            object: last.binding().object,
+            position: old.coordinates.0,
+            wal_writer: prior.context.writer,
+            wal_object: prior.context.object,
+            wal_ordinal: prior.ordinal,
+        };
+        let coordinates = old.coordinates;
+        let key = joined_bytes(&[original.key()], g, c)?;
+        let prefix = match joined_bytes(&[exact], g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                key.release_checked()?;
+                return Err(e);
+            }
+        };
+        match Self::retire_for_inspection(slot, permit, exact, g, c, consume) {
+            Ok(proof) => Ok((
+                proof,
+                PrivateOriginalLogicalDrain {
+                    identity,
+                    store: original.store_id(),
+                    scope: original.scope(),
+                    provider: permit.identity().provider(),
+                    generation: permit.identity().generation(),
+                    child: permit.child_sequence(),
+                    window: original.window(),
+                    key,
+                    digest: original.digest(),
+                    terminal,
+                    coordinates,
+                    context: prior.context,
+                    prefix_digest: prior.prefix_digest,
+                    prefix_len: prior.prefix_len,
+                    prefix,
+                },
+            )),
+            Err(e) => {
+                if slot.is_some() {
+                    key.release_checked().and(prefix.release_checked())?;
+                } else {
+                    let mut key = key;
+                    let mut prefix = prefix;
+                    key.retain_unresolved();
+                    prefix.retain_unresolved();
+                }
                 Err(e)
             }
         }

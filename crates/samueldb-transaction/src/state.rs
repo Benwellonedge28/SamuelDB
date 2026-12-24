@@ -1722,3 +1722,296 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         }
     }
 }
+
+/// Exact private logical-dependency disposition; original child/lease grant
+/// and Registry transfer belong exclusively to Core/Registry, not this value.
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub struct PrivateImportSettlementDisposition<'p> {
+    terminal: PrivateCreateTerminal<'p>,
+    settlement_id: [u8; 16],
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl PrivateImportSettlementDisposition<'_> {
+    pub fn terminal(&self) -> &PrivateCreateTerminal<'_> {
+        &self.terminal
+    }
+    pub fn settlement_id(&self) -> [u8; 16] {
+        self.settlement_id
+    }
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl<'a> PreparedPrivateImportPlan<'a> {
+    /// Internal, non-persisted exact roster basis. This is one Transaction
+    /// component of the static owner's full reviewed settlement preimage;
+    /// Core separately retains all other identity/policy/claim evidence.
+    fn emit_settlement_plan(
+        &self,
+        mut emit: impl FnMut(&[u8]) -> samueldb_error::Result<()>,
+    ) -> samueldb_error::Result<()> {
+        fn lp(
+            bytes: &[u8],
+            emit: &mut impl FnMut(&[u8]) -> samueldb_error::Result<()>,
+        ) -> samueldb_error::Result<()> {
+            let n = u64::try_from(bytes.len()).map_err(|_| crate::replay_exhausted())?;
+            emit(&n.to_le_bytes())?;
+            emit(bytes)
+        }
+        emit(b"SDB-private-plan-basis1")?;
+        emit(&self.context.store)?;
+        emit(&self.context.writer)?;
+        emit(&self.context.object.to_le_bytes())?;
+        emit(&self.context.previous_commit.to_le_bytes())?;
+        emit(&self.context.preceding_sealed_digest)?;
+        emit(&self.digest)?;
+        lp(self.prefix.as_slice(), &mut emit)?;
+        let (f, e, h) = self.base_coordinates();
+        let (pf, pe, ph) = self.coordinates;
+        for n in [f, e, pf, pe] {
+            emit(&n.to_le_bytes())?;
+        }
+        emit(&h.to_le_bytes())?;
+        emit(&ph.to_le_bytes())?;
+        let entries = self.creates.replay().entries();
+        emit(
+            &u64::try_from(entries.len())
+                .map_err(|_| crate::replay_exhausted())?
+                .to_le_bytes(),
+        )?;
+        for entry in entries {
+            let b = entry.binding();
+            emit(&b.key.store)?;
+            emit(&b.key.tenant)?;
+            emit(&b.key.client)?;
+            emit(&b.key.window.to_le_bytes())?;
+            lp(b.key.kind.as_bytes(), &mut emit)?;
+            lp(b.key.key, &mut emit)?;
+            emit(&b.tx)?;
+            emit(&b.object)?;
+            emit(&b.digest)?;
+            let reservation = entry.reservation();
+            emit(&reservation.writer)?;
+            emit(&reservation.object.to_le_bytes())?;
+            emit(&reservation.ordinal.to_le_bytes())?;
+            let Some(crate::TerminalCandidate::Committed { position, location }) = entry.terminal()
+            else {
+                return Err(crate::replay_denied());
+            };
+            emit(&position.to_le_bytes())?;
+            emit(&location.writer)?;
+            emit(&location.object.to_le_bytes())?;
+            emit(&location.ordinal.to_le_bytes())?;
+        }
+        emit(
+            &u64::try_from(self.operations().len())
+                .map_err(|_| crate::replay_exhausted())?
+                .to_le_bytes(),
+        )?;
+        for op in self.operations() {
+            let b = op.binding();
+            emit(&b.key.store)?;
+            emit(&b.key.tenant)?;
+            emit(&b.key.client)?;
+            emit(&b.key.window.to_le_bytes())?;
+            lp(b.key.kind.as_bytes(), &mut emit)?;
+            lp(b.key.key, &mut emit)?;
+            emit(&b.tx)?;
+            emit(&b.digest)?;
+            lp(op.request(), &mut emit)?;
+            for n in [op.position, op.first, op.terminal] {
+                emit(&n.to_le_bytes())?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Exact owned charged component prefixed by length by the static owner.
+    /// No wire format, digest-only authorization or settlement authority.
+    pub fn settlement_basis(
+        &self,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<samueldb_resource::ChargedBuffer<'a, Vec<u8>>> {
+        if !self.prefix.same_ledger(g) {
+            return Err(crate::replay_denied());
+        }
+        let mut total = 0u64;
+        self.emit_settlement_plan(|bytes| {
+            import_cancel(c)?;
+            g.consume_work(1)?;
+            total = total
+                .checked_add(u64::try_from(bytes.len()).map_err(|_| crate::replay_exhausted())?)
+                .ok_or_else(crate::replay_exhausted)?;
+            Ok(())
+        })?;
+        g.check_input_bytes(total)?;
+        let mut basis = g.try_retained_vector(total)?;
+        let copied = self.emit_settlement_plan(|bytes| {
+            for chunk in bytes.chunks(64) {
+                import_cancel(c)?;
+                g.consume_work(u64::try_from(chunk.len()).map_err(|_| crate::replay_exhausted())?)?;
+                for &byte in chunk {
+                    basis.try_push(byte)?;
+                }
+            }
+            Ok(())
+        });
+        match copied {
+            Ok(()) => Ok(basis),
+            Err(e) => {
+                basis.release_checked()?;
+                Err(e)
+            }
+        }
+    }
+    fn match_settlement_basis(
+        &self,
+        expected: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        if !self.prefix.same_ledger(g) {
+            return Err(crate::replay_denied());
+        }
+        let mut at = 0usize;
+        self.emit_settlement_plan(|bytes| {
+            let end = at
+                .checked_add(bytes.len())
+                .ok_or_else(crate::replay_exhausted)?;
+            let actual = expected.get(at..end).ok_or_else(crate::replay_denied)?;
+            if !import_bytes_equal(bytes, actual, g, c)? {
+                return Err(crate::replay_denied());
+            }
+            at = end;
+            Ok(())
+        })?;
+        if at != expected.len() {
+            return Err(crate::replay_denied());
+        }
+        import_cancel(c)
+    }
+
+    /// Pre-effect exact logical owner settlement check. Static host supplies
+    /// independently reviewed full basis bytes: u64-LE exact plan segment
+    /// length, exact Transaction basis, then other owner facts. Transaction
+    /// checks its own segment and both complete independently owned plans;
+    /// it never authenticates other owners' policy or physical proof.
+    #[allow(clippy::too_many_arguments)]
+    pub fn validate_private_settlement(
+        &self,
+        drain: &crate::PrivateOriginalLogicalDrain<'_, 'a>,
+        retained_successor: &Self,
+        permit: &samueldb_core::PrivateSettlementPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_basis: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        permit.validate_current()?;
+        let original = permit.original();
+        let id = permit.identity();
+        if !permit.same_ledger(g)
+            || !drain.key.same_ledger(g)
+            || !drain.prefix.same_ledger(g)
+            || core::ptr::eq(self.prefix.as_slice(), retained_successor.prefix.as_slice())
+            || !drain.identity.same_instance(id.instance())
+            || drain.provider != id.provider()
+            || drain.generation != id.generation()
+            || drain.child != permit.child_sequence()
+            || drain.store != original.store_id()
+            || drain.scope != original.scope()
+            || original.kind() != "d1c.create"
+            || drain.window != original.window()
+            || drain.digest != original.digest()
+            || drain.terminal != permit.terminal()
+            || drain.coordinates != self.base_coordinates()
+            || drain.context != self.context
+            || drain.prefix_digest != self.digest
+            || drain.prefix_len != self.prefix.as_slice().len()
+            || !import_bytes_equal(drain.key.as_slice(), original.key(), g, c)?
+            || !import_bytes_equal(drain.prefix.as_slice(), self.prefix.as_slice(), g, c)?
+            || !import_bytes_equal(expected_basis, permit.basis(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let actual = self.verify_original_terminal(original, current, g, c)?;
+        let other = retained_successor.verify_original_terminal(original, current, g, c)?;
+        let coordinates =
+            |terminal: &PrivateCreateTerminal<'_>| samueldb_core::PrivateStageCommitCoordinates {
+                transaction: terminal.binding().tx,
+                object: terminal.binding().object,
+                position: terminal.position(),
+                wal_writer: terminal.location().writer,
+                wal_object: terminal.location().object,
+                wal_ordinal: terminal.location().ordinal,
+            };
+        if coordinates(&actual) != drain.terminal
+            || coordinates(&other) != drain.terminal
+            || actual.coordinates() != other.coordinates()
+        {
+            return Err(crate::replay_denied());
+        }
+        let len = u64::from_le_bytes(
+            expected_basis
+                .get(..8)
+                .ok_or_else(crate::replay_denied)?
+                .try_into()
+                .map_err(|_| crate::replay_denied())?,
+        );
+        let end = usize::try_from(len)
+            .map_err(|_| crate::replay_exhausted())?
+            .checked_add(8)
+            .ok_or_else(crate::replay_exhausted)?;
+        // Other owner facts must not be omitted in the full basis.
+        if end >= expected_basis.len() {
+            return Err(crate::replay_denied());
+        }
+        let segment = expected_basis
+            .get(8..end)
+            .ok_or_else(crate::replay_denied)?;
+        self.match_settlement_basis(segment, g, c)?;
+        retained_successor.match_settlement_basis(segment, g, c)?;
+        permit.validate_current()?;
+        import_cancel(c)
+    }
+
+    /// S2 consumes exact original private diagnostic plan and actual logical
+    /// drain marker once; the independently charged successor's exact plan
+    /// remains held. Preflight refusal preserves both original slots. An
+    /// uncertain checked release cannot recreate them or report a disposition.
+    #[allow(clippy::too_many_arguments)]
+    pub fn dispose_for_private_settlement<'s>(
+        old: &mut Option<Self>,
+        drain: &mut Option<crate::PrivateOriginalLogicalDrain<'_, 'a>>,
+        retained_successor: &'s Self,
+        permit: &samueldb_core::PrivateSettlementPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_basis: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateImportSettlementDisposition<'s>> {
+        old.as_ref()
+            .ok_or_else(crate::replay_denied)?
+            .validate_private_settlement(
+                drain.as_ref().ok_or_else(crate::replay_denied)?,
+                retained_successor,
+                permit,
+                current,
+                expected_basis,
+                g,
+                c,
+            )?;
+        let terminal =
+            retained_successor.verify_original_terminal(permit.original(), current, g, c)?;
+        permit.validate_current()?;
+        let old = old.take().ok_or_else(crate::replay_denied)?;
+        let drain = drain.take().ok_or_else(crate::replay_denied)?;
+        old.release_checked()
+            .and(drain.key.release_checked())
+            .and(drain.prefix.release_checked())?;
+        Ok(PrivateImportSettlementDisposition {
+            terminal,
+            settlement_id: permit.settlement_id(),
+        })
+    }
+}

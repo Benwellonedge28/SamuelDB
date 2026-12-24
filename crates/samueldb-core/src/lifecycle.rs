@@ -61,7 +61,13 @@ enum PrivateStaging {
     Reviewed(ChildId),
     ReviewUnresolved(ChildId),
     ResolutionActive(ChildId),
-    PrivateCommitObserved(ChildId),
+    PrivateCommitObserved(ChildId, crate::database::PrivateStageCommitCoordinates),
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    SettlementReserved(ChildId, [u8; 16]),
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    ChildDisposalPending(ChildId, [u8; 16]),
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    ChildSettled(ChildId, [u8; 16]),
     ResolutionUnresolved(ChildId),
 }
 
@@ -73,6 +79,12 @@ pub(crate) enum PrivateRetirementOutcome {
     Unknown,
 }
 
+#[cfg(feature = "private-staging-settlement-fixture")]
+struct PrivateSettlementRecord<'a> {
+    exact: ChargedBuffer<'a, Vec<u8>>,
+    terminal: crate::database::PrivateStageCommitCoordinates,
+    expected_child: samueldb_resource::PrivateDisposalExpectation<'a>,
+}
 struct State<'a> {
     state: LifecycleState,
     generation: u64,
@@ -85,6 +97,8 @@ struct State<'a> {
     close_notified: bool,
     #[cfg(feature = "private-staging-retirement-fixture")]
     private_staging: Option<PrivateStaging>,
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    private_settlement_record: Option<PrivateSettlementRecord<'a>>,
     book: ChargedBuffer<'a, Vec<Option<Child<'a>>>>,
 }
 pub(crate) struct Gate<'a> {
@@ -133,6 +147,8 @@ impl<'a> Gate<'a> {
                 close_notified: false,
                 #[cfg(feature = "private-staging-retirement-fixture")]
                 private_staging: None,
+                #[cfg(feature = "private-staging-settlement-fixture")]
+                private_settlement_record: None,
                 book,
             }),
         })
@@ -549,7 +565,11 @@ impl<'a> Gate<'a> {
     }
 
     #[cfg(feature = "private-staging-retirement-fixture")]
-    pub(crate) fn end_private_stage_resolution(&self, id: ChildId, committed: bool) -> Result<()> {
+    pub(crate) fn end_private_stage_resolution(
+        &self,
+        id: ChildId,
+        committed: Option<crate::database::PrivateStageCommitCoordinates>,
+    ) -> Result<()> {
         let mut s = self.lock()?;
         if s.state != LifecycleState::Unavailable
             || !s.closing
@@ -559,11 +579,169 @@ impl<'a> Gate<'a> {
             return Err(denied());
         }
         s.closing = false;
-        s.private_staging = Some(if committed {
-            PrivateStaging::PrivateCommitObserved(id)
+        s.private_staging = Some(if let Some(coordinates) = committed {
+            PrivateStaging::PrivateCommitObserved(id, coordinates)
         } else {
             PrivateStaging::ResolutionUnresolved(id)
         });
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn private_settlement_basis(
+        &self,
+        id: ChildId,
+    ) -> Result<(
+        crate::database::PrivateStageCommitCoordinates,
+        samueldb_resource::PrivateDisposalIdentity<'a>,
+    )> {
+        let s = self.lock()?;
+        let Some(PrivateStaging::PrivateCommitObserved(original, terminal)) = s.private_staging
+        else {
+            return Err(denied());
+        };
+        let child = Self::child(&s, id)?;
+        if original != id
+            || s.state != LifecycleState::Unavailable
+            || s.closing
+            || child.state != ChildState::Unresolved
+            || s.book.as_slice().iter().flatten().any(|c| c.id != id)
+        {
+            return Err(denied());
+        }
+        #[cfg(feature = "d1c-historical-release-fixture")]
+        if child.history.is_some() {
+            return Err(denied());
+        }
+        Ok((terminal, child.grant.private_disposal_identity()))
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn reserve_private_settlement(
+        &self,
+        id: ChildId,
+        settlement: [u8; 16],
+        terminal: crate::database::PrivateStageCommitCoordinates,
+        record: ChargedBuffer<'a, Vec<u8>>,
+        expected_child: samueldb_resource::PrivateDisposalExpectation<'a>,
+    ) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.private_staging != Some(PrivateStaging::PrivateCommitObserved(id, terminal))
+            || s.state != LifecycleState::Unavailable
+            || s.closing
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+        {
+            return Err(denied());
+        }
+        if s.private_settlement_record.is_some()
+            || !expected_child
+                .matches_original(&Self::child(&s, id)?.grant.private_disposal_identity())
+        {
+            return Err(denied());
+        }
+        s.private_settlement_record = Some(PrivateSettlementRecord {
+            exact: record,
+            terminal,
+            expected_child,
+        });
+        s.private_staging = Some(PrivateStaging::SettlementReserved(id, settlement));
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn validate_private_settlement(
+        &self,
+        id: ChildId,
+        settlement: [u8; 16],
+        terminal: crate::database::PrivateStageCommitCoordinates,
+    ) -> Result<()> {
+        let s = self.lock()?;
+        if s.state != LifecycleState::Unavailable || s.closing {
+            return Err(denied());
+        }
+        if s.private_staging == Some(PrivateStaging::PrivateCommitObserved(id, terminal)) {
+            return Ok(());
+        }
+        if (s.private_staging == Some(PrivateStaging::SettlementReserved(id, settlement))
+            || s.private_staging == Some(PrivateStaging::ChildSettled(id, settlement)))
+            && s.private_settlement_record
+                .as_ref()
+                .is_some_and(|r| r.terminal == terminal)
+        {
+            return Ok(());
+        }
+        Err(denied())
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn take_private_child(
+        &self,
+        id: ChildId,
+        settlement: [u8; 16],
+    ) -> Result<RequestGrant<'a>> {
+        let record = {
+            let mut s = self.lock()?;
+            if s.private_staging != Some(PrivateStaging::SettlementReserved(id, settlement))
+                || s.state != LifecycleState::Unavailable
+                || s.closing
+                || Self::child(&s, id)?.state != ChildState::Unresolved
+            {
+                return Err(denied());
+            }
+            #[cfg(feature = "d1c-historical-release-fixture")]
+            if Self::child(&s, id)?.history.is_some() {
+                return Err(denied());
+            }
+            #[cfg(feature = "q0-read-extension")]
+            if Self::child(&s, id)?.attempt.is_some() {
+                return Err(denied());
+            }
+            let record = s.book.as_mut_slice()[id.slot]
+                .take()
+                .ok_or_else(unavailable)?;
+            s.private_staging = Some(PrivateStaging::ChildDisposalPending(id, settlement));
+            record
+        };
+        Ok(record.grant)
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn attest_private_child(
+        &self,
+        id: ChildId,
+        settlement: [u8; 16],
+        receipt: &samueldb_resource::PrivateDisposalReceipt<'a>,
+    ) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.private_staging != Some(PrivateStaging::ChildDisposalPending(id, settlement))
+            || s.book.as_slice().iter().any(Option::is_some)
+            || !s
+                .private_settlement_record
+                .as_ref()
+                .is_some_and(|r| r.expected_child.matches_receipt(receipt))
+        {
+            return Err(denied());
+        }
+        s.private_staging = Some(PrivateStaging::ChildSettled(id, settlement));
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-settlement-fixture")]
+    pub(crate) fn verify_settled_record(
+        &self,
+        id: ChildId,
+        settlement: [u8; 16],
+        exact: &[u8],
+    ) -> Result<()> {
+        let s = self.lock()?;
+        if s.private_staging != Some(PrivateStaging::ChildSettled(id, settlement))
+            || !s
+                .private_settlement_record
+                .as_ref()
+                .is_some_and(|x| x.exact.as_slice() == exact)
+        {
+            return Err(denied());
+        }
         Ok(())
     }
 

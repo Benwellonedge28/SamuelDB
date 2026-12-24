@@ -1969,3 +1969,24 @@ impl RestoreTargetRights {
         self.0 & Self::empty().with(right).0 != 0
     }
 }
+
+/// Separate selected private target rights. No conversion from ordinary,
+/// archive, restore-import or historical rights is available.
+#[cfg(feature = "private-staging-settlement-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivateSettlementRights {
+    settlement: bool,
+    successor: bool,
+}
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl PrivateSettlementRights {
+    pub const fn new(settlement: bool, successor: bool) -> Self {
+        Self {
+            settlement,
+            successor,
+        }
+    }
+    pub(crate) const fn permits_handoff(self) -> bool {
+        self.settlement && self.successor
+    }
+}

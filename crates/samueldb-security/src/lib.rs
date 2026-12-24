@@ -229,3 +229,10 @@ pub use samueldb_core::HistoryFixtureComparisonTerminal as HistoricalComparisonF
 /// Opaque selected point terminal provenance, not ordinary entitlement.
 #[cfg(feature = "historical-point-policy-fixture")]
 pub use samueldb_core::HistoryFixturePointTerminal as HistoricalPointFixtureTerminal;
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use permission::PrivateSettlementRights;
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use policy::{PrivateSettlementPolicy, PrivateSettlementScope};
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use principal::BoundPrivateSettlementPolicy;

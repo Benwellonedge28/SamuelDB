@@ -310,3 +310,7 @@ TEST-F801630D54F40DAD4578-R232-01 (NotRun): Actual live Core owner creates an em
 ## Rev255 — private latest-create cleanup identity comparison
 
 **REQ-F801630D54F40DAD4578-R255-01.** validate_retirement_owner MUST compare the exact original Catalog binding to the supplied Core cleanup-only identity (instance, StoreID, scope, provider qualification and generation), exact same charged inventory ledger, original latest private create window/key/digest and successor coordinates. Reject unresolved, empty, mismatching or foreign inventory. This read-only comparison exposes no descriptor, grants no cleanup or writer authority and does not prove physical drainage, terminal publication or current writer permission. Transaction separately verifies its exact terminal child and prior scan. No new dependency or format.
+
+## Rev258 — exact original retired identity projection
+
+**REQ-F801630D54F40DAD4578-R258-01.** retirement_identity MUST perform existing complete exact original private Catalog cleanup comparison (actual original root, lease, provider, StoreID, scope revision, latest prepared create window/key/digest, exact coordinates and charged ledger) before returning only an inert same-instance root projection from the actual original Catalog owner. Raw IDs or equal labels MUST NOT create the projection. The projection retains neither Catalog entries nor authorization; Transaction's selected positive actual retirement and Core/Registry settlement own subsequent state transitions.

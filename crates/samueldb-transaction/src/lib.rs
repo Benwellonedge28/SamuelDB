@@ -479,12 +479,16 @@ pub use retry::{
     ReplayKey, ReplayLookup, ReplayState, ReservationCandidateProgress, ReservationLocation,
     RowOutcomeLedger, RowReplayBinding, TerminalCandidate, TerminalCandidateProgress, WindowFence,
 };
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use state::PrivateImportSettlementDisposition;
 #[cfg(feature = "d1c-id1")]
 pub use state::{
     PlannedPrivateImportOperation, PreparedPrivateImportPlan, PrivateCreateTerminal,
     PrivateImportStage, ProspectivePrivateImportImage, RecoveredImportStageCandidate,
     RecoveredStateCandidate, RecoveredStateSource,
 };
+#[cfg(feature = "private-staging-settlement-fixture")]
+pub use transaction::PrivateOriginalLogicalDrain;
 #[cfg(feature = "d1c-id1")]
 pub use transaction::{
     DurableCreateStage, LocalCreateCoordinator, LocalCreateProgress, LocalPointResult,
