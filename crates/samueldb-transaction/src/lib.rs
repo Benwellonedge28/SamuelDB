@@ -489,6 +489,8 @@ pub use state::{
     PrivateImportStage, ProspectivePrivateImportImage, RecoveredImportStageCandidate,
     RecoveredStateCandidate, RecoveredStateSource,
 };
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use state::{PreparedPrivateNextExtent, PrivateStageReplayCandidate};
 #[cfg(feature = "private-staging-settlement-fixture")]
 pub use transaction::PrivateOriginalLogicalDrain;
 #[cfg(feature = "d1c-id1")]

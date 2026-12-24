@@ -238,3 +238,7 @@ Actual selected local evidence is maintained separately; production historical q
 ## Revision 252 — Existing-edge inert Registry record forwarding
 
 The separate default-off relocation-authority-fixture implies d1c-id1 and forwards only the existing Core relocation-authority-fixture selector for the inert canonical Registry record types. No new direct dependency or ordinary activation. Actual lock/physical provider qualification remains Native and Platform owned.
+
+## Rev260 selected private dispatch permit forwarding
+
+The separate default-off private-staging-dispatch-fixture forwards only existing d1c-id1 and existing Core private-staging-dispatch-fixture dependency edge. No new dependency or ordinary profile selection. This exposes the exact opaque selected Core authority to concrete provider owners, not new StorageAPI authority or ordinary write. Doc79 CONT-02/04/06.

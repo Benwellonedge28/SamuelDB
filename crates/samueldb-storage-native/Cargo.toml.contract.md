@@ -305,3 +305,7 @@ The default-off d1c-process-crash-verify adjunct selects only already admitted d
 ## Revision 252 — Selected local authority mediation
 
 The independent default-off relocation-authority-fixture implies d1c-id1 and forwards only the existing Platform and StorageAPI relocation-authority-fixture selectors. No new dependency, default feature, executable, production writer qualification or restore activation. Ordinary D1C does not admit these distinct selected provider types. Actual locked/offline scoped graph and strict Clippy evidence separate.
+
+## Rev260 selected exact private dispatch profile
+
+Default remains empty. New private-staging-dispatch-fixture explicitly selects existing d1c-process-crash-verify plus the separately selected private-staging-dispatch-fixture in existing StorageAPI and Platform dependencies only. No new dependency, default feature or ordinary provider expansion. Prior process-only, historical and relocation observation profiles do not enable selected writable adoption/append. Doc79 CONT-02–07; exact dependency closures and negative disabled-feature visibility verified separately.

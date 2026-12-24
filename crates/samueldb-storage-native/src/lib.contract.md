@@ -390,3 +390,7 @@ Expose NativePrivateReadDisposed only under the existing selected process-verifi
 ## Rev259 nonserving private successor custody export
 
 Expose opaque NativePrivateSuccessorCustody only under existing selected process-verification profile. It owns a genuine independently observed exclusive original physical lock, all original charged read observations and checked prior physical dispositions, without conversion to NativeFence or public writer. It is not Core/Registry adoption, typed policy or plan authority, actual append or production qualification. No dependency or default feature activation.
+
+## Rev260 selected private physical export
+
+Export inert NativePriorAppendProvenance only under existing process diagnostic scope, and NativePrivateWritableCustody / NativePrivateWalAppend only under the new separately selected private-staging-dispatch-fixture. Neither ordinary D1C nor process-only/relocation/historical observation gains writable adoption. Actual current private Core permit is forwarded solely via existing StorageAPI dependency, and actual selected Platform private provider via existing Platform edge. No general writer, raw descriptor, public effect receipt or production claim.

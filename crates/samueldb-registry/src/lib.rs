@@ -118,3 +118,6 @@ pub use registry::{PrivateHandoff, PrivateHandoffReservation};
 
 #[cfg(feature = "private-staging-successor-fixture")]
 pub use registry::PrivateSuccessorSelection;
+
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use registry::{PrivateClaimDisposition, PrivateQualifiedClaim};

@@ -68,6 +68,10 @@ pub use filesystem::{
     CapturedFixtureRead, DisposableReadParent, FixtureAppendCustody, FixtureAppendEvidence,
     FixtureReadInspection, FixtureReadMember, FixtureReadTarget,
 };
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use filesystem::{
+    FixturePrivateAppendSelection, FixturePrivateWalAppend, FixturePrivateWritableCustody,
+};
 
 #[cfg(feature = "d1c-id1")]
 pub use capabilities::Mode3Requirements;

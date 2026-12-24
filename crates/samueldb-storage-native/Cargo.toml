@@ -20,6 +20,7 @@ p1r1-frame0=["dep:samueldb-resource","samueldb-resource/g1-v","dep:samueldb-erro
 d1c-process-crash-verify = ["d1c-id1", "samueldb-platform/d1c-process-crash-verify"]
 historical-diagnostic-drain-fixture = ["d1c-id1", "samueldb-resource/historical-diagnostic-drain-fixture", "samueldb-storage-api/historical-diagnostic-drain-fixture"]
 relocation-authority-fixture = ["d1c-id1", "samueldb-storage-api/relocation-authority-fixture", "samueldb-platform/relocation-authority-fixture"]
+private-staging-dispatch-fixture = ["d1c-process-crash-verify", "samueldb-storage-api/private-staging-dispatch-fixture", "samueldb-platform/private-staging-dispatch-fixture"]
 [dependencies]
 samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }

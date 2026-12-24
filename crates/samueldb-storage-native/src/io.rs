@@ -148,6 +148,35 @@ impl<'a> Origin<'a> {
             && self.sequence == sequence
             && self.extent.end() == length
     }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) fn same_retirement_origin(self, other: Self) -> bool {
+        self.attempt_sequence == other.attempt_sequence
+            && self.dispatch_sequence == other.dispatch_sequence
+            && self.sequence == other.sequence
+            && self.media == other.media
+            && self.extent == other.extent
+            && self.wal == other.wal
+    }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) fn retirement_provenance(
+        self,
+        digest: [u8; 32],
+        frames: u64,
+        last_kind: Option<u16>,
+    ) -> Result<NativePriorAppendProvenance> {
+        let ordinal = frames.checked_sub(1).ok_or_else(crate::refused)?;
+        Ok(NativePriorAppendProvenance {
+            media: self.media,
+            extent: self.extent,
+            attempt_sequence: self.attempt_sequence,
+            dispatch_sequence: self.dispatch_sequence,
+            sequence: self.sequence,
+            wal: self.wal,
+            digest,
+            last_ordinal: ordinal,
+            last_kind: last_kind.ok_or_else(crate::refused)?,
+        })
+    }
     fn matches(
         self,
         binding: &PhysicalBinding<'_, 'a>,
@@ -162,6 +191,51 @@ impl<'a> Origin<'a> {
             && self.media == binding.media()
             && self.extent == binding.extent()
             && self.wal == object.wal.witness()
+    }
+}
+/// Inert old, actual successful same-file append/barrier and checked
+/// complete prefix coordinates. Old attempt/dispatch values are provenance,
+/// never a reusable grant, current lease or append authorization.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct NativePriorAppendProvenance {
+    media: MediaTuple,
+    extent: ObjectExtent,
+    attempt_sequence: u64,
+    dispatch_sequence: u64,
+    sequence: u64,
+    wal: WalWitness,
+    digest: [u8; 32],
+    last_ordinal: u64,
+    last_kind: u16,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl NativePriorAppendProvenance {
+    pub const fn media(&self) -> MediaTuple {
+        self.media
+    }
+    pub const fn extent(&self) -> ObjectExtent {
+        self.extent
+    }
+    pub const fn attempt_sequence(&self) -> u64 {
+        self.attempt_sequence
+    }
+    pub const fn dispatch_sequence(&self) -> u64 {
+        self.dispatch_sequence
+    }
+    pub const fn sequence(&self) -> u64 {
+        self.sequence
+    }
+    pub const fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub const fn last_ordinal(&self) -> u64 {
+        self.last_ordinal
+    }
+    pub const fn last_kind(&self) -> u16 {
+        self.last_kind
+    }
+    pub(crate) fn matches_wal(&self, prior: WalWitness) -> bool {
+        self.wal == prior
     }
 }
 pub(crate) struct Pending<'a> {

@@ -102,3 +102,9 @@ pub use database::{
     PrivatePendingSuccessor, PrivateSuccessorObservation, PrivateSuccessorPermit,
     PrivateSuccessorPort, QualifiedPrivateSuccessor,
 };
+
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use database::{
+    PrivateDispatchCommitCoordinates, PrivateDispatchObservation, PrivateDispatchPermit,
+    PrivateDispatchPhase, PrivateDispatchPort, PrivateDispatchResult,
+};

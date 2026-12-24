@@ -228,3 +228,9 @@ Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately
 Selected private-staging-successor-fixture is default-off and forwards selected private settlement; no new dependency or ordinary provider behavior.
 
 Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected default-off private dispatch forwards prior successor only; no new dependency or ordinary provider broadening.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.

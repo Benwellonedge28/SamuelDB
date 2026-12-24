@@ -157,6 +157,10 @@ pub struct RetiredNativeWal<'a> {
     pair: FilePair,
     media: MediaTuple,
     digest: [u8; 32],
+    #[cfg(feature = "d1c-process-crash-verify")]
+    frames: u64,
+    #[cfg(feature = "d1c-process-crash-verify")]
+    last_kind: Option<u16>,
 }
 impl<'a> RetiredNativeWal<'a> {
     pub fn bytes(&self) -> &[u8] {
@@ -187,6 +191,8 @@ pub struct NativeSourceDrained {
     pub(crate) prior_meta: StoreMeta,
     #[cfg(feature = "d1c-process-crash-verify")]
     pub(crate) prior_descriptor: CurrentDescriptor,
+    #[cfg(feature = "d1c-process-crash-verify")]
+    prior_append: Option<crate::io::NativePriorAppendProvenance>,
     media: MediaTuple,
     pair: FilePair,
     length: u64,
@@ -194,6 +200,10 @@ pub struct NativeSourceDrained {
     authority_generation: Option<u64>,
 }
 impl NativeSourceDrained {
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub fn prior_append(&self) -> Option<&crate::io::NativePriorAppendProvenance> {
+        self.prior_append.as_ref()
+    }
     pub const fn media(&self) -> MediaTuple {
         self.media
     }
@@ -382,10 +392,14 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
                 }
                 self.check_genesis_anchor(&object, g)?;
             }
-            let scan = crate::scan_physical(FileKind::Wal, exact, g)?;
-            if !matches!(scan, crate::PhysicalScan::Complete { .. }) {
+            let (scan, _last_kind) =
+                crate::recovery::scan_physical_details(FileKind::Wal, exact, g)?;
+            let crate::PhysicalScan::Complete {
+                frames: _frames, ..
+            } = scan
+            else {
                 return Err(crate::indeterminate());
-            }
+            };
             let header = samueldb_encoding::verify_f1_header(
                 FileKind::Wal,
                 exact.get(..64).ok_or_else(crate::invalid)?,
@@ -401,6 +415,10 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
                 pair: object.pair,
                 media: self.media,
                 digest,
+                #[cfg(feature = "d1c-process-crash-verify")]
+                frames: _frames,
+                #[cfg(feature = "d1c-process-crash-verify")]
+                last_kind: _last_kind,
             })
         })();
         self.active = None;
@@ -449,6 +467,29 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             .as_ref()
             .ok_or_else(crate::indeterminate)?
             .descriptor;
+        // Capture the exact actual old successful and possible origin before
+        // retirement clears live writer/barrier state. Never infer it from
+        // supplied bytes or the recovered terminal's ordinal.
+        #[cfg(feature = "d1c-process-crash-verify")]
+        let prior_origin = if self.last_sequence == 0 {
+            None
+        } else {
+            match (
+                self.last_successful,
+                self.last_possible,
+                self.confirmed_prefix_digest.get(),
+            ) {
+                (Some(success), Some(possible), Some(digest))
+                    if success.same_retirement_origin(possible) =>
+                {
+                    Some((success, digest))
+                }
+                _ => {
+                    self.poison_platform();
+                    return Err(crate::indeterminate());
+                }
+            }
+        };
         let retired = match self.retire_active_wal(object, exact, g) {
             Ok(retired) => retired,
             Err(e) => {
@@ -459,6 +500,20 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         let length = u64::try_from(retired.bytes().len()).map_err(|_| crate::overflow());
         let pair = retired.pair();
         let digest = retired.digest();
+        #[cfg(feature = "d1c-process-crash-verify")]
+        let prior_append = prior_origin
+            .map(|(origin, confirmed)| {
+                if confirmed != digest {
+                    return Err(crate::indeterminate());
+                }
+                let provenance =
+                    origin.retirement_provenance(digest, retired.frames, retired.last_kind)?;
+                if !provenance.matches_wal(prior_wal) {
+                    return Err(crate::indeterminate());
+                }
+                Ok(provenance)
+            })
+            .transpose();
         let checked = self
             .recheck_retired_wal(&retired, g)
             .and_then(|()| recheck_authority(&self, g))
@@ -466,6 +521,14 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         let released = retired.release_checked();
         let length = match checked.and_then(|length| released.map(|()| length)) {
             Ok(length) => length,
+            Err(e) => {
+                self.poison_platform();
+                return Err(e);
+            }
+        };
+        #[cfg(feature = "d1c-process-crash-verify")]
+        let prior_append = match prior_append {
+            Ok(provenance) => provenance,
             Err(e) => {
                 self.poison_platform();
                 return Err(e);
@@ -487,6 +550,9 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             prior_meta: self.meta,
             #[cfg(feature = "d1c-process-crash-verify")]
             prior_descriptor,
+            #[cfg(feature = "d1c-process-crash-verify")]
+            prior_append,
+
             media: self.media,
             pair,
             length,
@@ -994,6 +1060,8 @@ mod tests {
                 assert_eq!(drained.length(), 64);
                 assert_eq!(drained.media(), media());
                 assert_eq!(drained.authority_generation(), None);
+                #[cfg(feature = "d1c-process-crash-verify")]
+                assert!(drained.prior_append().is_none());
                 assert_eq!(
                     drained.digest(),
                     crate::checksum::digest(

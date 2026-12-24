@@ -531,3 +531,157 @@ impl<'h, 'a, 's> BoundPrivateExecutionPolicy<'h, 'a, 's> {
         self.check(permit, observed, true, grant)
     }
 }
+
+/// Selected actual private dispatch authorization. Holds the exact fresh
+/// Core permit and independently bound current successor policy only. It is
+/// not a receipt, durable outcome, or writable provider. Cannot be forged,
+/// detached, serialized, copied, or used with a different dispatch.
+/// ```compile_fail
+/// use samueldb_security::PrivateDispatchAuthorization;
+/// fn forge<'x,'p,'h,'a,'s>() -> PrivateDispatchAuthorization<'x,'p,'h,'a,'s> {
+///     PrivateDispatchAuthorization { owner: todo!(), permit: todo!(), phase: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-dispatch-fixture")]
+#[must_use]
+pub struct PrivateDispatchAuthorization<'x, 'p, 'h, 'a, 's> {
+    owner: &'x BoundPrivateExecutionPolicy<'h, 'a, 's>,
+    permit: &'x samueldb_core::PrivateDispatchPermit<'p, 'a>,
+    phase: DispatchAuthorizationPhase,
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum DispatchAuthorizationPhase {
+    Ready,
+    Armed,
+    Observed,
+    Refused,
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'h, 'a, 's> BoundPrivateExecutionPolicy<'h, 'a, 's> {
+    fn check_actual_dispatch(
+        &self,
+        permit: &samueldb_core::PrivateDispatchPermit<'_, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        expected: samueldb_core::PrivateDispatchPhase,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current(true)?;
+        permit.validate_current()?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        let h = observed.handoff;
+        if permit.phase() != expected
+            || !permit.same_ledger(grant)
+            || !self.successor.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || self.successor.same_instance(&self.original)
+            || id.store_id() != h.original.store_id()
+            || old.store_id() != id.store_id()
+            || id.incarnation() != observed.successor_incarnation
+            || old.incarnation() >= id.incarnation()
+            || old.provider() != observed.original_provider
+            || old.generation() != observed.original_generation
+            || id.provider() != h.successor_owner
+            || id.generation() != h.successor_generation
+            || h.original != permit.original()
+            || h.successor != permit.next()
+            || h.settlement_id != permit.settlement_id()
+            || permit.child_sequence() == 0
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        if permit.basis() != h.plan || permit.record() != observed.record {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, true, grant)?;
+        permit.validate_current()?;
+        if permit.phase() != expected {
+            return Err(denied());
+        }
+        self.policy.current(true)
+    }
+    /// Exact current preflight only: validates separately reviewed dispatch
+    /// right and physical plan identities during Prepared, without issuing
+    /// any actual dispatch authorization or consuming the one-use marker.
+    pub fn check_dispatch_preflight(
+        &self,
+        permit: &samueldb_core::PrivateDispatchPermit<'_, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_actual_dispatch(
+            permit,
+            observed,
+            samueldb_core::PrivateDispatchPhase::Prepared,
+            grant,
+        )
+    }
+    /// One genuine fresh selected private dispatch, not the previous S5
+    /// prospective rights check. Exact current original owner and successor
+    /// root, independent dispatch rights, original S4 record, full plan and
+    /// distinct exact fresh operation must match before one-use issuance.
+    pub fn authorize_dispatch<'x, 'p>(
+        &'x self,
+        permit: &'x samueldb_core::PrivateDispatchPermit<'p, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateDispatchAuthorization<'x, 'p, 'h, 'a, 's>> {
+        self.check_actual_dispatch(
+            permit,
+            observed,
+            samueldb_core::PrivateDispatchPhase::DispatchPending,
+            grant,
+        )?;
+        self.policy.bind_dispatch_once()?;
+        permit.validate_current()?;
+        self.policy.current(true)?;
+        Ok(PrivateDispatchAuthorization {
+            owner: self,
+            permit,
+            phase: DispatchAuthorizationPhase::Ready,
+        })
+    }
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'a> PrivateDispatchAuthorization<'_, '_, '_, 'a, '_> {
+    /// Arm once, immediately before the separately owned physical effect.
+    /// Any error after entry is sticky refusal and no repeated arm is allowed.
+    pub fn recheck_before_effect(&mut self, grant: &mut RequestGrant<'a>) -> Result<()> {
+        if self.phase != DispatchAuthorizationPhase::Ready {
+            return Err(denied());
+        }
+        self.phase = DispatchAuthorizationPhase::Refused;
+        self.owner.check_actual_dispatch(
+            self.permit,
+            self.owner.policy.exact_scope(),
+            samueldb_core::PrivateDispatchPhase::DispatchPending,
+            grant,
+        )?;
+        self.phase = DispatchAuthorizationPhase::Armed;
+        Ok(())
+    }
+    /// Recheck current original dispatch authorization after actual effect
+    /// observations but before positive private terminal handling. Refusal
+    /// after possible effect cannot imply abort, retry or resource release.
+    /// Terminal actuality and accounting remain the other exact owners.
+    pub fn recheck_outcome(&mut self, grant: &mut RequestGrant<'a>) -> Result<()> {
+        if self.phase != DispatchAuthorizationPhase::Armed {
+            return Err(denied());
+        }
+        self.phase = DispatchAuthorizationPhase::Refused;
+        self.owner.check_actual_dispatch(
+            self.permit,
+            self.owner.policy.exact_scope(),
+            samueldb_core::PrivateDispatchPhase::DispatchPending,
+            grant,
+        )?;
+        self.phase = DispatchAuthorizationPhase::Observed;
+        Ok(())
+    }
+}

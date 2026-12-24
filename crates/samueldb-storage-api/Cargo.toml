@@ -19,6 +19,7 @@ d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-encoding"
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-encoding", "samueldb-encoding/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 historical-diagnostic-drain-fixture = ["d1c-id1", "samueldb-core/d1c-historical-release-fixture"]
 relocation-authority-fixture = ["d1c-id1", "samueldb-core/relocation-authority-fixture"]
+private-staging-dispatch-fixture = ["d1c-id1", "samueldb-core/private-staging-dispatch-fixture"]
 [dependencies]
 samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
 samueldb-encoding = { path = "../samueldb-encoding", default-features = false, optional = true }

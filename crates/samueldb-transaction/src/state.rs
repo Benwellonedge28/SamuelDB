@@ -1431,10 +1431,26 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &core::sync::atomic::AtomicBool,
     ) -> samueldb_error::Result<ProspectivePrivateImportImage<'a>> {
+        self.materialize_operations(self.operations().len(), current, g, c)
+    }
+
+    fn materialize_operations(
+        &self,
+        selected: usize,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<ProspectivePrivateImportImage<'a>> {
         use samueldb_storage_api::{D1cObjectDescriptor, D1cRowEffect};
         use samueldb_wal::{Begin, Commit, Mutation, OperationKey, Record};
         self.recheck_target(current, g, c)?;
         let base = self.base_coordinates();
+        let operations = self
+            .operations()
+            .get(..selected)
+            .ok_or_else(crate::replay_denied)?;
+        let last = operations.last().ok_or_else(crate::replay_denied)?;
+        let coordinates = (last.proposed_position(), base.1, base.2);
         let mut parsed = g.try_retained_vector(base.1)?;
         let materialized = (|| {
             for (index, record) in current
@@ -1474,7 +1490,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                         })
                         .map_err(|_| crate::replay_exhausted())?;
                 }
-                let count = self.operations().iter().try_fold(0u64, |count, op| {
+                let count = operations.iter().try_fold(0u64, |count, op| {
                     op.terminal
                         .checked_sub(op.first)
                         .and_then(|n| n.checked_add(1))
@@ -1490,7 +1506,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                         .ok_or_else(crate::replay_corrupt)?
                         .try_into()
                         .map_err(|_| crate::replay_corrupt())?;
-                    for op in self.operations() {
+                    for op in operations {
                         import_cancel(c)?;
                         let b = op.binding();
                         let decoded = samueldb_storage_api::decode_d1c_write_request(
@@ -1669,11 +1685,10 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                             .map_err(|_| crate::replay_exhausted())?;
                     }
                     let mut rows = g.try_retained_vector(
-                        u64::try_from(self.operations().len())
-                            .map_err(|_| crate::replay_exhausted())?,
+                        u64::try_from(operations.len()).map_err(|_| crate::replay_exhausted())?,
                     )?;
                     let result = (|| {
-                        for op in self.operations() {
+                        for op in operations {
                             rows.try_push_owned(PrivateImportStage {
                                 binding: op.binding(),
                                 request: op.request(),
@@ -1691,7 +1706,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                             g,
                             c,
                         )?;
-                        let matches = replay.coordinates() == self.coordinates;
+                        let matches = replay.coordinates() == coordinates;
                         replay.release_checked()?;
                         if !matches {
                             return Err(crate::replay_corrupt());
@@ -1713,7 +1728,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
             Ok(digest) => Ok(ProspectivePrivateImportImage {
                 bytes,
                 digest,
-                coordinates: self.coordinates,
+                coordinates,
             }),
             Err(e) => {
                 bytes.release_checked()?;
@@ -2024,6 +2039,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
 pub struct PrivateNextStageIntent<'h, 'a> {
     plan: PreparedPrivateImportPlan<'a>,
     basis: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    record: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
     successor: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
     original: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
     store: samueldb_core::database_id::StoreId,
@@ -2071,6 +2087,8 @@ impl<'h, 'a> PrivateNextStageIntent<'h, 'a> {
         let old = permit.original_identity();
         if !permit.same_ledger(g)
             || !self.basis.same_ledger(g)
+            || !self.record.same_ledger(g)
+            || !import_bytes_equal(self.record.as_slice(), permit.record(), g, c)?
             || !self.successor.same_instance(id.instance())
             || !self.original.same_instance(old.instance())
             || id.store_id() != self.store
@@ -2094,6 +2112,7 @@ impl<'h, 'a> PrivateNextStageIntent<'h, 'a> {
         self.plan
             .release_checked()
             .and(self.basis.release_checked())
+            .and(self.record.release_checked())
     }
 }
 
@@ -2212,18 +2231,26 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         let successor = id.instance().project_to_host(host)?;
         let original = old.instance().project_to_host(host)?;
         let basis = copy_import_bytes(expected_basis, g, c)?;
+        let record = match copy_import_bytes(permit.record(), g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                basis.release_checked()?;
+                return Err(e);
+            }
+        };
         let checked = permit.validate_current().and(import_cancel(c));
         if let Err(e) = checked {
-            basis.release_checked()?;
+            basis.release_checked().and(record.release_checked())?;
             return Err(e);
         }
         let Some(plan) = slot.take() else {
-            basis.release_checked()?;
+            basis.release_checked().and(record.release_checked())?;
             return Err(crate::replay_denied());
         };
         Ok(PrivateNextStageIntent {
             plan,
             basis,
+            record,
             successor,
             original,
             store: id.store_id(),
@@ -2236,6 +2263,382 @@ impl<'a> PreparedPrivateImportPlan<'a> {
             settlement: permit.settlement_id(),
             child: permit.child_sequence(),
             terminal: permit.terminal(),
+        })
+    }
+}
+
+/// Immutable prospective exact first-stage extent. No Native write capability
+/// nor positive terminal evidence. Full prefix is retained with canonical suffix.
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub struct PreparedPrivateNextExtent<'a> {
+    image: ProspectivePrivateImportImage<'a>,
+    prefix_len: usize,
+    context: samueldb_wal::WalContext,
+    settlement: [u8; 16],
+    successor: u64,
+    child: u64,
+    tx: [u8; 16],
+    request_digest: [u8; 32],
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl PreparedPrivateNextExtent<'_> {
+    pub fn prefix(&self) -> &[u8] {
+        &self.image.bytes()[..self.prefix_len]
+    }
+    pub fn suffix(&self) -> &[u8] {
+        &self.image.bytes()[self.prefix_len..]
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.image.bytes()
+    }
+    pub fn expected_digest(&self) -> [u8; 32] {
+        self.image.digest()
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.image.coordinates()
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        self.image.release_checked()
+    }
+}
+
+/// Exact independently replayed typed private row terminal candidate and
+/// complete actual observed prefix. The static owner separately proves real
+/// Native append and file barrier; copied prospective bytes are no authority.
+/// This is not general Model adoption, receipt or following-stage admission.
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub struct PrivateStageReplayCandidate<'a> {
+    replay: RecoveredImportStageCandidate<'a>,
+    actual: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    key: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    store: [u8; 16],
+    client: [u8; 16],
+    terminal: samueldb_core::PrivateDispatchCommitCoordinates,
+    digest: [u8; 32],
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl PrivateStageReplayCandidate<'_> {
+    pub fn binding(&self) -> crate::RowReplayBinding<'_> {
+        crate::RowReplayBinding {
+            key: crate::ReplayKey {
+                store: self.store,
+                tenant: self.store,
+                client: self.client,
+                window: 1,
+                kind: "d1c.write",
+                key: self.key.as_slice(),
+            },
+            tx: self.terminal.transaction,
+            digest: self.digest,
+        }
+    }
+    pub fn position(&self) -> u64 {
+        self.terminal.position
+    }
+    pub fn location(&self) -> crate::ReservationLocation {
+        crate::ReservationLocation {
+            writer: self.terminal.wal_writer,
+            object: self.terminal.wal_object,
+            ordinal: self.terminal.wal_ordinal,
+        }
+    }
+    pub fn effect_count(&self) -> u64 {
+        self.terminal.effect_count
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.replay.coordinates()
+    }
+    pub fn actual_bytes(&self) -> &[u8] {
+        self.actual.as_slice()
+    }
+    pub fn private_commit_coordinates(&self) -> samueldb_core::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        self.replay
+            .release_checked()
+            .and(self.actual.release_checked())
+            .and(self.key.release_checked())
+    }
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'h, 'a> PrivateNextStageIntent<'h, 'a> {
+    fn validate_dispatch_identity(
+        &self,
+        permit: &samueldb_core::PrivateDispatchPermit<'_, 'a>,
+        prior: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        permit.validate_current()?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        if !permit.same_ledger(g)
+            || !self.basis.same_ledger(g)
+            || !self.record.same_ledger(g)
+            || !self.successor.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || id.store_id() != self.store
+            || old.store_id() != self.store
+            || id.provider() != self.successor_provider
+            || id.generation() != self.successor_generation
+            || old.provider() != self.original_provider
+            || old.generation() != self.original_generation
+            || permit.original().scope() != self.original_scope
+            || permit.next().scope() != self.next_scope
+            || permit.child_sequence() != self.child
+            || permit.settlement_id() != self.settlement
+            || permit.terminal() != self.terminal
+            || !import_bytes_equal(self.basis.as_slice(), permit.basis(), g, c)?
+            || !import_bytes_equal(self.record.as_slice(), permit.record(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let original = self
+            .plan
+            .verify_original_terminal(permit.original(), prior, g, c)?;
+        let b = original.binding();
+        let prior_terminal = samueldb_core::PrivateStageCommitCoordinates {
+            transaction: b.tx,
+            object: b.object,
+            position: original.position(),
+            wal_writer: original.location().writer,
+            wal_object: original.location().object,
+            wal_ordinal: original.location().ordinal,
+        };
+        let op = self.operation();
+        let planned = op.binding();
+        let next = permit.next();
+        if prior_terminal != self.terminal
+            || next.store_id().bytes() != planned.key.store
+            || next.scope().tenant() != planned.key.tenant
+            || next.scope().client() != planned.key.client
+            || next.window() != planned.key.window
+            || next.kind() != planned.key.kind
+            || next.digest() != planned.digest
+            || !import_bytes_equal(next.key(), planned.key.key, g, c)?
+            || samueldb_wal::request_digest(op.request(), g, c)? != planned.digest
+            || op.first
+                != self
+                    .terminal
+                    .wal_ordinal
+                    .checked_add(1)
+                    .ok_or_else(crate::replay_exhausted)?
+            || op.position
+                != self
+                    .terminal
+                    .position
+                    .checked_add(1)
+                    .ok_or_else(crate::replay_exhausted)?
+        {
+            return Err(crate::replay_denied());
+        }
+        permit.validate_current()?;
+        import_cancel(c)
+    }
+
+    /// Prepare only the first selected fresh row batch under the exact current
+    /// selected Prepared permit and actual original readback. No physical effect.
+    pub fn prepare_next_extent(
+        &self,
+        permit: &samueldb_core::PrivateDispatchPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PreparedPrivateNextExtent<'a>> {
+        if permit.phase() != samueldb_core::PrivateDispatchPhase::Prepared {
+            return Err(crate::replay_denied());
+        }
+        self.validate_dispatch_identity(permit, current, g, c)?;
+        let image = self.plan.materialize_operations(1, current, g, c)?;
+        let valid = (|| {
+            if image.coordinates() != self.proposed_coordinates()
+                || image.bytes().len() <= current.bytes().len()
+                || !import_bytes_equal(
+                    image
+                        .bytes()
+                        .get(..current.bytes().len())
+                        .ok_or_else(crate::replay_corrupt)?,
+                    current.bytes(),
+                    g,
+                    c,
+                )?
+            {
+                return Err(crate::replay_corrupt());
+            }
+            permit.validate_current()?;
+            import_cancel(c)
+        })();
+        if let Err(e) = valid {
+            image.release_checked()?;
+            return Err(e);
+        }
+        let b = self.operation().binding();
+        Ok(PreparedPrivateNextExtent {
+            image,
+            prefix_len: current.bytes().len(),
+            context: current.context(),
+            settlement: self.settlement,
+            successor: self.successor.sequence(),
+            child: self.child,
+            tx: b.tx,
+            request_digest: b.digest,
+        })
+    }
+
+    /// After the static Native owner has independently obtained genuine actual
+    /// append and file barrier evidence, compare its independently retained old
+    /// and complete current observed scans against the exact prepared extent.
+    /// A positive return is a typed replay candidate, never physical proof
+    /// itself; after any unknown physical effect Core retains original debt.
+    pub fn verify_written_next(
+        &self,
+        permit: &samueldb_core::PrivateDispatchPermit<'_, 'a>,
+        extent: &PreparedPrivateNextExtent<'a>,
+        prior: &samueldb_wal::SegmentScan<'_, 'a>,
+        observed: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateStageReplayCandidate<'a>> {
+        use samueldb_wal::Record;
+        if permit.phase() != samueldb_core::PrivateDispatchPhase::DispatchPending {
+            return Err(crate::replay_denied());
+        }
+        self.validate_dispatch_identity(permit, prior, g, c)?;
+        let op = self.operation();
+        let planned = op.binding();
+        if !extent.image.bytes.same_ledger(g)
+            || !observed.same_ledger(g)
+            || extent.context != self.plan.context
+            || extent.settlement != self.settlement
+            || extent.successor != self.successor.sequence()
+            || extent.child != self.child
+            || extent.tx != planned.tx
+            || extent.request_digest != planned.digest
+            || extent.coordinates() != self.proposed_coordinates()
+            || extent.prefix_len != prior.bytes().len()
+            || core::ptr::eq(extent.prefix(), prior.bytes())
+            || core::ptr::eq(extent.bytes(), observed.bytes())
+            || observed.context() != extent.context
+            || !observed.complete()
+            || observed.sealed()
+            || observed.has_open_batch()
+            || observed.observed_digest() != extent.expected_digest()
+            || !import_bytes_equal(extent.prefix(), prior.bytes(), g, c)?
+            || !import_bytes_equal(extent.bytes(), observed.bytes(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let last = observed
+            .records()
+            .last()
+            .ok_or_else(crate::replay_corrupt)?;
+        let Record::Commit(commit) = last.record() else {
+            return Err(crate::replay_denied());
+        };
+        let effect_count = u64::from(commit.count)
+            .checked_sub(1)
+            .ok_or_else(crate::replay_corrupt)?;
+        if commit.tx != planned.tx
+            || commit.digest != planned.digest
+            || commit.position != op.position
+            || commit.first != op.first
+            || last.ordinal() != op.terminal
+            || effect_count == 0
+            || op
+                .terminal
+                .checked_sub(op.first)
+                .and_then(|v| v.checked_sub(1))
+                != Some(effect_count)
+        {
+            return Err(crate::replay_denied());
+        }
+        let mut creates = g.try_retained_vector(self.base_coordinates().1)?;
+        let replay = (|| {
+            for e in self.plan.creates.replay().entries() {
+                creates
+                    .try_push_owned(e.binding())
+                    .map_err(|_| crate::replay_exhausted())?;
+            }
+            let r = RecoveredImportStageCandidate::verify(
+                prior,
+                observed,
+                self.plan.context,
+                self.plan.digest,
+                extent.expected_digest(),
+                creates.as_slice(),
+                &[PrivateImportStage {
+                    binding: planned,
+                    request: op.request(),
+                }],
+                g,
+                c,
+            )?;
+            let checked = (|| {
+                let outcome = r
+                    .rows()
+                    .inspect_candidate(planned.key, Some(planned.digest), g)?;
+                if r.coordinates() != self.proposed_coordinates()
+                    || r.rows().len() != 1
+                    || !matches!(outcome,crate::ReplayLookup::KnownDecision(crate::TerminalCandidate::Committed{position,location})
+                        if position==commit.position&&location.writer==extent.context.writer&&location.object==extent.context.object&&location.ordinal==last.ordinal())
+                {
+                    return Err(crate::replay_denied());
+                }
+                permit.validate_current()?;
+                import_cancel(c)
+            })();
+            match checked {
+                Ok(()) => Ok(r),
+                Err(e) => {
+                    r.release_checked()?;
+                    Err(e)
+                }
+            }
+        })();
+        if let Err(e) = creates.release_checked() {
+            if let Ok(r) = replay {
+                r.release_checked()?;
+            }
+            return Err(e);
+        }
+        let replay = replay?;
+        let actual = match copy_import_bytes(observed.bytes(), g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                replay.release_checked()?;
+                return Err(e);
+            }
+        };
+        let key = match copy_import_bytes(planned.key.key, g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                actual.release_checked().and(replay.release_checked())?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = permit.validate_current().and(import_cancel(c)) {
+            actual
+                .release_checked()
+                .and(key.release_checked())
+                .and(replay.release_checked())?;
+            return Err(e);
+        }
+        Ok(PrivateStageReplayCandidate {
+            replay,
+            actual,
+            key,
+            store: planned.key.store,
+            client: planned.key.client,
+            digest: commit.digest,
+            terminal: samueldb_core::PrivateDispatchCommitCoordinates {
+                transaction: commit.tx,
+                position: commit.position,
+                wal_writer: extent.context.writer,
+                wal_object: extent.context.object,
+                wal_ordinal: last.ordinal(),
+                effect_count,
+            },
         })
     }
 }

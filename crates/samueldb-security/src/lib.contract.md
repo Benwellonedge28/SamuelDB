@@ -442,3 +442,7 @@ Only `private-staging-settlement-fixture` exposes the inert `PrivateSettlementSc
 ## Rev259 private execution surface
 
 Only the explicit successor fixture exposes `PrivateExecutionScope`, `PrivateExecutionPolicy`, `PrivateExecutionRights` and `BoundPrivateExecutionPolicy`. Inert prior handoff metadata reused without transferring old policy or credentials. The opaque policy requires genuine S5 permit bound to exact current successor and original root; no ordinary API, writer, receipt, or execution activation. Actual dispatch needs independent future current attempt and further authorization.
+
+## Rev260 selected actual dispatch security
+
+Only explicit dispatch fixture exports opaque `PrivateDispatchAuthorization`; it borrows the genuine current private dispatch permit and previously bound independently current successor policy. Prepared preflight is not effect authorization. DispatchPending one-use issuance plus exact immediate pre-effect and post-effect current rechecks are required. It cannot publish, prove a file barrier/terminal, or authorize an ordinary operation. Actual unknown effects remain original Core/Registry/Transaction owner responsibility.

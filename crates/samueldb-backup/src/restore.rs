@@ -2542,16 +2542,22 @@ pub struct CopyNextRequest<'e> {
 /// checked selected source inventory and independently inspected image.
 /// No authority, admission, write result, receipt, or later-op readiness.
 #[cfg(feature = "archive-typed-fixture")]
-pub struct CopyNextRequestComparison<'p, 'e> {
+pub struct CopyNextRequestComparison<'p, 'e, 'a> {
     planned: PlannedCopyComparison<'p>,
     request: &'e [u8],
+    selection: &'e [B1ImportObjectExpectation<'e>],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    base_bytes: usize,
+    operation_count: usize,
+    epoch: u64,
+    high_water: u128,
     position: u64,
     origin: samueldb_checkpoint::WalCoordinate,
     terminal: samueldb_checkpoint::WalCoordinate,
     row_count: u64,
 }
 #[cfg(feature = "archive-typed-fixture")]
-impl CopyNextRequestComparison<'_, '_> {
+impl CopyNextRequestComparison<'_, '_, '_> {
     pub fn planned(&self) -> &PlannedCopyComparison<'_> {
         &self.planned
     }
@@ -2569,6 +2575,31 @@ impl CopyNextRequestComparison<'_, '_> {
     }
     pub fn row_count(&self) -> u64 {
         self.row_count
+    }
+}
+/// Exact observed logical terminal prefix, not a native append receipt,
+/// current policy decision, physical provenance, or publication authority.
+#[cfg(feature = "archive-typed-fixture")]
+#[derive(Debug, Eq, PartialEq)]
+pub struct CopyNextObservation {
+    position: u64,
+    terminal: samueldb_checkpoint::WalCoordinate,
+    rows: u64,
+    digest: [u8; 32],
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl CopyNextObservation {
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn terminal(&self) -> samueldb_checkpoint::WalCoordinate {
+        self.terminal
+    }
+    pub fn row_count(&self) -> u64 {
+        self.rows
+    }
+    pub fn digest(&self) -> [u8; 32] {
+        self.digest
     }
 }
 #[cfg(feature = "archive-typed-fixture")]
@@ -2757,15 +2788,17 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
     /// Source policy and current actual retained custody remain separate
     /// static owner checks; a diagnostic result cannot authorize StageNext.
     pub fn compare_private_copy_next_request<'p, 'e>(
-        &self,
+        &'e self,
         base: IndependentCopyPrefix<'_, '_, 'a, '_>,
         prospective: IndependentCopyPrefix<'_, '_, 'a, '_>,
         planned: &'p [u8],
         intended: CopyNextRequest<'e>,
         g: &mut RequestGrant<'a>,
         c: &AtomicBool,
-    ) -> Result<CopyNextRequestComparison<'p, 'e>> {
+    ) -> Result<CopyNextRequestComparison<'p, 'e, 'a>> {
         let index = base.expected.operations.len();
+        let base_bytes = base.first.bytes().len();
+        let operation_count = index.checked_add(1).ok_or_else(shortage)?;
         let expected = prospective.expected;
         let first = expected.operations.get(index).ok_or_else(invalid)?;
         let next = intended.operation;
@@ -2809,10 +2842,114 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         Ok(CopyNextRequestComparison {
             planned: report,
             request: intended.request,
+            selection: self.objects,
+            lineage: self.lineage,
+            base_bytes,
+            operation_count,
+            epoch: expected.epoch,
+            high_water: expected.high_water,
             position: next.position,
             origin: next.origin,
             terminal: next.terminal,
             row_count,
+        })
+    }
+
+    /// Reconcile two independently acquired post-effect observations with
+    /// the exact previously checked next request and its original source
+    /// selection. Accepts only the first terminal prefix, even if the
+    /// intended complete image includes later operations. This is observed
+    /// logical evidence, not physical append/barrier or publication proof;
+    /// the qualified host must independently establish original target
+    /// identity, durable effect and acquisition provenance before using it.
+    pub fn compare_private_copy_next_observation(
+        &self,
+        prior: &CopyNextRequestComparison<'_, '_, 'a>,
+        first: &samueldb_wal::SegmentScan<'_, 'a>,
+        second: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyNextObservation> {
+        if !self.lineage.matches_grant(g)
+            || !prior.lineage.matches_grant(g)
+            || !core::ptr::eq(self.objects, prior.selection)
+            || self.source_cut() != prior.planned.source_cut
+            || self.source_footer() != prior.planned.source_footer
+            || !first.same_ledger(g)
+            || !second.same_ledger(g)
+            || core::ptr::eq(first.bytes(), second.bytes())
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        compare_import_bytes(first.bytes(), second.bytes(), g, c)?;
+        for scan in [first, second] {
+            step(g, c, 1)?;
+            let bytes = scan.bytes();
+            if scan.context() != prior.planned.target
+                || !scan.complete()
+                || scan.sealed()
+                || scan.has_open_batch()
+                || scan.last_commit() != prior.position
+                || bytes.len() <= prior.base_bytes
+                || scan.records().last().map(|record| record.ordinal())
+                    != Some(prior.terminal.ordinal)
+            {
+                return Err(invalid());
+            }
+            let prefix = prior
+                .planned
+                .planned
+                .get(..bytes.len())
+                .ok_or_else(invalid)?;
+            if core::ptr::eq(prefix, bytes) {
+                return Err(error(ErrorCode::Denied));
+            }
+            compare_import_bytes(prefix, bytes, g, c)?;
+            let history = samueldb_checkpoint::verify_genesis_active_fixture(
+                scan,
+                prior.planned.target,
+                scan.observed_digest(),
+                g,
+                c,
+            )?;
+            let check = (|| {
+                let index = prior.operation_count.checked_sub(1).ok_or_else(invalid)?;
+                if history.frontier() != prior.position
+                    || history.catalog_epoch() != prior.epoch
+                    || history.high_water() != prior.high_water
+                    || history.physical() != Some(prior.terminal)
+                    || history.operations().len() != prior.operation_count
+                    || n(history.rows().len())? != prior.row_count
+                    || history
+                        .rows_for_operation(index)
+                        .map(|rows| rows.len())
+                        .map(n)
+                        .transpose()?
+                        != Some(prior.row_count)
+                {
+                    return Err(invalid());
+                }
+                let operation = history.operations().get(index).ok_or_else(invalid)?;
+                if operation.origin() != prior.origin
+                    || operation.terminal() != Some(prior.terminal)
+                    || operation.object().is_some()
+                    || !matches!(operation.outcome(), samueldb_checkpoint::MixedOutcome::Written { position } if position == prior.position)
+                {
+                    return Err(invalid());
+                }
+                step(g, c, 0)
+            })();
+            history.release_checked()?;
+            check?;
+        }
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(CopyNextObservation {
+            position: prior.position,
+            terminal: prior.terminal,
+            rows: prior.row_count,
+            digest: first.observed_digest(),
         })
     }
 

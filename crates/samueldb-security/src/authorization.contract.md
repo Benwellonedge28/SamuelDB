@@ -562,3 +562,7 @@ Exact selected private settlement policy checking is implemented only in the ori
 ## Rev259 successor-only current policy refinement
 
 Actual selected private successor Security authorization belongs to independent policy and opaque successor binding, not this ordinary authorization module. It reuses exact inert previous handoff context but cannot transfer original or source authority. S5 current checks establish only local private non-serving qualification prerequisite; future dispatch requires its own current permit and authorization, no public receipt/writer or production proof.
+
+## Rev260 actual selected private dispatch refinement
+
+The exact original fresh private dispatch authorization belongs solely to bound private successor principal and independent private execution policy, not this ordinary authorization module. Genuine selected Prepared/DispatchPending phase and exact one-use rights; ordinary actions and old S5 prospective checks cannot substitute. Current authorization before possible effect and before positive actual outcome is checked; denial never invents physical outcome or clears original unresolved claim.

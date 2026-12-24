@@ -78,10 +78,10 @@ pub use allocator::{FilePair, PhysicalName};
 pub use file::{
     CurrentDescriptor, NativeFence, NativeObject, NativeSourceDrained, RetiredNativeWal, StoreMeta,
 };
-#[cfg(feature = "d1c-process-crash-verify")]
-pub use io::ProcessCrashFixtureCut;
 #[cfg(feature = "d1c-id1")]
 pub use io::{NativeInstance, NativeObservation, NativePort};
+#[cfg(feature = "d1c-process-crash-verify")]
+pub use io::{NativePriorAppendProvenance, ProcessCrashFixtureCut};
 #[cfg(feature = "d1c-id1")]
 pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
 #[cfg(feature = "d1c-id1")]
@@ -117,3 +117,6 @@ mod protected_frame;
 
 #[cfg(feature = "relocation-authority-fixture")]
 pub use io::{NativeAuthorityFence, NativeAuthorityPort};
+
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use recovery::{NativePrivateWalAppend, NativePrivateWritableCustody};

@@ -410,3 +410,7 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev259 — selected private successor intent export
 
 **REQ-089B5A02FD931DE60462-R259-01.** Only separate default-off private-staging-successor-fixture exports PrivateNextStageIntent. This is one-use immutable first proposed stage and complete retained roster custody, not writer admission, actual terminal, receipt or ordinary Core operation. Source detail and current-owner boundaries: [state.contract.md](state.contract.md).
+
+## Rev260 — selected private first extent and typed post-effect evidence exports
+
+**REQ-089B5A02FD931DE60462-R260-01.** Separate default-off private-staging-dispatch-fixture exports PreparedPrivateNextExtent and PrivateStageReplayCandidate, exact first prospective extent and independent actual typed replay evidence only. Neither contains a write permit, positive Native barrier proof, Model installation, public result or next-stage authority. See [state.contract.md](state.contract.md).

@@ -328,3 +328,9 @@ Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately
 Exports only selected private successor selection from actual original S4 handoff; no diagnostic reconstruction or ordinary port.
 
 Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected genuine move-only exact qualified private claim and local disposition only. No ordinary QualifiedPort, writer or receipt from selected lookup or outcome.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.

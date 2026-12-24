@@ -243,3 +243,5 @@ pub use permission::PrivateExecutionRights;
 pub use policy::{PrivateExecutionPolicy, PrivateExecutionScope};
 #[cfg(feature = "private-staging-successor-fixture")]
 pub use principal::BoundPrivateExecutionPolicy;
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use principal::PrivateDispatchAuthorization;

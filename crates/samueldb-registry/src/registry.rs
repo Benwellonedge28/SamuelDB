@@ -604,6 +604,14 @@ enum PrivateHandoffState {
     QualificationPending,
     #[cfg(feature = "private-staging-successor-fixture")]
     QualifiedPrivateCustody,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    DispatchPending,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    PrivateNextCommitted,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    PrivateNoSubmission,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    PrivateDispatchUnresolved,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -620,6 +628,10 @@ struct PrivateHandoffRecord<'a> {
     state: PrivateHandoffState,
     #[cfg(feature = "private-staging-successor-fixture")]
     qualification_child: Option<PrivateDisposalIdentity<'a>>,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    qualified_operation: Option<ChargedBuffer<'a, Vec<u8>>>,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    dispatch_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -633,6 +645,16 @@ impl PrivateHandoffRecord<'_> {
             self.state,
             PrivateHandoffState::QualificationPending
                 | PrivateHandoffState::QualifiedPrivateCustody
+        ) {
+            return true;
+        }
+        #[cfg(feature = "private-staging-dispatch-fixture")]
+        if matches!(
+            self.state,
+            PrivateHandoffState::DispatchPending
+                | PrivateHandoffState::PrivateNextCommitted
+                | PrivateHandoffState::PrivateNoSubmission
+                | PrivateHandoffState::PrivateDispatchUnresolved
         ) {
             return true;
         }
@@ -822,6 +844,10 @@ impl<'a> Registry<'a> {
             state: PrivateHandoffState::Reserved,
             #[cfg(feature = "private-staging-successor-fixture")]
             qualification_child: None,
+            #[cfg(feature = "private-staging-dispatch-fixture")]
+            qualified_operation: None,
+            #[cfg(feature = "private-staging-dispatch-fixture")]
+            dispatch_lineage: None,
         });
         s.next_lease = next;
         Ok(PrivateHandoff {
@@ -1141,6 +1167,249 @@ impl<'r, 'a, Q> PrivateSuccessorSelection<'r, 'a, Q> {
         self.record(&mut s)?.state = PrivateHandoffState::QualifiedPrivateCustody;
         Ok(())
     }
+    /// Preserve a move-only genuine qualified private claim for the separately
+    /// selected dispatch cell. No ordinary serving token is created.
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    pub fn qualify_nonserving_for_dispatch(
+        self,
+        child: &RequestGrant<'a>,
+        operation: ChargedBuffer<'a, Vec<u8>>,
+    ) -> Result<PrivateQualifiedClaim<'r, 'a>> {
+        if !self.child.matches_grant(child)
+            || !operation.same_ledger(child)
+            || operation.as_slice().is_empty()
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        let h = self.record(&mut s)?;
+        if h.qualified_operation.is_some() {
+            return Err(unavailable());
+        }
+        h.qualified_operation = Some(operation);
+        h.state = PrivateHandoffState::QualifiedPrivateCustody;
+        Ok(PrivateQualifiedClaim {
+            root: self.root,
+            key: self.key,
+            slot: self.slot,
+            old_id: self.old_id,
+            successor_id: self.successor_id,
+            settlement: self.settlement,
+            child: self.child,
+        })
+    }
+}
+
+/// Actual exact move-only qualified private claim. It is never reconstructed
+/// from diagnostic ordinal bytes, a normal ActiveBinding, or S4 readback.
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub struct PrivateQualifiedClaim<'r, 'a> {
+    root: &'r Registry<'a>,
+    key: BindingKey,
+    slot: usize,
+    old_id: u64,
+    successor_id: u64,
+    settlement: [u8; 16],
+    child: PrivateDisposalIdentity<'a>,
+}
+/// Selected local private disposition, never ordinary Completed or receipt.
+#[cfg(feature = "private-staging-dispatch-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub enum PrivateClaimDisposition {
+    Committed,
+    NoSubmission,
+    Unresolved,
+}
+
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
+    fn record<'s>(&self, s: &'s mut State<'a>) -> Result<&'s mut PrivateHandoffRecord<'a>> {
+        let r = s
+            .book
+            .as_mut_slice()
+            .get_mut(self.slot)
+            .and_then(Option::as_mut)
+            .ok_or_else(unavailable)?;
+        if r.id != self.successor_id
+            || r.key != self.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+            || r.grant.is_none()
+        {
+            return Err(unavailable());
+        }
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.old_id != self.old_id
+            || h.successor_id != self.successor_id
+            || h.successor_key != self.key
+            || h.settlement != self.settlement
+            || h.qualification_child != Some(self.child)
+            || h.qualified_operation.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok(h)
+    }
+
+    pub fn preflight_owner<Q>(
+        &self,
+        binding: &ActiveBinding<'r, 'a, Q>,
+        child: &RequestGrant<'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<&'r Q> {
+        if !core::ptr::eq(self.root, binding.root)
+            || binding.key != self.key
+            || !self.child.matches_grant(child)
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !s.book.same_ledger(grant) {
+            return Err(unavailable());
+        }
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::QualifiedPrivateCustody || h.dispatch_lineage.is_some() {
+            return Err(unavailable());
+        }
+        Ok(binding.adapter)
+    }
+
+    pub fn compare_prepared(
+        &self,
+        exact: &[u8],
+        operation: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let size = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(operation.len()).map_err(|_| overflow())?)
+            .ok_or_else(overflow)?;
+        {
+            let s = self.root.lock()?;
+            if !s.book.same_ledger(grant) {
+                return Err(unavailable());
+            }
+        }
+        grant.check_input_bytes(size)?;
+        grant.consume_work(size)?;
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::QualifiedPrivateCustody
+            || h.dispatch_lineage.is_some()
+            || h.basis.as_slice() != exact
+            || !h
+                .qualified_operation
+                .as_ref()
+                .is_some_and(|r| r.as_slice() == operation)
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    /// One irreversible selected dispatch gate, before any possible WAL byte.
+    /// The operation bytes and fresh exact attempt are retained under original
+    /// rooted claim. No callback or accounting action under Registry gate.
+    pub fn select_dispatch(
+        &self,
+        exact: &[u8],
+        operation: &[u8],
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.compare_prepared(exact, operation, grant)?;
+        let size = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(operation.len()).map_err(|_| overflow())?)
+            .ok_or_else(overflow)?;
+        grant.consume_work(size)?;
+        if !self.child.matches_grant(child)
+            || !lineage.matches_root_grant(grant)
+            || lineage.matches_grant(child)
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::QualifiedPrivateCustody
+            || h.dispatch_lineage.is_some()
+            || h.basis.as_slice() != exact
+            || !h
+                .qualified_operation
+                .as_ref()
+                .is_some_and(|r| r.as_slice() == operation)
+        {
+            return Err(unavailable());
+        }
+        h.dispatch_lineage = Some(lineage);
+        h.state = PrivateHandoffState::DispatchPending;
+        Ok(())
+    }
+    pub fn validate_prepared(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key)
+            || self.record(&mut s)?.state != PrivateHandoffState::QualifiedPrivateCustody
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn validate_dispatch_pending(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key)
+            || self.record(&mut s)?.state != PrivateHandoffState::DispatchPending
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn matches_dispatch_attempt(&self, grant: &RequestGrant<'a>) -> Result<bool> {
+        let mut s = self.root.lock()?;
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::DispatchPending {
+            return Err(unavailable());
+        }
+        Ok(h.dispatch_lineage
+            .is_some_and(|v| v.matches_root_grant(grant)))
+    }
+    /// The independent static Core owner may record private disposition only
+    /// after exact owner result and checked attempt accounting. Current active
+    /// binding is required for positive commit; retirement never creates Ready.
+    pub fn finish_dispatch(&self, outcome: PrivateClaimDisposition) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let active = s.active;
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::DispatchPending {
+            return Err(unavailable());
+        }
+        h.state = match outcome {
+            PrivateClaimDisposition::Committed if active == Some(self.key) => {
+                PrivateHandoffState::PrivateNextCommitted
+            }
+            PrivateClaimDisposition::NoSubmission => PrivateHandoffState::PrivateNoSubmission,
+            _ => PrivateHandoffState::PrivateDispatchUnresolved,
+        };
+        if outcome == PrivateClaimDisposition::Committed && active != Some(self.key) {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    /// Known pre-submit refusal or owner preparation uncertainty: keep claim
+    /// nonserving and prohibit repeat qualification or alternate dispatch.
+    pub fn fence_preparation(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let h = self.record(&mut s)?;
+        if h.state != PrivateHandoffState::QualifiedPrivateCustody {
+            return Err(unavailable());
+        }
+        h.state = PrivateHandoffState::PrivateDispatchUnresolved;
+        Ok(())
+    }
 }
 
 impl Drop for Registry<'_> {
@@ -1156,6 +1425,11 @@ impl Drop for Registry<'_> {
             #[cfg(feature = "private-staging-settlement-fixture")]
             if let Some(handoff) = record.handoff.as_mut() {
                 handoff.basis.retain_unresolved();
+                #[cfg(feature = "private-staging-dispatch-fixture")]
+                if let Some(operation) = handoff.qualified_operation.as_mut() {
+                    operation.retain_unresolved();
+                }
+
                 if let Some(grant) = handoff.successor_grant.as_mut() {
                     grant.retain_unresolved();
                 }
@@ -3534,7 +3808,8 @@ mod d1c_tests {
                     Quantities::ZERO
                         .with(Dimension::InputBytes, 100)
                         .with(Dimension::WorkUnits, 100)
-                        .with(Dimension::RetainedBytes, 1000),
+                        .with(Dimension::RetainedBytes, 1000)
+                        .with(Dimension::MemoryBytes, 1000),
                 ))
                 .unwrap();
             let (mut attempt, lineage) =
@@ -3591,7 +3866,109 @@ mod d1c_tests {
             assert!(ordinary
                 .claim_durable_store(&v, [8; 16], &mut claim)
                 .is_err());
+            #[cfg(not(feature = "private-staging-dispatch-fixture"))]
             selection.qualify_nonserving(&successor_child).unwrap();
+            #[cfg(feature = "private-staging-dispatch-fixture")]
+            {
+                let mut operation = attempt.try_retained_vector(4).unwrap();
+                for &b in b"next" {
+                    operation.try_push(b).unwrap();
+                }
+                let qualified = selection
+                    .qualify_nonserving_for_dispatch(&successor_child, operation)
+                    .unwrap();
+                let mut dispatch_parent = l
+                    .admit(Estimate::known(
+                        Quantities::ZERO
+                            .with(Dimension::InputBytes, 100)
+                            .with(Dimension::WorkUnits, 200),
+                    ))
+                    .unwrap();
+                let (mut dispatch, dispatch_lineage) = dispatch_parent
+                    .split_attempt(dispatch_parent.held())
+                    .unwrap();
+                assert_eq!(
+                    *qualified
+                        .preflight_owner(&next, &successor_child, &dispatch)
+                        .unwrap(),
+                    19
+                );
+                assert!(qualified
+                    .finish_dispatch(PrivateClaimDisposition::Committed)
+                    .is_err());
+                assert!(qualified
+                    .compare_prepared(b"wrong", b"next", &mut dispatch)
+                    .is_err());
+                assert!(qualified
+                    .compare_prepared(b"plan", b"other", &mut dispatch)
+                    .is_err());
+                assert!(qualified
+                    .select_dispatch(b"plan", b"next", &successor_child, lineage, &mut dispatch)
+                    .is_err());
+                qualified.validate_prepared().unwrap();
+                assert!(qualified
+                    .select_dispatch(
+                        b"plan",
+                        b"next",
+                        &unrelated,
+                        dispatch_lineage,
+                        &mut dispatch
+                    )
+                    .is_err());
+                qualified
+                    .select_dispatch(
+                        b"plan",
+                        b"next",
+                        &successor_child,
+                        dispatch_lineage,
+                        &mut dispatch,
+                    )
+                    .unwrap();
+                assert!(qualified.validate_prepared().is_err());
+                qualified.validate_dispatch_pending().unwrap();
+                assert!(!qualified.matches_dispatch_attempt(&attempt).unwrap());
+                assert!(qualified.matches_dispatch_attempt(&dispatch).unwrap());
+                assert!(qualified
+                    .select_dispatch(
+                        b"plan",
+                        b"next",
+                        &successor_child,
+                        dispatch_lineage,
+                        &mut dispatch
+                    )
+                    .is_err());
+                assert!(ordinary
+                    .claim_durable_store(&v, [8; 16], &mut claim)
+                    .is_err());
+                // Structural Registry control only: no actual physical
+                // commit is claimed by this lower-level unit test.
+                qualified
+                    .finish_dispatch(PrivateClaimDisposition::Unresolved)
+                    .unwrap();
+                assert!(qualified.validate_dispatch_pending().is_err());
+                assert!(qualified
+                    .finish_dispatch(PrivateClaimDisposition::Committed)
+                    .is_err());
+                assert!(qualified
+                    .select_dispatch(
+                        b"plan",
+                        b"next",
+                        &successor_child,
+                        dispatch_lineage,
+                        &mut dispatch
+                    )
+                    .is_err());
+                assert_eq!(
+                    original
+                        .resolve_private_handoff(id, b"plan", &mut dispatch)
+                        .unwrap(),
+                    successor
+                );
+                assert!(ordinary
+                    .claim_durable_store(&v, [8; 16], &mut claim)
+                    .is_err());
+                dispatch.release_checked().unwrap();
+            }
             assert!(original
                 .select_private_successor(
                     &handoff,

@@ -308,3 +308,7 @@ The explicit default-off `private-staging-settlement-fixture` forwards existing 
 ## Rev259 selected successor Security prerequisite
 
 The default-off `private-staging-successor-fixture` forwards only the existing selected private settlement prerequisite and Core's new exact successor-only feature on an existing edge. No dependency/default/ordinary authority expansion; prior selected graphs unchanged. Verify separate profile and mixed selected local owner fixture.
+
+## Rev260 private dispatch Security selector
+
+The default-off `private-staging-dispatch-fixture` forwards only the existing selected successor feature and Core's new exact private dispatch feature on an existing approved edge. No dependency/default/ordinary action expansion; previous 196 selected graphs unchanged. Verify separate selected profile and actual composed owner controls, not admission to production.

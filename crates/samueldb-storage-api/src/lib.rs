@@ -109,3 +109,8 @@ pub use samueldb_core::{
     RelocationEndpoint, RelocationPhase, RelocationRecord, RelocationRoot, RelocationStore,
     RelocationWriter,
 };
+
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub use samueldb_core::{
+    PrivateDispatchPermit, PrivateDispatchPhase, PrivateStageCommitCoordinates,
+};

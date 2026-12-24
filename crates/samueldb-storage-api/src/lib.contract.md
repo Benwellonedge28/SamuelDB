@@ -331,3 +331,7 @@ Actual selected diagnostic evidence is separate; production source, policy and r
 ## Revision 252 — Inert selected relocation record reexports
 
 Only under relocation-authority-fixture, reexport the existing Core projections RelocationRecord, RelocationPhase, RelocationEndpoint, RelocationRoot, RelocationWriter and RelocationStore. These canonical typed Registry record shapes do not mint physical authority or qualify a writer, new incarnation, restart, or transfer. Native selected provider must bind actual independent journal guard and real original root/object/attempt separately. No direct Registry dependency.
+
+## Rev260 opaque selected Core dispatch permit reexport
+
+Reexport exact existing Core PrivateDispatchPermit, PrivateDispatchPhase and PrivateStageCommitCoordinates only under the new private-staging-dispatch-fixture. No wrapper, caller bool, permit construction, grant/claim/ordinary writer authority or direct dependency addition. Existing D1C exports unchanged. Doc79 CONT-02/04/06.

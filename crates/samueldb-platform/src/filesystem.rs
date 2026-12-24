@@ -788,6 +788,54 @@ pub struct FixtureAppendCustody<'c, 'r, 'p, 'a> {
 }
 #[cfg(feature = "d1c-process-crash-verify")]
 impl<'c, 'r, 'p, 'a> FixtureAppendCustody<'c, 'r, 'p, 'a> {
+    fn check_bindings(
+        &self,
+        evidence: &FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.bindings.same_ledger(g) || self.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        if evidence.prior != self.prior
+            || evidence.targets.len() != self.bindings.as_slice().len()
+            || !evidence
+                .targets
+                .get(self.wal_target)
+                .is_some_and(|target| core::ptr::eq(*target, evidence.original))
+        {
+            return Err(denied());
+        }
+        let mut members = evidence.members.iter().copied();
+        for (target, binding) in evidence.targets.iter().zip(self.bindings.as_slice()) {
+            g.consume_work(1)?;
+            if !target.name.matches_original_custody(binding.target_name) {
+                return Err(denied());
+            }
+            if let Some((name, bytes)) = binding.member {
+                let member = members.next().ok_or_else(denied)?;
+                if !member.name.matches_original_custody(name)
+                    || !member.bytes.matches_original_custody(bytes)
+                {
+                    return Err(denied());
+                }
+                if core::ptr::eq(*target, evidence.original)
+                    && !core::ptr::eq(member, evidence.actual)
+                {
+                    return Err(denied());
+                }
+            }
+        }
+        if members.next().is_some() {
+            return Err(denied());
+        }
+        let n = units(evidence.exact.len())?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)?;
+        if evidence.actual.bytes() != evidence.exact {
+            return Err(denied());
+        }
+        Ok(())
+    }
     pub fn recheck(
         &self,
         evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
@@ -796,41 +844,124 @@ impl<'c, 'r, 'p, 'a> FixtureAppendCustody<'c, 'r, 'p, 'a> {
         if !self.bindings.same_ledger(g) || self.failed.load(Ordering::Acquire) {
             return Err(denied());
         }
-        let result = (|| {
-            if evidence.prior != self.prior
-                || evidence.targets.len() != self.bindings.as_slice().len()
-                || !evidence
-                    .targets
-                    .get(self.wal_target)
-                    .is_some_and(|target| core::ptr::eq(*target, evidence.original))
-            {
-                return Err(denied());
-            }
-            let mut members = evidence.members.iter().copied();
-            for (target, binding) in evidence.targets.iter().zip(self.bindings.as_slice()) {
-                if !target.name.matches_original_custody(binding.target_name) {
-                    return Err(denied());
-                }
-                if let Some((name, bytes)) = binding.member {
-                    let member = members.next().ok_or_else(denied)?;
-                    if !member.name.matches_original_custody(name)
-                        || !member.bytes.matches_original_custody(bytes)
-                    {
-                        return Err(denied());
-                    }
-                }
-            }
-            if members.next().is_some() {
-                return Err(denied());
-            }
+        let result = self.check_bindings(&evidence, g).and_then(|()| {
             self.inspection
                 .validate_private_append(&evidence, g)
                 .map(|_| ())
-        })();
+        });
         if result.is_err() {
             self.failed.store(true, Ordering::Release);
         }
         result
+    }
+    /// Adopt only the exact original existing active WAL inode under the
+    /// continuously retained original exclusive lock. No write or new fence.
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    #[allow(clippy::result_large_err)] // retain the exact original owner on refusal without allocation
+    pub fn adopt_private_writable(
+        self,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<FixturePrivateWritableCustody<'c, 'r, 'p, 'a>, (Self, G1vError)> {
+        if !self.bindings.same_ledger(g) {
+            return Err((self, denied()));
+        }
+        let adopted = (|| {
+            self.check_bindings(&evidence, g)?;
+            self.inspection.validate_private_append(&evidence, g)?;
+            let length = units(evidence.exact.len())?;
+            let name = evidence.original.name()?;
+            let descriptor = self.inspection.member_path(name, g, |path, _| {
+                // checked_file uses read/write only, never create/truncate/append.
+                let (fd, id) = checked_file(path, true)?;
+                if id != self.prior.file {
+                    return Err(denied());
+                }
+                Ok(fd)
+            })?;
+            self.check_image(&descriptor, &evidence, &[], length, g)?;
+            Ok((descriptor, length))
+        })();
+        match adopted {
+            Ok((file, length)) => Ok(FixturePrivateWritableCustody {
+                original: self,
+                file,
+                length,
+            }),
+            Err(e) => {
+                self.failed.store(true, Ordering::Release);
+                Err((self, e))
+            }
+        }
+    }
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    fn check_image(
+        &self,
+        writable: &File,
+        evidence: &FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        suffix: &[u8],
+        extent: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_bindings(evidence, g)?;
+        let inspection = &self.inspection;
+        inspection.recheck_exact_captured_roster(evidence.targets, g)?;
+        inspection.matches_prior_wal(evidence.original, self.prior, g)?;
+        for member in evidence.members {
+            if !core::ptr::eq(*member, evidence.actual) {
+                inspection.recheck(member, g)?;
+            }
+        }
+        let length = units(evidence.exact.len())?
+            .checked_add(units(suffix.len())?)
+            .ok_or_else(overflow)?;
+        if extent != length {
+            return Err(denied());
+        }
+        inspection.member_path(evidence.original.name()?, g, |path, g| {
+            let (reader, id) = inspection.member_file(path)?;
+            if id != self.prior.file {
+                return Err(denied());
+            }
+            for fd in [writable, &evidence.actual.file, &reader] {
+                let meta = fd.metadata().map_err(io)?;
+                if FileId::from(&meta) != id
+                    || meta.nlink() != 1
+                    || meta.uid() != inspection.captured.parent.uid
+                    || meta.mode() & 0o777 != 0o600
+                    || meta.len() != extent
+                {
+                    return Err(denied());
+                }
+                g.consume_work(extent)?;
+                let mut offset = 0u64;
+                let mut scratch = [0u8; 4096];
+                for expected in [evidence.exact, suffix] {
+                    for part in expected.chunks(scratch.len()) {
+                        g.consume_work(1)?;
+                        fd.read_exact_at(&mut scratch[..part.len()], offset)
+                            .map_err(io)?;
+                        if &scratch[..part.len()] != part {
+                            return Err(denied());
+                        }
+                        offset = offset
+                            .checked_add(units(part.len())?)
+                            .ok_or_else(overflow)?;
+                    }
+                }
+                let after = fd.metadata().map_err(io)?;
+                if FileId::from(&after) != id || after.len() != extent || after.nlink() != 1 {
+                    return Err(denied());
+                }
+            }
+            let (again, current) = inspection.member_file(path)?;
+            if current != id || again.metadata().map_err(io)?.len() != extent {
+                return Err(denied());
+            }
+            Ok(())
+        })?;
+        inspection.recheck_exact_captured_roster(evidence.targets, g)?;
+        inspection.matches_prior_wal(evidence.original, self.prior, g)
     }
     /// Owner must already settle dependent captured targets/readback. No
     /// checked terminal success on a failed or foreign binding.
@@ -856,6 +987,422 @@ impl<'c, 'r, 'p, 'a> FixtureAppendCustody<'c, 'r, 'p, 'a> {
         settlement
             .and(validation)
             .and(inspection.release_read_checked(g))
+    }
+}
+
+/// Separate provider-only writable custody of the exact original WAL inode.
+/// No ordinary Fence/ActiveWal/raw File, generic IO or writer admission.
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivateWritableCustody,Fence};
+/// fn no_writer<'c,'r,'p,'a>(w:FixturePrivateWritableCustody<'c,'r,'p,'a>)->Fence<'r,'p>{w}
+/// ```
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub struct FixturePrivateWritableCustody<'c, 'r, 'p, 'a> {
+    original: FixtureAppendCustody<'c, 'r, 'p, 'a>,
+    file: File,
+    length: u64,
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'c, 'r, 'p, 'a> FixturePrivateWritableCustody<'c, 'r, 'p, 'a> {
+    pub fn recheck(
+        &self,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.original.bindings.same_ledger(g) || self.original.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        let result = self
+            .original
+            .check_image(&self.file, &evidence, &[], self.length, g);
+        if result.is_err() {
+            self.original.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    /// Prepare exactly one selected suffix, consuming this distinct private
+    /// physical owner. Native/Core independently qualify the supplied fresh
+    /// runtime/claim/dispatch coordinates and canonical operation.
+    #[allow(clippy::result_large_err)] // preserve exact original owner without allocation on refusal
+    pub fn prepare_append(
+        self,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        selection: FixturePrivateAppendSelection,
+        suffix: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<FixturePrivateWalAppend<'c, 'r, 'p, 'a>, (Self, G1vError)> {
+        if !selection.valid()
+            || selection.expected_offset != self.length
+            || suffix.is_empty()
+            || !self.original.bindings.same_ledger(g)
+        {
+            return Err((self, denied()));
+        }
+        let prepared = (|| {
+            let n = units(suffix.len())?;
+            let end = self.length.checked_add(n).ok_or_else(overflow)?;
+            g.check_input_bytes(n)?;
+            self.original
+                .check_image(&self.file, &evidence, &[], self.length, g)?;
+            let mut bytes = ByteBuffer::allocate(g, n, false)?;
+            let result = (|| {
+                g.consume_work(n)?;
+                bytes.try_extend_from_slice(suffix)?;
+                self.original
+                    .check_image(&self.file, &evidence, &[], self.length, g)
+            })();
+            if let Err(e) = result {
+                bytes.into_charged().release_checked()?;
+                return Err(e);
+            }
+            Ok((bytes, end))
+        })();
+        match prepared {
+            Ok((suffix, end)) => Ok(FixturePrivateWalAppend {
+                writer: self,
+                selection,
+                suffix,
+                end,
+                state: FixturePrivateAppendState::Prepared,
+            }),
+            Err(e) => {
+                self.original.failed.store(true, Ordering::Release);
+                Err((self, e))
+            }
+        }
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let Self { original, file, .. } = self;
+        drop(file);
+        original.release_checked(g)
+    }
+}
+
+/// Opaque selected fresh private dispatch coordinates. The independent
+/// Native/Core/Registry owners validate their semantic authority; Platform
+/// binds the exact coordinates to the single physical effect scope.
+#[cfg(feature = "private-staging-dispatch-fixture")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FixturePrivateAppendSelection {
+    pub store: [u8; 16],
+    pub runtime_incarnation: u64,
+    pub provider: [u8; 32],
+    pub qualification_generation: u64,
+    pub runtime_fence: u64,
+    pub dispatch_sequence: u64,
+    pub request_digest: [u8; 32],
+    pub expected_offset: u64,
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl FixturePrivateAppendSelection {
+    fn valid(self) -> bool {
+        self.store != [0; 16]
+            && self.runtime_incarnation != 0
+            && self.provider != [0; 32]
+            && self.qualification_generation != 0
+            && self.runtime_fence != 0
+            && self.dispatch_sequence != 0
+    }
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+#[derive(PartialEq, Eq)]
+enum FixturePrivateAppendState {
+    Prepared,
+    Refused,
+    Possible,
+    Written,
+    Barriered,
+    ReadbackVerified,
+    Unknown,
+}
+/// Single exact non-overlapping selected physical suffix scope. Opaque
+/// coordinates and bytes do not authorize semantic dispatch. No ordinary
+/// Fence, generic write/offset, writable descriptor or second operation.
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivateWalAppend,Fence};
+/// fn no_writer<'c,'r,'p,'a>(w:FixturePrivateWalAppend<'c,'r,'p,'a>)->Fence<'r,'p>{w}
+/// ```
+#[cfg(feature = "private-staging-dispatch-fixture")]
+pub struct FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
+    writer: FixturePrivateWritableCustody<'c, 'r, 'p, 'a>,
+    selection: FixturePrivateAppendSelection,
+    suffix: ByteBuffer<'a>,
+    end: u64,
+    state: FixturePrivateAppendState,
+}
+#[cfg(feature = "private-staging-dispatch-fixture")]
+impl<'c, 'r, 'p, 'a> FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
+    fn binding(
+        &self,
+        selection: FixturePrivateAppendSelection,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if selection != self.selection
+            || !self.suffix.same_ledger(g)
+            || self.writer.original.failed.load(Ordering::Acquire)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    /// Whether this physical scope has reached any possible effect. An
+    /// independent owner uses this distinction without inferring commit.
+    pub fn possible_submission(&self) -> bool {
+        !matches!(
+            self.state,
+            FixturePrivateAppendState::Prepared | FixturePrivateAppendState::Refused
+        )
+    }
+    fn latch_unknown(&mut self) {
+        self.state = FixturePrivateAppendState::Unknown;
+        self.writer.original.failed.store(true, Ordering::Release);
+    }
+    pub fn append_once(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.append_inner(
+            selection,
+            evidence,
+            g,
+            #[cfg(test)]
+            None,
+        )
+    }
+    fn append_inner(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+        #[cfg(test)] interrupt: Option<usize>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Prepared {
+            return Err(denied());
+        }
+        // Pre-effect checked byte/work admission; no possible write yet.
+        let length = units(self.suffix.len())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        if let Err(e) = self.writer.original.check_image(
+            &self.writer.file,
+            &evidence,
+            &[],
+            self.writer.length,
+            g,
+        ) {
+            self.state = FixturePrivateAppendState::Refused;
+            self.writer.original.failed.store(true, Ordering::Release);
+            return Err(e);
+        }
+        #[cfg(test)]
+        if interrupt.is_some_and(|at| at == 0 || at >= self.suffix.len()) {
+            return Err(denied());
+        }
+        self.state = FixturePrivateAppendState::Possible;
+        let result = (|| {
+            let mut at = 0usize;
+            while at < self.suffix.len() {
+                g.consume_work(1)?;
+                let offset = self
+                    .writer
+                    .length
+                    .checked_add(units(at)?)
+                    .ok_or_else(overflow)?;
+                #[cfg(test)]
+                let limit = interrupt.unwrap_or(self.suffix.len());
+                #[cfg(not(test))]
+                let limit = self.suffix.len();
+                #[cfg(test)]
+                if at >= limit {
+                    return Err(unresolved());
+                }
+                let written = self
+                    .writer
+                    .file
+                    .write_at(&self.suffix.as_slice()[at..limit], offset)
+                    .map_err(io)?;
+                if written == 0 {
+                    return Err(unresolved());
+                }
+                at = at.checked_add(written).ok_or_else(overflow)?;
+            }
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            return Err(unresolved());
+        }
+        self.state = FixturePrivateAppendState::Written;
+        Ok(())
+    }
+    /// Separate actual same-FD file synchronization and exact full-image
+    /// verification. Not a physical power-loss or semantic commit receipt.
+    pub fn barrier(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Written {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )?;
+            self.writer.file.sync_all().map_err(io)?;
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            return Err(unresolved());
+        }
+        self.state = FixturePrivateAppendState::Barriered;
+        Ok(())
+    }
+    /// Fresh actual complete physical bytes for independent Native/Recovery
+    /// semantic verification. Not a generated expected image.
+    pub fn readback(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ByteBuffer<'a>> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Barriered {
+            return Err(denied());
+        }
+        if let Err(e) = g.check_input_bytes(self.end) {
+            self.latch_unknown();
+            return Err(e);
+        }
+        let mut output = match ByteBuffer::allocate(g, self.end, false) {
+            Ok(v) => v,
+            Err(e) => {
+                self.latch_unknown();
+                return Err(e);
+            }
+        };
+        let result = (|| {
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )?;
+            for _ in 0..self.end {
+                output.try_push(0)?;
+            }
+            g.consume_work(self.end)?;
+            self.writer.original.inspection.member_path(
+                evidence.original.name()?,
+                g,
+                |path, _| {
+                    let (reader, id) = self.writer.original.inspection.member_file(path)?;
+                    if id != self.writer.original.prior.file
+                        || reader.metadata().map_err(io)?.len() != self.end
+                    {
+                        return Err(denied());
+                    }
+                    reader.read_exact_at(output.as_mut_slice(), 0).map_err(io)
+                },
+            )?;
+            let prefix = evidence.exact.len();
+            if output.as_slice().get(..prefix) != Some(evidence.exact)
+                || output.as_slice().get(prefix..) != Some(self.suffix.as_slice())
+            {
+                return Err(denied());
+            }
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            output.into_charged().release_checked()?;
+            return Err(unresolved());
+        }
+        self.state = FixturePrivateAppendState::ReadbackVerified;
+        Ok(output)
+    }
+    /// Recheck the exact physical postimage under the same retained original
+    /// lock after independent owner semantic replay. No additional effect or
+    /// semantic phase/commit authority follows.
+    pub fn recheck_confirmed(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::ReadbackVerified {
+            return Err(denied());
+        }
+        let result = self.writer.original.check_image(
+            &self.writer.file,
+            &evidence,
+            self.suffix.as_slice(),
+            self.end,
+            g,
+        );
+        if result.is_err() {
+            self.latch_unknown();
+            return Err(unresolved());
+        }
+        Ok(())
+    }
+    /// Owner settles original readbacks and returned full image before
+    /// consuming disposition. Unknown/possible/unbarriered effects never
+    /// qualify checked success, even if OS unlock succeeds.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let Self {
+            writer,
+            suffix,
+            state,
+            ..
+        } = self;
+        let matching = suffix.same_ledger(g);
+        let mut backing = suffix.into_charged();
+        let settlement = if matching {
+            backing.release_checked()
+        } else {
+            backing.retain_unresolved();
+            Err(denied())
+        };
+        let status = if matches!(
+            state,
+            FixturePrivateAppendState::Prepared | FixturePrivateAppendState::ReadbackVerified
+        ) {
+            Ok(())
+        } else {
+            Err(unresolved())
+        };
+        settlement.and(status).and(writer.release_checked(g))
     }
 }
 
@@ -8111,6 +8658,243 @@ mod tests {
             g.release_checked().unwrap();
             owner.release_checked().unwrap();
             assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    fn private_selection() -> FixturePrivateAppendSelection {
+        FixturePrivateAppendSelection {
+            store: [1; 16],
+            runtime_incarnation: 2,
+            provider: [3; 32],
+            qualification_generation: 1,
+            runtime_fence: 4,
+            dispatch_sequence: 1,
+            request_digest: [5; 32],
+            expected_offset: 9,
+        }
+    }
+
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    #[test]
+    fn actual_selected_private_same_inode_append_barrier_and_unknown_suffix() {
+        for mode in 0..3 {
+            let parent = TestPath::new();
+            let bound = bounds()
+                .with(Dimension::MemoryBytes, 1_000_000)
+                .with(Dimension::RetainedBytes, 1_000_000)
+                .with(Dimension::WorkUnits, 2_000_000);
+            let ledger = ResourceLedger::new(bound);
+            let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+            let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut g).unwrap();
+            let path = parent.0.join("store");
+            let mut root = FixtureRoot::provision(&path, scope(), &mut g).unwrap();
+            let mut fence = root.acquire(&mut g).unwrap();
+            let name = Name::immutable(Parent::Wal, "wal0").unwrap();
+            let wal = fence.create_active_wal(name, b"prior wal", &mut g).unwrap();
+            let prior = wal.witness();
+            fence
+                .create_immutable(Name::store_meta(), b"meta", &mut g)
+                .unwrap();
+            let captured = read_parent.capture_live(&mut g).unwrap();
+            let target = captured.capture_target(name, &mut g).unwrap();
+            let meta = captured.capture_target(Name::store_meta(), &mut g).unwrap();
+            let absent = captured.capture_slot(Slot::B, &mut g).unwrap();
+            drop(wal);
+            let old = fence.root_witness();
+            fence.release_read_checked(old, &mut g).unwrap();
+            let read = captured.acquire_exclusive_observation(&mut g).unwrap();
+            let actual = read.read_captured(&target, &mut g).unwrap().unwrap();
+            let observed_meta = read.read_captured(&meta, &mut g).unwrap().unwrap();
+            let targets = [&meta, &target, &absent];
+            let members = [&observed_meta, &actual];
+            let evidence = || FixtureAppendEvidence {
+                targets: &targets,
+                members: &members,
+                original: &target,
+                prior,
+                actual: &actual,
+                exact: b"prior wal",
+            };
+            let custody = match read.into_private_append_custody(evidence(), &mut g) {
+                Ok(c) => c,
+                Err(_) => panic!("exact original custody"),
+            };
+            let writer = match custody.adopt_private_writable(evidence(), &mut g) {
+                Ok(c) => c,
+                Err(_) => panic!("exact original writable adoption"),
+            };
+            writer.recheck(evidence(), &mut g).unwrap();
+            let physical = path.join("wal/wal0");
+            let before = fs::metadata(&physical).unwrap();
+            let original_id = FileId::from(&before);
+            assert_eq!(fs::read(&physical).unwrap(), b"prior wal");
+            assert!(captured.acquire_read(&mut g).is_err());
+            let selection = private_selection();
+            let mut wrong = selection;
+            wrong.expected_offset = 8;
+            let writer = match writer.prepare_append(evidence(), wrong, b" suffix", &mut g) {
+                Err((w, _)) => w,
+                Ok(_) => panic!("overlapping plan refused"),
+            };
+            let mut append = match writer.prepare_append(evidence(), selection, b" suffix", &mut g)
+            {
+                Ok(a) => a,
+                Err(_) => panic!("exact suffix plan"),
+            };
+            assert!(!append.possible_submission());
+            assert!(append.barrier(selection, evidence(), &mut g).is_err());
+            let mut wrong = selection;
+            wrong.dispatch_sequence = 2;
+            assert!(append.append_once(wrong, evidence(), &mut g).is_err());
+            assert!(!append.possible_submission());
+            if mode == 1 {
+                assert!(append
+                    .append_inner(selection, evidence(), &mut g, Some(2))
+                    .is_err());
+                assert!(append.possible_submission());
+                assert_eq!(fs::read(&physical).unwrap(), b"prior wal s");
+                assert!(append.append_once(selection, evidence(), &mut g).is_err());
+                assert!(append.barrier(selection, evidence(), &mut g).is_err());
+            } else {
+                append.append_once(selection, evidence(), &mut g).unwrap();
+                assert!(append.possible_submission());
+                assert!(append.append_once(selection, evidence(), &mut g).is_err());
+                assert_eq!(fs::read(&physical).unwrap(), b"prior wal suffix");
+                assert_eq!(FileId::from(&fs::metadata(&physical).unwrap()), original_id);
+                assert!(append.readback(selection, evidence(), &mut g).is_err());
+                if mode == 2 {
+                    fs::write(&physical, b"prior wal changed").unwrap();
+                    assert!(append.barrier(selection, evidence(), &mut g).is_err());
+                    fs::write(&physical, b"prior wal suffix").unwrap();
+                    assert!(append.barrier(selection, evidence(), &mut g).is_err());
+                } else {
+                    append.barrier(selection, evidence(), &mut g).unwrap();
+                    assert!(append.barrier(selection, evidence(), &mut g).is_err());
+                    let post = append.readback(selection, evidence(), &mut g).unwrap();
+                    assert_eq!(post.as_slice(), b"prior wal suffix");
+                    append
+                        .recheck_confirmed(selection, evidence(), &mut g)
+                        .unwrap();
+                    post.into_charged().release_checked().unwrap();
+                }
+            }
+            assert_eq!(fs::read(path.join("Store.meta")).unwrap(), b"meta");
+            actual.release_checked().unwrap();
+            observed_meta.release_checked().unwrap();
+            target.release_checked().unwrap();
+            meta.release_checked().unwrap();
+            absent.release_checked().unwrap();
+            if mode == 0 {
+                append.release_checked(&mut g).unwrap();
+            } else {
+                assert!(append.release_checked(&mut g).is_err());
+            }
+            let read = captured.acquire_read(&mut g).unwrap();
+            read.release_read_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    #[test]
+    #[ignore = "private exact actual positional suffix subprocess"]
+    fn selected_private_append_process_child() {
+        let path = std::env::var_os("SDB_PRIVATE_APPEND_ROOT").unwrap();
+        let mode = std::env::var("SDB_PRIVATE_APPEND_MODE").unwrap();
+        let parent = Path::new(&path);
+        let bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+        let read_parent = DisposableReadParent::create(parent, scope(), &mut g).unwrap();
+        let root_path = parent.join("store");
+        let mut root = FixtureRoot::provision(&root_path, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "wal0").unwrap();
+        let active = fence.create_active_wal(name, b"prior wal", &mut g).unwrap();
+        let prior = active.witness();
+        let captured = read_parent.capture_live(&mut g).unwrap();
+        let target = captured.capture_target(name, &mut g).unwrap();
+        drop(active);
+        let old = fence.root_witness();
+        fence.release_read_checked(old, &mut g).unwrap();
+        let read = captured.acquire_exclusive_observation(&mut g).unwrap();
+        let actual = read.read_captured(&target, &mut g).unwrap().unwrap();
+        let targets = [&target];
+        let members = [&actual];
+        let evidence = || FixtureAppendEvidence {
+            targets: &targets,
+            members: &members,
+            original: &target,
+            prior,
+            actual: &actual,
+            exact: b"prior wal",
+        };
+        let custody = match read.into_private_append_custody(evidence(), &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("custody"),
+        };
+        let writer = match custody.adopt_private_writable(evidence(), &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("adoption"),
+        };
+        let selection = private_selection();
+        let mut append = match writer.prepare_append(evidence(), selection, b" suffix", &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("plan"),
+        };
+        if mode == "none" {
+            std::process::exit(78);
+        }
+        if mode == "partial" {
+            assert!(append
+                .append_inner(selection, evidence(), &mut g, Some(2))
+                .is_err());
+            std::process::exit(78);
+        }
+        append.append_once(selection, evidence(), &mut g).unwrap();
+        if mode == "unbarriered" {
+            std::process::exit(78);
+        }
+        append.barrier(selection, evidence(), &mut g).unwrap();
+        let _actual = append.readback(selection, evidence(), &mut g).unwrap();
+        std::process::exit(78);
+    }
+
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    #[test]
+    #[ignore = "actual serial private positional suffix process interruption controller"]
+    fn selected_private_append_real_process_boundaries() {
+        for (mode, expected) in [
+            ("none", &b"prior wal"[..]),
+            ("partial", &b"prior wal s"[..]),
+            ("unbarriered", &b"prior wal suffix"[..]),
+            ("barriered", &b"prior wal suffix"[..]),
+        ] {
+            let parent = TestPath::new();
+            let result = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::selected_private_append_process_child",
+                ])
+                .env("SDB_PRIVATE_APPEND_ROOT", &parent.0)
+                .env("SDB_PRIVATE_APPEND_MODE", mode)
+                .status()
+                .unwrap()
+                .code();
+            assert_eq!(result, Some(78));
+            let root = parent.0.join("store");
+            assert_eq!(fs::read(root.join("wal/wal0")).unwrap(), expected);
+            assert_eq!(fs::read_dir(root.join("wal")).unwrap().count(), 1);
+            assert_eq!(fs::read_dir(&root).unwrap().count(), 4);
+            let (lock_file, _) = checked_file(&root.join("lock"), false).unwrap();
+            lock(&lock_file).unwrap();
+            lock_file.unlock().unwrap();
         }
     }
 

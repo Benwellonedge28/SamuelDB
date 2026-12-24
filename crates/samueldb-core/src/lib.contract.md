@@ -379,3 +379,9 @@ Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately
 Exports move-only actual pending S4 handoff, selected private successor qualification permit, static owner custody product and opaque nonserving qualification. No ordinary open/dispatch, receipt, or append capability.
 
 Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected exports genuine fresh private dispatch permit/phase, static reviewed successor owner trait, row-specific terminal coordinates and inert private outcome; no ordinary operation, receipt, further stage or Model serving install.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.

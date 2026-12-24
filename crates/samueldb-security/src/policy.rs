@@ -1600,6 +1600,8 @@ pub struct PrivateExecutionPolicy<'s> {
     rights: crate::PrivateExecutionRights,
     revoked: std::sync::atomic::AtomicBool,
     bound: std::sync::atomic::AtomicBool,
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    dispatch_bound: std::sync::atomic::AtomicBool,
 }
 #[cfg(feature = "private-staging-successor-fixture")]
 impl<'s> PrivateExecutionPolicy<'s> {
@@ -1614,6 +1616,8 @@ impl<'s> PrivateExecutionPolicy<'s> {
             rights,
             revoked: std::sync::atomic::AtomicBool::new(false),
             bound: std::sync::atomic::AtomicBool::new(false),
+            #[cfg(feature = "private-staging-dispatch-fixture")]
+            dispatch_bound: std::sync::atomic::AtomicBool::new(false),
         })
     }
     pub fn revoke(&self) {
@@ -1641,6 +1645,26 @@ impl<'s> PrivateExecutionPolicy<'s> {
             )
             .map_err(|_| denied())?;
         self.current(false)
+    }
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    pub(crate) fn bind_dispatch_once(&self) -> Result<()> {
+        self.current(true)?;
+        if !self.bound.load(std::sync::atomic::Ordering::Acquire) {
+            return Err(denied());
+        }
+        self.dispatch_bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current(true)
+    }
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    pub(crate) const fn exact_scope(&self) -> PrivateExecutionScope<'s> {
+        self.scope
     }
     pub(crate) fn check_scope(
         &self,
@@ -1822,6 +1846,31 @@ mod private_execution_policy_tests {
         assert!(p.check_scope(s, false, &mut sg).is_err());
         sg.release_checked().unwrap();
         assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "private-staging-dispatch-fixture")]
+    #[test]
+    fn actual_dispatch_marker_requires_prior_binding_and_separate_current_right_once() {
+        let l = ResourceLedger::new(budget(10000));
+        let mut g = l.admit(Estimate::known(budget(10000))).unwrap();
+        for (a, d) in [(false, false), (true, false), (false, true), (true, true)] {
+            let p = PrivateExecutionPolicy::new(scope(), PrivateExecutionRights::new(a, d), &mut g)
+                .unwrap();
+            assert!(p.bind_dispatch_once().is_err());
+            assert_eq!(p.bind_once().is_ok(), a);
+            assert_eq!(p.bind_dispatch_once().is_ok(), a && d);
+            assert!(p.bind_dispatch_once().is_err());
+            p.revoke();
+            assert!(p.bind_dispatch_once().is_err());
+        }
+        let p =
+            PrivateExecutionPolicy::new(scope(), PrivateExecutionRights::new(true, true), &mut g)
+                .unwrap();
+        p.bind_once().unwrap();
+        p.revoke();
+        assert!(p.bind_dispatch_once().is_err());
         g.release_checked().unwrap();
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }

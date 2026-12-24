@@ -412,3 +412,9 @@ Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately
 Selected exact completed S4 pending-private claim is nonreused and never vacant. One-use QualificationPending retains fresh exact private child identity, same root/old/successor/full record and active distinct reviewed static binding; qualification requires same exact held child and separately verified concrete owner custody. QualifiedPrivateCustody remains PendingPrivateSuccessor accounting, without ordinary live/release/adopt or writer. Unknown selection retains claim and child, repeated qualification refused; original S4 lookup remains diagnostic against exact predecessor/successor record only. No activation of actual append owner or public state.
 
 Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Actual S5 selected qualification retains exact charged next operation preimage and opaque rooted private claim. Exact prepared state, old and successor record/lease/current binding, actual original child identity and new independent Resource dispatch lineage checked before one-use DispatchPending. No ordinary-free interval or live/new claim. Commit marker from independently verified trusted Core typed owner, NoSubmission or Unresolved distinct; no second selected dispatch, retry, ordinary adoption or release. S4 same-original diagnostic remains nonserving at every later phase; actual semantic/physical authority outside Registry. Known attempt disposal checked at Core before positive marker; uncertain owner/debt remains retained.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
