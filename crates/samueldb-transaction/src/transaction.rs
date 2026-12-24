@@ -3570,6 +3570,8 @@ pub enum LocalCreateProgress {
 #[cfg(feature = "d1c-id1")]
 #[derive(Clone, Copy)]
 struct LocalReservation {
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    child_sequence: u64,
     tx: [u8; 16],
     ordinal: u64,
     context: samueldb_wal::WalContext,
@@ -3946,6 +3948,8 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalCreateCoordinat
                 };
                 if observation.written_prefix_verified() {
                     retained = Some(LocalReservation {
+                        #[cfg(feature = "private-staging-retirement-fixture")]
+                        child_sequence: target.attempt.sequence(),
                         tx,
                         ordinal,
                         context: target.context,
@@ -4229,6 +4233,8 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalCreateCoordinat
             canonical_descriptor.release_checked()
         };
         let committed = LocalReservation {
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            child_sequence: target.attempt.sequence(),
             tx: r.tx,
             ordinal: terminal_ordinal,
             context: r.context,
@@ -4265,6 +4271,102 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalCreateCoordinat
             _ => {
                 self.mark_uncertain();
                 Ok(LocalCreateProgress::Uncertain)
+            }
+        }
+    }
+
+    /// A selected cleanup-only owner consumes the exact native append handle
+    /// only after verifying retained complete private create custody. Refusal
+    /// before consumption leaves the slot intact. Failure after consumption
+    /// retains unresolved logical charges, never a terminal receipt.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub fn retire_for_inspection<T>(
+        slot: &mut Option<Self>,
+        permit: &samueldb_core::PrivateStagingCleanupPermit<'_, 'a>,
+        exact: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+        consume: impl FnOnce(
+            P::ReachableObject,
+            &mut samueldb_resource::RequestGrant<'a>,
+        ) -> samueldb_error::Result<T>,
+    ) -> samueldb_error::Result<T> {
+        use core::sync::atomic::Ordering;
+        use samueldb_wal::Record;
+        let before = slot.as_ref().ok_or_else(crate::replay_denied)?;
+        permit.validate_current()?;
+        let prior = before.committed.ok_or_else(crate::replay_denied)?;
+        if !permit.same_ledger(g)
+            || before.uncertain
+            || !before.installed
+            || before.stage.is_some()
+            || before.reservation.is_some()
+            || !before.replay.complete_candidate()
+            || before.catalog.coordinates() != before.coordinates
+            || (
+                before.replay.frontier(),
+                before.replay.catalog_epoch(),
+                before.replay.high_water(),
+            ) != before.coordinates
+            || prior.child_sequence != permit.child_sequence()
+            || exact.len() != prior.prefix_len
+            || prior.context.store != permit.identity().store_id().bytes()
+        {
+            return Err(crate::replay_denied());
+        }
+        let original = permit.original();
+        before
+            .catalog
+            .validate_retirement_owner(permit.cleanup(), original, g)?;
+        let replay = before
+            .replay
+            .entries()
+            .last()
+            .ok_or_else(crate::replay_denied)?;
+        let binding = replay.binding();
+        let expected = bound_create(original, prior.tx, binding.object);
+        g.consume_work(
+            u64::try_from(original.key().len())
+                .map_err(|_| crate::replay_exhausted())?
+                .checked_add(1)
+                .ok_or_else(crate::replay_exhausted)?,
+        )?;
+        if binding.key != expected.key
+            || binding.tx != expected.tx
+            || binding.digest != expected.digest
+            || !matches!(replay.terminal(), Some(crate::TerminalCandidate::Committed{position, location}) if position == before.coordinates.0 && location.writer == prior.context.writer && location.object == prior.context.object && location.ordinal == prior.ordinal)
+        {
+            return Err(crate::replay_denied());
+        }
+        let scan = samueldb_wal::scan_segment(exact, prior.context, g, c)?;
+        let valid = scan.complete() && !scan.sealed() && !scan.has_open_batch()
+            && scan.observed_digest() == prior.prefix_digest
+            && scan.last_commit() == before.coordinates.0
+            && scan.records().last().is_some_and(|r| r.ordinal() == prior.ordinal && matches!(r.record(), Record::Commit(t) if t.tx == prior.tx && t.digest == original.digest()));
+        scan.release_checked()?;
+        if !valid {
+            return Err(crate::replay_denied());
+        }
+        if c.load(Ordering::Acquire) {
+            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+        }
+        permit.validate_current()?;
+        let Self {
+            mut replay,
+            mut catalog,
+            object,
+            ..
+        } = slot.take().ok_or_else(crate::replay_denied)?;
+        match consume(object, g) {
+            Ok(proof) => {
+                let released = replay.release_checked().and(catalog.release_checked());
+                released?;
+                Ok(proof)
+            }
+            Err(e) => {
+                replay.retain_unresolved();
+                catalog.retain_unresolved();
+                Err(e)
             }
         }
     }

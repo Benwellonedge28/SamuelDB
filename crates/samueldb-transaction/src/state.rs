@@ -608,26 +608,6 @@ impl<'a> RecoveredImportStageCandidate<'a> {
                                 {
                                     return Err(crate::replay_denied());
                                 }
-                                for prior in records
-                                    .get(create.records().len()..first)
-                                    .ok_or_else(crate::replay_corrupt)?
-                                {
-                                    if c.load(Ordering::Acquire) {
-                                        return Err(crate::replay_error(
-                                            samueldb_error::ErrorCode::Cancelled,
-                                        ));
-                                    }
-                                    g.consume_work(
-                                        u64::try_from(m.key.len())
-                                            .map_err(|_| crate::replay_exhausted())?
-                                            .checked_add(1)
-                                            .ok_or_else(crate::replay_exhausted)?,
-                                    )?;
-                                    if matches!(prior.record(), Record::Mutation(p) if p.object == m.object_id && p.key == m.key)
-                                    {
-                                        return Err(crate::replay_denied());
-                                    }
-                                }
                             }
                             cursor.finish()?;
                             let mut terminal =
@@ -674,6 +654,13 @@ impl<'a> RecoveredImportStageCandidate<'a> {
                         {
                             return Err(crate::replay_denied());
                         }
+                        verify_distinct_import_keys(
+                            records
+                                .get(create.records().len()..)
+                                .ok_or_else(crate::replay_corrupt)?,
+                            g,
+                            c,
+                        )?;
                         if c.load(Ordering::Acquire) {
                             return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
                         }
@@ -710,5 +697,157 @@ impl<'a> RecoveredImportStageCandidate<'a> {
                 Err(e)
             }
         }
+    }
+}
+
+/// Internal exact canonical equality key; ordering here is only for duplicate
+/// detection and is never a database's typed key ordering.
+#[cfg(feature = "d1c-id1")]
+type ImportKey<'b> = ([u8; 16], &'b [u8]);
+
+#[cfg(feature = "d1c-id1")]
+fn compare_import_keys(
+    a: ImportKey<'_>,
+    b: ImportKey<'_>,
+    g: &mut samueldb_resource::RequestGrant<'_>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<core::cmp::Ordering> {
+    if c.load(core::sync::atomic::Ordering::Acquire) {
+        return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+    }
+    // Charge a conservative bound for the fixed ID and each compared byte.
+    let work = u64::try_from(a.1.len().min(b.1.len()))
+        .map_err(|_| crate::replay_exhausted())?
+        .checked_add(17)
+        .ok_or_else(crate::replay_exhausted)?;
+    g.consume_work(work)?;
+    Ok(a.cmp(&b))
+}
+
+#[cfg(feature = "d1c-id1")]
+fn sift_import_keys(
+    keys: &mut [ImportKey<'_>],
+    mut root: usize,
+    end: usize,
+    g: &mut samueldb_resource::RequestGrant<'_>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<()> {
+    use core::cmp::Ordering;
+    while root < end / 2 {
+        let left = root
+            .checked_mul(2)
+            .and_then(|v| v.checked_add(1))
+            .ok_or_else(crate::replay_exhausted)?;
+        let right = left.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+        let greatest = if right < end
+            && compare_import_keys(keys[left], keys[right], g, c)? == Ordering::Less
+        {
+            right
+        } else {
+            left
+        };
+        if compare_import_keys(keys[root], keys[greatest], g, c)? != Ordering::Less {
+            break;
+        }
+        g.consume_work(1)?;
+        keys.swap(root, greatest);
+        root = greatest;
+    }
+    Ok(())
+}
+
+#[cfg(feature = "d1c-id1")]
+fn validate_sorted_import_keys(
+    keys: &mut [ImportKey<'_>],
+    g: &mut samueldb_resource::RequestGrant<'_>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<()> {
+    // Deterministic in-place heapsort: O(N log N) comparisons/moves, O(1)
+    // additional backing. Each comparison receives fallible work/cancel.
+    let len = keys.len();
+    for root in (0..len / 2).rev() {
+        sift_import_keys(keys, root, len, g, c)?;
+    }
+    for end in (1..len).rev() {
+        g.consume_work(1)?;
+        keys.swap(0, end);
+        sift_import_keys(keys, 0, end, g, c)?;
+    }
+    for adjacent in keys.windows(2) {
+        if compare_import_keys(adjacent[0], adjacent[1], g, c)? == core::cmp::Ordering::Equal {
+            return Err(crate::replay_denied());
+        }
+    }
+    Ok(())
+}
+
+#[cfg(feature = "d1c-id1")]
+fn verify_distinct_import_keys<'a>(
+    records: &[samueldb_wal::CheckedRecord<'_>],
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<()> {
+    use samueldb_wal::Record;
+    let mut n = 0u64;
+    for r in records {
+        if c.load(core::sync::atomic::Ordering::Acquire) {
+            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+        }
+        g.consume_work(1)?;
+        if matches!(r.record(), Record::Mutation(_)) {
+            n = n.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+        }
+    }
+    let mut keys = g.try_retained_vector(n)?;
+    let checked = (|| {
+        for r in records {
+            if c.load(core::sync::atomic::Ordering::Acquire) {
+                return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+            }
+            g.consume_work(1)?;
+            if let Record::Mutation(m) = r.record() {
+                keys.try_push_owned((m.object, m.key))
+                    .map_err(|_| crate::replay_exhausted())?;
+            }
+        }
+        validate_sorted_import_keys(keys.as_mut_slice(), g, c)
+    })();
+    keys.release_checked()?;
+    checked
+}
+
+#[cfg(all(test, feature = "d1c-id1"))]
+mod import_key_tests {
+    use super::*;
+    use core::sync::atomic::AtomicBool;
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    #[test]
+    fn bounded_import_duplicate_sort_exact_scope_and_exhaustion() {
+        let budget = Quantities::ZERO.with(Dimension::WorkUnits, 100_000);
+        let ledger = ResourceLedger::new(budget);
+        let mut g = ledger.admit(Estimate::known(budget)).unwrap();
+        let c = AtomicBool::new(false);
+        let mut keys = Vec::new();
+        let raw: Vec<[u8; 2]> = (0u16..256).rev().map(u16::to_be_bytes).collect();
+        for k in &raw {
+            keys.push(([1; 16], k.as_slice()));
+        }
+        // Same exact byte key on a distinct object is not a duplicate.
+        keys.push(([2; 16], raw[0].as_slice()));
+        validate_sorted_import_keys(&mut keys, &mut g, &c).unwrap();
+        assert!(keys.windows(2).all(|w| w[0] < w[1]));
+        keys.push(([1; 16], raw[0].as_slice()));
+        assert!(validate_sorted_import_keys(&mut keys, &mut g, &c).is_err());
+        c.store(true, core::sync::atomic::Ordering::Release);
+        assert!(validate_sorted_import_keys(&mut keys, &mut g, &c).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        let tiny = Quantities::ZERO.with(Dimension::WorkUnits, 1);
+        let ledger = ResourceLedger::new(tiny);
+        let mut g = ledger.admit(Estimate::known(tiny)).unwrap();
+        c.store(false, core::sync::atomic::Ordering::Release);
+        assert!(validate_sorted_import_keys(&mut keys, &mut g, &c).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

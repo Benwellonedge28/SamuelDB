@@ -2503,6 +2503,38 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         Ok(matched)
     }
 
+    /// Independently re-read both observations of one private target prefix.
+    /// Distinct backing and exact bytes are necessary logical checks, not
+    /// proof of physical provenance. The original host must retain the
+    /// actual same target identity, independently reacquire each observation,
+    /// and settle source/target custody around this comparison.
+    pub fn compare_independent_copy_target(
+        &self,
+        first: &samueldb_wal::SegmentScan<'_, 'a>,
+        second: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected: &CopyTargetExpectation<'_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyTargetComparison> {
+        if !self.lineage.matches_grant(g)
+            || !first.same_ledger(g)
+            || !second.same_ledger(g)
+            || core::ptr::eq(first.bytes(), second.bytes())
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        compare_import_bytes(first.bytes(), second.bytes(), g, c)?;
+        let a = self.compare_private_copy_target(first, expected, g, c)?;
+        let b = self.compare_private_copy_target(second, expected, g, c)?;
+        if a != b {
+            return Err(invalid());
+        }
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(a)
+    }
+
     fn compare_target_history(
         &self,
         history: &samueldb_checkpoint::SelectedMixedHistory<'_, 'a>,

@@ -2354,6 +2354,76 @@ pub enum PrivateStagingDrain {
     DrainIncomplete,
 }
 
+/// Exact original selected retirement attempt, not an ordinary cleanup
+/// permit, operation attempt, authorization or admission capability.
+///
+/// ```compile_fail
+/// use samueldb_core::PrivateStagingCleanupPermit;
+/// fn forge<'p,'a>() -> PrivateStagingCleanupPermit<'p,'a> {
+///     PrivateStagingCleanupPermit { cleanup: todo!(), original: todo!(),
+///         child: todo!(), lineage: todo!(), gate: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStagingCleanupPermit<'p, 'a> {
+    cleanup: DurableCleanupPermit<'p, 'a>,
+    original: OriginalOperation<'p>,
+    child: ChildId,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    gate: &'p Gate<'a>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateStagingCleanupPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        self.cleanup.identity()
+    }
+    pub const fn scope(&self) -> crate::context::DurableScope {
+        self.cleanup.scope()
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        self.child.sequence
+    }
+    pub const fn cleanup(&self) -> &DurableCleanupPermit<'p, 'a> {
+        &self.cleanup
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.gate.validate_private_staging_retirement(self.child)
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+}
+
+/// Trusted selected owner's exact borrowed retirement observation. Positive
+/// requires actual checked original owner retirement, not an ordinary drain
+/// callback. Incomplete asserts known pre-effect refusal, not uncertainty.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStagingDrainObservation<'p, 'a> {
+    permit: &'p PrivateStagingCleanupPermit<'p, 'a>,
+    complete: bool,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateStagingDrainObservation<'p, 'a> {
+    pub fn from_owner(permit: &'p PrivateStagingCleanupPermit<'p, 'a>, complete: bool) -> Self {
+        Self { permit, complete }
+    }
+}
+
+/// Separate statically bound selected owner. Ordinary DurableEnginePort
+/// retirement never qualifies this original private staging operation.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub trait PrivateStagingRetirementPort<'a>: DurableEnginePort<'a> {
+    fn retire_private_staging<'p>(
+        &self,
+        permit: &'p PrivateStagingCleanupPermit<'p, 'a>,
+        instance: &Self::InstanceToken,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateStagingDrainObservation<'p, 'a>>;
+}
+
 /// One actual selected owner-reported DecidedUnpublished dispatch. Original
 /// complete request identity remains borrowed, and this non-cloneable
 /// inspection witness borrows its actual original database. Losing it
@@ -2363,6 +2433,12 @@ pub enum PrivateStagingDrain {
 /// use samueldb_core::{PrivateStagingInspection, DurableEnginePort};
 /// fn forge<'d,'h,'a,'p,P: DurableEnginePort<'a>>() -> PrivateStagingInspection<'d,'h,'a,'p,P> {
 ///     PrivateStagingInspection { database: todo!(), original: todo!(), child: todo!() }
+/// }
+/// ```
+/// ```compile_fail
+/// use samueldb_core::{PrivateStagingInspection, DurableEnginePort, RequestGrant};
+/// fn ordinary<'a,P: DurableEnginePort<'a>>(w: &PrivateStagingInspection<'_,'_,'a,'_,P>, g: &mut RequestGrant<'a>) {
+///     w.retire_owner_for_inspection(g).unwrap();
 /// }
 /// ```
 #[cfg(feature = "private-staging-retirement-fixture")]
@@ -2376,32 +2452,72 @@ impl<'a, 'p, P: DurableEnginePort<'a>> PrivateStagingInspection<'_, '_, 'a, 'p, 
     pub const fn original(&self) -> OriginalOperation<'p> {
         self.original
     }
-    /// Request exactly the original owner's cleanup. This releases only
-    /// provider activity if the owner confirms actual completed retirement;
-    /// the Core child and Registry claim stay counted and ordinary admission
-    /// remains fenced. A separate native physical inspection/replay is needed.
-    pub fn retire_owner_for_inspection(&self) -> Result<PrivateStagingDrain> {
+}
+
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, 'a, '_, P> {
+    /// Request exactly the original selected owner's checked physical cleanup.
+    /// The original child and lease stay counted. A new independent cleanup
+    /// attempt's exact Resource lineage is bound to this one original operation.
+    /// Unknown effects permanently fence any repeat selected retirement.
+    pub fn retire_owner_for_inspection(
+        &self,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateStagingDrain> {
+        use crate::lifecycle::PrivateRetirementOutcome;
         let db = self.database;
-        match db.gate.begin_private_staging_retirement(self.child)? {
-            None => return Ok(PrivateStagingDrain::DrainIncomplete),
-            Some(false) => return Ok(PrivateStagingDrain::OwnerDrainedClaimHeld),
-            Some(true) => {}
+        if !db.same_ledger(grant)? || !grant.held().fits(db.context.ceiling) {
+            return Err(denied());
         }
-        let permit = DurableCleanupPermit {
-            identity: db.identity.project_same_instance(),
-            scope: db.context.scope,
+        let (mut owned, lineage) = grant.split_attempt(grant.held())?;
+        match db.gate.begin_private_staging_retirement(self.child) {
+            Ok(None) => {
+                owned.release_checked()?;
+                return Ok(PrivateStagingDrain::DrainIncomplete);
+            }
+            Ok(Some(false)) => {
+                owned.release_checked()?;
+                return Ok(PrivateStagingDrain::OwnerDrainedClaimHeld);
+            }
+            Ok(Some(true)) => {}
+            Err(e) => {
+                owned.release_checked()?;
+                return Err(e);
+            }
+        }
+        let permit = PrivateStagingCleanupPermit {
+            cleanup: DurableCleanupPermit {
+                identity: db.identity.project_same_instance(),
+                scope: db.context.scope,
+            },
+            original: self.original,
+            child: self.child,
+            lineage,
+            gate: &db.gate,
         };
         let result = (|| {
             let adapter = db.adapter_cleanup()?;
+            permit.validate_current()?;
             if !db.gate.notified()? {
-                adapter.close_admission(&permit, &db.instance)?;
+                adapter.close_admission(permit.cleanup(), &db.instance)?;
                 db.gate.set_notified()?;
             }
-            let drained = adapter.retire(&permit, &db.instance)?;
-            Ok(drained.matches(&permit))
+            let drained = adapter.retire_private_staging(&permit, &db.instance, &mut owned)?;
+            if !core::ptr::eq(drained.permit, &permit) {
+                return Err(denied());
+            }
+            permit.validate_current()?;
+            Ok(drained.complete)
         })();
+        let settlement = owned.release_checked();
+        let outcome = match (&result, &settlement) {
+            (Ok(true), Ok(())) => PrivateRetirementOutcome::Drained,
+            (Ok(false), Ok(())) => PrivateRetirementOutcome::KnownIncomplete,
+            _ => PrivateRetirementOutcome::Unknown,
+        };
         db.gate
-            .end_private_staging_retirement(self.child, matches!(result, Ok(true)))?;
+            .end_private_staging_retirement(self.child, outcome)?;
+        settlement?;
         match result {
             Ok(true) => Ok(PrivateStagingDrain::OwnerDrainedClaimHeld),
             Ok(false) => Ok(PrivateStagingDrain::DrainIncomplete),
@@ -3086,7 +3202,7 @@ mod durable_tests {
             g: RequestGrant<'a>,
         ) -> Result<DurableObservation<'p, 'a, ()>> {
             #[cfg(feature = "private-staging-retirement-fixture")]
-            if matches!(self.session_fault.get(), 8..=10) {
+            if matches!(self.session_fault.get(), 8..=11) {
                 p.validate_current()?;
                 assert_eq!(p.identity().incarnation(), *i);
                 assert!(p.original().is_some());
@@ -3172,6 +3288,31 @@ mod durable_tests {
                 self.writer_active.set(false);
             }
             Ok(DurableDrainObservation::from_owner(p, self.drain.get()))
+        }
+    }
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    impl<'a> PrivateStagingRetirementPort<'a> for Owner {
+        fn retire_private_staging<'p>(
+            &self,
+            p: &'p PrivateStagingCleanupPermit<'p, 'a>,
+            i: &u64,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<PrivateStagingDrainObservation<'p, 'a>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert!(p.same_ledger(g));
+            assert_eq!(p.original().key(), b"exact");
+            self.resolves.set(self.resolves.get() + 1);
+            if self.session_fault.get() == 11 {
+                return Err(unavailable());
+            }
+            if self.drain.get() {
+                self.writer_active.set(false);
+            }
+            Ok(PrivateStagingDrainObservation::from_owner(
+                p,
+                self.drain.get(),
+            ))
         }
     }
     struct SessionToken {
@@ -3529,8 +3670,9 @@ mod durable_tests {
     #[cfg(feature = "private-staging-retirement-fixture")]
     #[test]
     fn selected_private_staging_owner_drain_retains_original_child_and_claim() {
-        for fault in [8, 9, 10, 0] {
+        for fault in [8, 9, 10, 11, 0] {
             let ledger = ResourceLedger::new(budget(1_000_000));
+            let foreign_ledger = ResourceLedger::new(budget(1_000_000));
             let mut registry = Registry::new(grant(&ledger), 4).unwrap();
             let mut authority = registry.bootstrap().unwrap();
             let owner = Owner {
@@ -3606,25 +3748,47 @@ mod durable_tests {
             assert_eq!(db.lifecycle(), LifecycleState::Ready);
             {
                 let result = db.write_private_staging_fixture((), operation, grant(&ledger));
-                if fault == 8 {
+                if matches!(fault, 8 | 11) {
                     let witness = result.unwrap();
                     assert!(witness.original() == operation);
-                    assert_eq!(
-                        witness.retire_owner_for_inspection().unwrap(),
-                        PrivateStagingDrain::DrainIncomplete
-                    );
-                    assert!(owner.writer_active.get());
-                    assert!(open().is_err());
-                    owner.drain.set(true);
-                    assert_eq!(
-                        witness.retire_owner_for_inspection().unwrap(),
-                        PrivateStagingDrain::OwnerDrainedClaimHeld
-                    );
-                    assert_eq!(
-                        witness.retire_owner_for_inspection().unwrap(),
-                        PrivateStagingDrain::OwnerDrainedClaimHeld
-                    );
-                    assert!(!owner.writer_active.get());
+                    let mut foreign_grant = grant(&foreign_ledger);
+                    assert!(witness
+                        .retire_owner_for_inspection(&mut foreign_grant)
+                        .is_err());
+                    foreign_grant.release_checked().unwrap();
+                    assert_eq!(owner.resolves.get(), 0);
+                    let cleanup = || {
+                        let mut g = grant(&ledger);
+                        let result = witness.retire_owner_for_inspection(&mut g);
+                        g.release_checked().unwrap();
+                        result
+                    };
+                    if fault == 11 {
+                        // The selected callback reports an uncertain failure;
+                        // neither a later apparent recovery nor repeated
+                        // cleanup may call it again.
+                        assert!(cleanup().is_err());
+                        assert_eq!(owner.resolves.get(), 1);
+                        owner.session_fault.set(8);
+                        owner.drain.set(true);
+                        assert!(cleanup().is_err());
+                        assert_eq!(owner.resolves.get(), 1);
+                    } else {
+                        assert_eq!(cleanup().unwrap(), PrivateStagingDrain::DrainIncomplete);
+                        assert!(owner.writer_active.get());
+                        assert!(open().is_err());
+                        owner.drain.set(true);
+                        assert_eq!(
+                            cleanup().unwrap(),
+                            PrivateStagingDrain::OwnerDrainedClaimHeld
+                        );
+                        assert_eq!(
+                            cleanup().unwrap(),
+                            PrivateStagingDrain::OwnerDrainedClaimHeld
+                        );
+                        assert_eq!(owner.resolves.get(), 2);
+                        assert!(!owner.writer_active.get());
+                    }
                 } else {
                     assert!(result.is_err());
                     owner.drain.set(true);

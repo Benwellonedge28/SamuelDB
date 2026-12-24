@@ -4578,7 +4578,7 @@ pub struct LocalAuthorityQuiescence<'q, 'v, 'p, 'a> {
     settled: bool,
 }
 #[cfg(feature = "relocation-authority-fixture")]
-impl<'a> LocalAuthorityQuiescence<'_, '_, '_, 'a> {
+impl<'q, 'v, 'p, 'a> LocalAuthorityQuiescence<'q, 'v, 'p, 'a> {
     pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
         if !self.guard.same_ledger(g) {
             return Err(denied());
@@ -4601,6 +4601,44 @@ impl<'a> LocalAuthorityQuiescence<'_, '_, '_, 'a> {
             self.guard.failed.store(true, Ordering::Release);
         }
         result
+    }
+    /// Retain an exact complete source and target physical cut under all
+    /// three original cooperative locks. Owner supplies semantic roster.
+    pub fn capture_closed_cut<'c>(
+        &'c mut self,
+        source: &'c [RestoreLayoutMember<'c>],
+        target: &'c [RestoreLayoutMember<'c>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthorityClosedCut<'c, 'q, 'v, 'p, 'a>> {
+        self.recheck(g)?;
+        let captured_source =
+            match AuthorityEndpointCut::capture(&self.guard.journal.source, source, g) {
+                Ok(value) => value,
+                Err(e) => {
+                    self.guard.failed.store(true, Ordering::Release);
+                    return Err(e);
+                }
+            };
+        let captured_target =
+            match AuthorityEndpointCut::capture(&self.guard.journal.target, target, g) {
+                Ok(value) => value,
+                Err(e) => {
+                    self.guard.failed.store(true, Ordering::Release);
+                    captured_source.members.release_checked()?;
+                    return Err(e);
+                }
+            };
+        let mut cut = LocalAuthorityClosedCut {
+            quiet: self,
+            source: Some(captured_source),
+            target: Some(captured_target),
+            settled: false,
+        };
+        if let Err(e) = cut.recheck(g) {
+            cut.settle_members(g)?;
+            return Err(e);
+        }
+        Ok(cut)
     }
     /// Opaque append only; semantic owner must independently qualify phase,
     /// previous drain and original operation. No automatic phase inference.
@@ -4631,6 +4669,235 @@ impl Drop for LocalAuthorityQuiescence<'_, '_, '_, '_> {
     fn drop(&mut self) {
         if !self.settled {
             self.guard.failed.store(true, Ordering::Release);
+        }
+    }
+}
+
+#[cfg(feature = "relocation-authority-fixture")]
+struct AuthorityCutMember {
+    file: File,
+    id: FileId,
+    mode: u32,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+struct AuthorityEndpointCut<'c, 'a> {
+    roster: &'c [RestoreLayoutMember<'c>],
+    counts: [u64; 4],
+    members: ChargedBuffer<'a, Vec<AuthorityCutMember>>,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'c, 'a> AuthorityEndpointCut<'c, 'a> {
+    fn capture(
+        endpoint: &AuthorityEndpoint<'_>,
+        roster: &'c [RestoreLayoutMember<'c>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        endpoint.recheck(g)?;
+        let mut counts = [4u64, 0, 0, 0];
+        for (index, entry) in roster.iter().enumerate() {
+            let name = entry.name.name()?;
+            g.check_input_bytes(units(entry.bytes.len())?)?;
+            for old in &roster[..index] {
+                g.consume_work(1)?;
+                if old.name.name()? == name {
+                    return Err(denied());
+                }
+            }
+            counts[name.parent().index()] = counts[name.parent().index()]
+                .checked_add(1)
+                .ok_or_else(overflow)?;
+        }
+        let mut members = g.try_retained_vector(units(roster.len())?)?;
+        let result = (|| {
+            for entry in roster {
+                let name = entry.name.name()?;
+                let member = path_call(
+                    endpoint.path,
+                    name.parent(),
+                    Some(name.as_str()),
+                    g,
+                    |p, _| {
+                        let (file, id) = checked_file(p, false)?;
+                        let mode = file.metadata().map_err(io)?.mode() & 0o777;
+                        if mode != 0o600 && mode != 0o400 {
+                            return Err(denied());
+                        }
+                        Ok(AuthorityCutMember { file, id, mode })
+                    },
+                )?;
+                members.try_push_owned(member).map_err(|_| overflow())?;
+            }
+            Ok(())
+        })();
+        if let Err(e) = result {
+            members.release_checked()?;
+            return Err(e);
+        }
+        let cut = Self {
+            roster,
+            counts,
+            members,
+        };
+        if let Err(e) = cut.recheck(endpoint, g) {
+            cut.members.release_checked()?;
+            return Err(e);
+        }
+        Ok(cut)
+    }
+    fn recheck(&self, endpoint: &AuthorityEndpoint<'_>, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.members.same_ledger(g) || self.roster.len() != self.members.as_slice().len() {
+            return Err(denied());
+        }
+        endpoint.recheck(g)?;
+        for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+            path_call(endpoint.path, role, None, g, |p, g| {
+                let mut count = 0u64;
+                for entry in fs::read_dir(p).map_err(io)? {
+                    g.consume_work(1)?;
+                    entry.map_err(io)?;
+                    count = count.checked_add(1).ok_or_else(overflow)?;
+                    if count > self.counts[role.index()] {
+                        return Err(denied());
+                    }
+                }
+                if count != self.counts[role.index()] {
+                    return Err(denied());
+                }
+                Ok(())
+            })?;
+        }
+        for (entry, member) in self.roster.iter().zip(self.members.as_slice()) {
+            let name = entry.name.name()?;
+            let length = units(entry.bytes.len())?;
+            g.check_input_bytes(length)?;
+            path_call(
+                endpoint.path,
+                name.parent(),
+                Some(name.as_str()),
+                g,
+                |p, g| {
+                    let (current, id) = checked_file(p, false)?;
+                    if id != member.id {
+                        return Err(denied());
+                    }
+                    for file in [&member.file, &current] {
+                        let meta = file.metadata().map_err(io)?;
+                        if FileId::from(&meta) != member.id
+                            || meta.nlink() != 1
+                            || meta.len() != length
+                            || meta.mode() & 0o777 != member.mode
+                        {
+                            return Err(denied());
+                        }
+                        g.consume_work(length)?;
+                        let mut offset = 0u64;
+                        let mut scratch = [0u8; 4096];
+                        for part in entry.bytes.chunks(scratch.len()) {
+                            g.consume_work(1)?;
+                            file.read_exact_at(&mut scratch[..part.len()], offset)
+                                .map_err(io)?;
+                            if &scratch[..part.len()] != part {
+                                return Err(denied());
+                            }
+                            offset = offset
+                                .checked_add(units(part.len())?)
+                                .ok_or_else(overflow)?;
+                        }
+                    }
+                    let (again, id) = checked_file(p, false)?;
+                    let meta = again.metadata().map_err(io)?;
+                    if id != member.id || meta.len() != length || meta.mode() & 0o777 != member.mode
+                    {
+                        return Err(denied());
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        endpoint.recheck(g)
+    }
+}
+
+/// Complete original physical cut observation under dual-endpoint quiescence.
+/// Retains only read-only descriptors and borrowed expected bytes; no writer,
+/// replay, durable authority, or semantic closure proof.
+/// ```compile_fail
+/// use samueldb_platform::{LocalAuthorityClosedCut, LocalAuthorityQuiescence};
+/// fn no_conversion<'c,'q,'v,'p,'a>(cut: LocalAuthorityClosedCut<'c,'q,'v,'p,'a>)
+///     -> LocalAuthorityQuiescence<'q,'v,'p,'a> { cut }
+/// ```
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthorityClosedCut<'c, 'q, 'v, 'p, 'a> {
+    quiet: &'c mut LocalAuthorityQuiescence<'q, 'v, 'p, 'a>,
+    source: Option<AuthorityEndpointCut<'c, 'a>>,
+    target: Option<AuthorityEndpointCut<'c, 'a>>,
+    settled: bool,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'a> LocalAuthorityClosedCut<'_, '_, '_, '_, 'a> {
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.quiet.guard.same_ledger(g) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.quiet.recheck(g)?;
+            let journal = self.quiet.guard.journal;
+            self.source
+                .as_ref()
+                .ok_or_else(denied)?
+                .recheck(&journal.source, g)?;
+            self.target
+                .as_ref()
+                .ok_or_else(denied)?
+                .recheck(&journal.target, g)?;
+            self.quiet.recheck(g)
+        })();
+        if result.is_err() {
+            self.quiet.guard.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn compare_append(
+        &mut self,
+        expected_generation: u64,
+        expected: &[u8],
+        next_generation: u64,
+        next: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.recheck(g)?;
+        self.quiet
+            .compare_append(expected_generation, expected, next_generation, next, g)?;
+        self.recheck(g).map_err(|_| unresolved())
+    }
+    fn settle_members(&mut self, g: &RequestGrant<'a>) -> Result<()> {
+        let mut result = Ok(());
+        for cut in [self.source.take(), self.target.take()]
+            .into_iter()
+            .flatten()
+        {
+            let mut members = cut.members;
+            if !members.same_ledger(g) {
+                members.retain_unresolved();
+                result = result.and(Err(denied()));
+            } else {
+                result = result.and(members.release_checked());
+            }
+        }
+        result
+    }
+    pub fn release_checked(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let validation = self.recheck(g);
+        let result = self.settle_members(g).and(validation);
+        self.settled = result.is_ok();
+        result
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl Drop for LocalAuthorityClosedCut<'_, '_, '_, '_, '_> {
+    fn drop(&mut self) {
+        if !self.settled {
+            self.quiet.guard.failed.store(true, Ordering::Release);
         }
     }
 }
@@ -7288,6 +7555,159 @@ mod tests {
 
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
+    fn actual_authority_closed_cut_requires_exact_bytes_roster_and_original_member_identity() {
+        for mode in 0..7 {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let foreign_ledger = ResourceLedger::new(bound);
+            let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let mut target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let wal = Name::immutable(Parent::Wal, "cut-wal").unwrap();
+            let data = Name::immutable(Parent::Data, "prepared-data").unwrap();
+            {
+                let mut fence = source.acquire(&mut g).unwrap();
+                for (name, bytes) in [
+                    (Name::store_meta(), &b"source meta"[..]),
+                    (Slot::A.name(), &b"old slot"[..]),
+                    (Slot::B.name(), &b"current slot"[..]),
+                    (wal, &b"wal physical bytes"[..]),
+                ] {
+                    fence.create_immutable(name, bytes, &mut g).unwrap();
+                }
+            }
+            target
+                .acquire(&mut g)
+                .unwrap()
+                .create_immutable(data, b"staged bytes", &mut g)
+                .unwrap();
+            let source_roster = [
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::StoreMeta,
+                    bytes: b"source meta",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::A),
+                    bytes: b"old slot",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::B),
+                    bytes: b"current slot",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Member(wal),
+                    bytes: b"wal physical bytes",
+                },
+            ];
+            let target_roster = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(data),
+                bytes: b"staged bytes",
+            }];
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"no writer",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            let mut guard = journal.acquire(1, b"no writer", &mut g).unwrap();
+            let mut quiet = guard.acquire_quiescence(&mut g).unwrap();
+            if mode >= 5 {
+                let supplied = if mode == 5 {
+                    &source_roster[..3]
+                } else {
+                    &source_roster[..]
+                };
+                let wrong = [RestoreLayoutMember {
+                    name: RestoreLayoutName::Member(data),
+                    bytes: b"wrong bytes!",
+                }];
+                let target_supplied = if mode == 6 {
+                    &wrong[..]
+                } else {
+                    &target_roster[..]
+                };
+                assert!(quiet
+                    .capture_closed_cut(supplied, target_supplied, &mut g)
+                    .is_err());
+                assert!(quiet.release_checked(&mut g).is_err());
+                assert!(guard.release_checked(&mut g).is_err());
+            } else {
+                let mut cut = quiet
+                    .capture_closed_cut(&source_roster, &target_roster, &mut g)
+                    .unwrap();
+                assert!(cut.recheck(&mut foreign).is_err());
+                cut.recheck(&mut g).unwrap();
+                let path = dst.0.join("data/prepared-data");
+                match mode {
+                    0 => {
+                        cut.compare_append(1, b"no writer", 2, b"target prepared", &mut g)
+                            .unwrap();
+                        cut.release_checked(&mut g).unwrap();
+                        quiet.release_checked(&mut g).unwrap();
+                        guard.release_checked(&mut g).unwrap();
+                    }
+                    1 => {
+                        fs::write(&path, b"wrong bytes!").unwrap();
+                        assert!(cut
+                            .compare_append(1, b"no writer", 2, b"target prepared", &mut g)
+                            .is_err());
+                        fs::write(&path, b"staged bytes").unwrap();
+                        assert!(cut.release_checked(&mut g).is_err());
+                        assert!(quiet.release_checked(&mut g).is_err());
+                        assert!(guard.release_checked(&mut g).is_err());
+                    }
+                    2 => {
+                        fs::remove_file(&path).unwrap();
+                        fs::write(&path, b"staged bytes").unwrap();
+                        fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+                        assert!(cut
+                            .compare_append(1, b"no writer", 2, b"target prepared", &mut g)
+                            .is_err());
+                        assert!(cut.release_checked(&mut g).is_err());
+                        assert!(quiet.release_checked(&mut g).is_err());
+                        assert!(guard.release_checked(&mut g).is_err());
+                    }
+                    3 => {
+                        fs::write(dst.0.join("CURRENT.A"), b"extra").unwrap();
+                        assert!(cut
+                            .compare_append(1, b"no writer", 2, b"target prepared", &mut g)
+                            .is_err());
+                        fs::remove_file(dst.0.join("CURRENT.A")).unwrap();
+                        assert!(cut.release_checked(&mut g).is_err());
+                        assert!(quiet.release_checked(&mut g).is_err());
+                        assert!(guard.release_checked(&mut g).is_err());
+                    }
+                    _ => {
+                        drop(cut);
+                        assert!(quiet.release_checked(&mut g).is_err());
+                        assert!(guard.release_checked(&mut g).is_err());
+                    }
+                }
+            }
+            assert_eq!(
+                authority.0.join("authority-00000000000000000002").exists(),
+                mode == 0
+            );
+            journal.release_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
     fn actual_authority_historical_witness_survives_successors_not_rewritten_chain() {
         for tamper in [false, true] {
             let src = TestPath::new();
@@ -7615,8 +8035,20 @@ mod tests {
         if cut == 9 {
             let mut guard = journal.acquire(4, b"no writer", &mut g).unwrap();
             let mut quiet = guard.acquire_quiescence(&mut g).unwrap();
-            quiet
-                .compare_append(4, b"no writer", 5, b"target prepared", &mut g)
+            let source = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(
+                    Name::immutable(Parent::Wal, "process-cut").unwrap(),
+                ),
+                bytes: b"source wal cut",
+            }];
+            let target = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(
+                    Name::immutable(Parent::Data, "process-cut").unwrap(),
+                ),
+                bytes: b"target stage cut",
+            }];
+            let mut cut = quiet.capture_closed_cut(&source, &target, &mut g).unwrap();
+            cut.compare_append(4, b"no writer", 5, b"target prepared", &mut g)
                 .unwrap();
             // Three actual locks held through complete successor publication.
             std::process::exit(78);
@@ -7645,9 +8077,33 @@ mod tests {
             let bound = authority_test_bound();
             let ledger = ResourceLedger::new(bound);
             let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
-            let source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
-            let target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let mut target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
             let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let source_name = Name::immutable(Parent::Wal, "process-cut").unwrap();
+            let target_name = Name::immutable(Parent::Data, "process-cut").unwrap();
+            source
+                .acquire(&mut g)
+                .unwrap()
+                .create_immutable(source_name, b"source wal cut", &mut g)
+                .unwrap();
+            target
+                .acquire(&mut g)
+                .unwrap()
+                .create_immutable(target_name, b"target stage cut", &mut g)
+                .unwrap();
+            let (original_source, original_source_id) =
+                checked_file(&src.0.join("wal/process-cut"), false).unwrap();
+            let (original_target, original_target_id) =
+                checked_file(&dst.0.join("data/process-cut"), false).unwrap();
+            let source_roster = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(source_name),
+                bytes: b"source wal cut",
+            }];
+            let target_roster = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(target_name),
+                bytes: b"target stage cut",
+            }];
             let journal = LocalAuthorityJournal::provision(
                 &authority.0,
                 source.authority_endpoint(&mut g).unwrap(),
@@ -7745,8 +8201,29 @@ mod tests {
                     .resolve_historical(&witness, 2, b"next", &mut g)
                     .unwrap();
                 let mut prepared = journal.resolve(5, b"target prepared", &mut g).unwrap();
-                let quiet = prepared.acquire_quiescence(&mut g).unwrap();
+                let mut quiet = prepared.acquire_quiescence(&mut g).unwrap();
                 assert_eq!(child(8), Some(79));
+                let cut = quiet
+                    .capture_closed_cut(&source_roster, &target_roster, &mut g)
+                    .unwrap();
+                cut.recheck(&mut g).unwrap();
+                assert_eq!(
+                    cut.source.as_ref().unwrap().members.as_slice()[0].id,
+                    original_source_id
+                );
+                assert_eq!(
+                    cut.target.as_ref().unwrap().members.as_slice()[0].id,
+                    original_target_id
+                );
+                assert_eq!(
+                    FileId::from(&original_source.metadata().unwrap()),
+                    original_source_id
+                );
+                assert_eq!(
+                    FileId::from(&original_target.metadata().unwrap()),
+                    original_target_id
+                );
+                cut.release_checked(&mut g).unwrap();
                 quiet.release_checked(&mut g).unwrap();
                 prepared.release_checked(&mut g).unwrap();
                 predecessor.release_checked(&g).unwrap();

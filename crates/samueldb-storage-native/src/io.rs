@@ -28,7 +28,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             || !self.has_genesis_anchor()
             || self.active != Some(binding.extent().object())
             || self.media != binding.media()
-            || !self.platform.is_current()
+            || !self.platform()?.is_current()
         {
             return Err(crate::refused());
         }
@@ -40,7 +40,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
                 .instance()
                 .project_same_instance(),
             scope: binding.attempt().scope(),
-            root: self.platform.root_witness(),
+            root: self.platform()?.root_witness(),
             media: self.media,
         })
     }
@@ -61,7 +61,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             || !self.has_genesis_anchor()
             || self.active.is_none()
             || self.pending.is_some()
-            || !self.platform.is_current()
+            || !self.platform()?.is_current()
             || !permit.same_ledger(g)
             || id.store_id().bytes() != self.media.store
             || id.incarnation() != self.media.incarnation
@@ -75,7 +75,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         Ok(NativeInstance {
             identity,
             scope: permit.scope(),
-            root: self.platform.root_witness(),
+            root: self.platform()?.root_witness(),
             media: self.media,
         })
     }
@@ -95,7 +95,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             || self.active != Some(binding.extent().object())
             || self.pending.is_some()
             || self.media != binding.media()
-            || !self.platform.is_current()
+            || !self.platform()?.is_current()
         {
             return Err(crate::refused());
         }
@@ -108,7 +108,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         Ok(NativeInstance {
             identity,
             scope: binding.attempt().scope(),
-            root: self.platform.root_witness(),
+            root: self.platform()?.root_witness(),
             media: self.media,
         })
     }
@@ -227,7 +227,9 @@ fn same_origin<'a>(
         .identity
         .same_instance(binding.attempt().identity().instance())
         && instance.scope == binding.attempt().scope()
-        && instance.root == fence.platform.root_witness()
+        && fence
+            .platform()
+            .is_ok_and(|platform| instance.root == platform.root_witness())
         && instance.media == binding.media()
         && fence.media == binding.media()
         && binding.extent().object() == object.id
@@ -249,7 +251,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
     ) -> Result<()> {
         binding.validate_current(grant)?;
         if !same_origin(instance, object, fence, binding, grant)
-            || !fence.platform.owns_wal(&object.wal)
+            || !fence.platform()?.owns_wal(&object.wal)
         {
             return Err(crate::refused());
         }
@@ -289,7 +291,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         }
         fence.check_genesis_anchor(object, grant)?;
         fence
-            .platform
+            .platform()?
             .check_wal_prefix(&object.wal, prefix, grant)?;
         binding.validate_current(grant)
     }
@@ -321,7 +323,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
             &core::sync::atomic::AtomicBool::new(false),
         )?;
         fence
-            .platform
+            .platform()?
             .check_wal_prefix(&object.wal, &header, grant)?;
         self.check_binding(instance, object, fence, binding, grant)
     }
@@ -346,7 +348,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         }
         fence.check_genesis_anchor(object, grant)?;
         fence
-            .platform
+            .platform()?
             .check_wal_prefix(&object.wal, prefix, grant)?;
         let digest =
             crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, prefix, grant)?;
@@ -386,12 +388,12 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
                 || identity.incarnation() != fence.media.incarnation
                 || identity.provider() != fence.media.provider
                 || identity.generation() != fence.media.generation
-                || instance.root != fence.platform.root_witness()
+                || instance.root != fence.platform()?.root_witness()
                 || instance.media != fence.media
                 || fence.active != Some(object.id)
                 || object.pair.writer != writer
                 || object.pair.object != object_number
-                || !fence.platform.owns_wal(&object.wal)
+                || !fence.platform()?.owns_wal(&object.wal)
                 || fence.pending.is_some()
                 || fence.last_sequence != sequence
             {
@@ -420,7 +422,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         }
         fence.check_genesis_anchor(object, grant)?;
         fence
-            .platform
+            .platform()?
             .check_wal_prefix(&object.wal, prefix, grant)?;
         validate(grant)
     }
@@ -445,7 +447,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         }
         fence.last_successful = None;
         fence.confirmed_prefix_digest.set(None);
-        fence.platform.fence_unresolved();
+        fence.poison_platform();
         Ok(())
     }
 
@@ -495,14 +497,16 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         fence.last_possible = Some(origin);
         fence.last_sequence = origin.sequence;
         #[cfg(not(feature = "d1c-process-crash-verify"))]
-        let outcome =
-            fence
-                .platform
-                .append_wal(&object.wal, origin.extent.offset(), write.bytes(), grant);
+        let outcome = fence.platform_mut()?.append_wal(
+            &object.wal,
+            origin.extent.offset(),
+            write.bytes(),
+            grant,
+        );
         #[cfg(feature = "d1c-process-crash-verify")]
         let outcome = match self.crash_cut {
             Some((cut @ ProcessCrashFixtureCut::PartialAppend { prefix_bytes }, pause)) => {
-                let outcome = fence.platform.append_wal_interrupted_fixture(
+                let outcome = fence.platform_mut()?.append_wal_interrupted_fixture(
                     &object.wal,
                     origin.extent.offset(),
                     write.bytes(),
@@ -520,11 +524,12 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
                 }
                 outcome
             }
-            _ => {
-                fence
-                    .platform
-                    .append_wal(&object.wal, origin.extent.offset(), write.bytes(), grant)
-            }
+            _ => fence.platform_mut()?.append_wal(
+                &object.wal,
+                origin.extent.offset(),
+                write.bytes(),
+                grant,
+            ),
         };
         let cleanup = write.release_checked();
         match outcome {
@@ -542,7 +547,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
                 })
             }
             Ok(AppendProgress::Unknown { confirmed_end }) => {
-                fence.platform.fence_unresolved();
+                fence.poison_platform();
                 // Even if candidate disposal cannot be confirmed, this is not a safe
                 // retry or absence proof. Resource owner retains/fences its own charge.
                 let _ = cleanup;
@@ -555,7 +560,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
             Ok(AppendProgress::Complete(append)) => {
                 let end = origin.extent.end();
                 if cleanup.is_err() {
-                    fence.platform.fence_unresolved();
+                    fence.poison_platform();
                     return Ok(NativeObservation {
                         origin,
                         progress: PhysicalProgress::UnknownPossibleSubmission {
@@ -590,7 +595,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         let origin = pending.origin;
         let end = origin.extent.end();
         if fence.check_genesis_anchor(object, grant).is_err() {
-            fence.platform.fence_unresolved();
+            fence.poison_platform();
             return Ok(NativeObservation {
                 origin,
                 progress: PhysicalProgress::UnknownPossibleSubmission { confirmed_end: end },
@@ -603,7 +608,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
             // No file sync has been called. Crash while this invocation is live.
             // If the pause unexpectedly returns, consume pending and poison rather
             // than fabricate a barrier or admit another write.
-            fence.platform.fence_unresolved();
+            fence.poison_platform();
             pause(cut);
             return Ok(NativeObservation {
                 origin,
@@ -612,12 +617,12 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
             });
         }
         match fence
-            .platform
+            .platform_mut()?
             .barrier_append(&object.wal, pending.append, grant)
         {
             Ok(barrier) => {
                 if fence.check_genesis_anchor(object, grant).is_err() {
-                    fence.platform.fence_unresolved();
+                    fence.poison_platform();
                     return Ok(NativeObservation {
                         origin,
                         progress: PhysicalProgress::UnknownPossibleSubmission {
@@ -634,7 +639,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
                 })
             }
             Err(_) => {
-                fence.platform.fence_unresolved();
+                fence.poison_platform();
                 Ok(NativeObservation {
                     origin,
                     progress: PhysicalProgress::UnknownPossibleSubmission { confirmed_end: end },
@@ -673,7 +678,7 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
                     object: o.extent.object(),
                     sequence: o.sequence,
                 });
-                let progress = if fence.platform.check_append_barrier(&object.wal, &fact) {
+                let progress = if fence.platform()?.check_append_barrier(&object.wal, &fact) {
                     observation.progress
                 } else {
                     PhysicalProgress::UnknownPossibleSubmission {
@@ -728,11 +733,11 @@ impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
             || native.last_possible.is_some()
             || !native.has_genesis_anchor()
             || native.active != Some(object.id)
-            || !native.platform.owns_wal(&object.wal)
+            || !native.platform()?.owns_wal(&object.wal)
         {
             return Err(crate::refused());
         }
-        authority.recheck_effect_root(&native.platform, g)?;
+        authority.recheck_effect_root(native.platform()?, g)?;
         let record = samueldb_storage_api::RelocationRecord::decode(authority.bytes(), g)?;
         let checked = Self {
             native,
@@ -751,12 +756,12 @@ impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
             || self.record.store().0 != self.native.media.store
             || self.wal != object.wal.witness()
             || self.native.active != Some(object.id)
-            || !self.native.platform.owns_wal(&object.wal)
+            || !self.native.platform()?.owns_wal(&object.wal)
         {
             return Err(crate::refused());
         }
         let endpoint = self.record.assigned_endpoint().ok_or_else(crate::refused)?;
-        let witness = self.native.platform.root_witness();
+        let witness = self.native.platform()?.root_witness();
         let matches = match self.record.phase() {
             RelocationPhase::SourceAssigned(_) => {
                 self.authority.matches_source(witness)
@@ -767,7 +772,7 @@ impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
             _ => false,
         };
         if !matches
-            || endpoint.root.0 != self.native.platform.relocation_root_identity()
+            || endpoint.root.0 != self.native.platform()?.relocation_root_identity()
             || endpoint.writer.0 != object.pair.writer
             || endpoint.provider != self.native.media.provider
         {
@@ -782,7 +787,7 @@ impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
         self.check_static(object)?;
         let checked = (|| {
             self.authority
-                .recheck_effect_root(&self.native.platform, g)?;
+                .recheck_effect_root(self.native.platform()?, g)?;
             let current =
                 samueldb_storage_api::RelocationRecord::decode(self.authority.bytes(), g)?;
             if current != self.record {
@@ -799,7 +804,41 @@ impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
         self.failed.set(true);
         self.native.last_successful = None;
         self.native.confirmed_prefix_digest.set(None);
-        self.native.platform.fence_unresolved();
+        self.native.poison_platform();
+    }
+    /// Checked local source retirement under the same borrowed authority
+    /// generation. The original handle is consumed; no permanent exclusion,
+    /// logical terminal or authority transition is inferred.
+    pub fn drain_source_fixture(
+        mut self,
+        object: NativeObject<'_>,
+        exact: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<crate::NativeSourceDrained> {
+        if let Err(e) = self.recheck(&object, g) {
+            self.poison();
+            return Err(e);
+        }
+        let record = self.record;
+        let authority = self.authority;
+        let drained = self.native.drain_exact(
+            object,
+            exact,
+            Some(record.generation()),
+            |native, g| {
+                authority.recheck_effect_root(native.platform()?, g)?;
+                if samueldb_storage_api::RelocationRecord::decode(authority.bytes(), g)? != record {
+                    return Err(crate::refused());
+                }
+                Ok(())
+            },
+            g,
+        )?;
+        authority.recheck(g)?;
+        if samueldb_storage_api::RelocationRecord::decode(authority.bytes(), g)? != record {
+            return Err(crate::refused());
+        }
+        Ok(drained)
     }
     /// Read original prefix only under the exact retained authority and object.
     pub fn read_wal(

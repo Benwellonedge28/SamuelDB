@@ -75,7 +75,9 @@ mod segment;
 #[cfg(feature = "d1c-id1")]
 pub use allocator::{FilePair, PhysicalName};
 #[cfg(feature = "d1c-id1")]
-pub use file::{CurrentDescriptor, NativeFence, NativeObject, RetiredNativeWal, StoreMeta};
+pub use file::{
+    CurrentDescriptor, NativeFence, NativeObject, NativeSourceDrained, RetiredNativeWal, StoreMeta,
+};
 #[cfg(feature = "d1c-process-crash-verify")]
 pub use io::ProcessCrashFixtureCut;
 #[cfg(feature = "d1c-id1")]

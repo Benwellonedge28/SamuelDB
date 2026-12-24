@@ -172,6 +172,38 @@ impl<'a> RetiredNativeWal<'a> {
         self.member.release_checked()
     }
 }
+/// Completed checked disposal of one concrete local append owner and retained
+/// read member. Not a semantic terminal, durable receipt, exclusion or permit.
+/// No conversion to an ordinary fence, original object or new writer.
+/// ```compile_fail
+/// fn forge() -> samueldb_storage_native::NativeSourceDrained {
+///     samueldb_storage_native::NativeSourceDrained { media: todo!(), pair: todo!(), length: 0, digest: [0;32], authority_generation: None }
+/// }
+/// ```
+pub struct NativeSourceDrained {
+    media: MediaTuple,
+    pair: FilePair,
+    length: u64,
+    digest: [u8; 32],
+    authority_generation: Option<u64>,
+}
+impl NativeSourceDrained {
+    pub const fn media(&self) -> MediaTuple {
+        self.media
+    }
+    pub const fn pair(&self) -> FilePair {
+        self.pair
+    }
+    pub const fn length(&self) -> u64 {
+        self.length
+    }
+    pub const fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub const fn authority_generation(&self) -> Option<u64> {
+        self.authority_generation
+    }
+}
 /// Retained exact original genesis file receipts from successful private
 /// namespace publication. No logical visibility or start-ready token.
 struct GenesisAnchor {
@@ -182,7 +214,7 @@ struct GenesisAnchor {
     current: OperationReceipt<'static>,
 }
 pub struct NativeFence<'r, 'p, 'a> {
-    pub(crate) platform: Fence<'r, 'p>,
+    platform: Option<Fence<'r, 'p>>,
     pub(crate) media: MediaTuple,
     pub(crate) meta: StoreMeta,
     // This receipt anchors the original immutable Store.meta file.
@@ -199,6 +231,17 @@ pub struct NativeFence<'r, 'p, 'a> {
     pub(crate) bound: bool,
 }
 impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
+    pub(crate) fn platform(&self) -> Result<&Fence<'r, 'p>> {
+        self.platform.as_ref().ok_or_else(crate::indeterminate)
+    }
+    pub(crate) fn platform_mut(&mut self) -> Result<&mut Fence<'r, 'p>> {
+        self.platform.as_mut().ok_or_else(crate::indeterminate)
+    }
+    pub(crate) fn poison_platform(&mut self) {
+        if let Some(platform) = self.platform.as_mut() {
+            platform.fence_unresolved();
+        }
+    }
     /// The owner separately maps the 16-octet bootstrap provider ID to the
     /// independent full 32-octet Core provider fingerprint in media. No truncated
     /// or derived provider identity equality is inferred. This creates fresh
@@ -221,7 +264,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         let bootstrap = platform.create_immutable(Name::store_meta(), &bytes, g)?;
         platform.observe(&bootstrap, g)?;
         Ok(Self {
-            platform,
+            platform: Some(platform),
             media,
             meta,
             bootstrap,
@@ -261,7 +304,9 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         {
             return Err(crate::invalid());
         }
-        let wal = self.platform.create_active_wal(name.name()?, &bytes, g)?;
+        let wal = self
+            .platform_mut()?
+            .create_active_wal(name.name()?, &bytes, g)?;
         self.active = Some(physical_id);
         Ok(NativeObject {
             id: physical_id,
@@ -280,11 +325,11 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
     ) -> Result<samueldb_platform::ReadOutcome<'a>> {
         if self.pending.is_some()
             || self.active != Some(object.id)
-            || !self.platform.owns_wal(&object.wal)
+            || !self.platform()?.owns_wal(&object.wal)
         {
             return Err(crate::refused());
         }
-        self.platform
+        self.platform_mut()?
             .read_range(object.wal.target(), offset, length, g)
     }
     /// Quiesce the whole local append cell by consuming its exact sole handle.
@@ -297,7 +342,8 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         exact: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<RetiredNativeWal<'a>> {
-        if self.retired || self.active != Some(object.id) || !self.platform.owns_wal(&object.wal) {
+        if self.retired || self.active != Some(object.id) || !self.platform()?.owns_wal(&object.wal)
+        {
             return Err(crate::refused());
         }
         // Once the exact owner handle is accepted, close the admission cell
@@ -343,7 +389,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             if header.writer != object.pair.writer || header.object != object.pair.object {
                 return Err(crate::refused());
             }
-            let member = self.platform.retire_wal(object.wal, exact, g)?;
+            let member = self.platform_mut()?.retire_wal(object.wal, exact, g)?;
             Ok(RetiredNativeWal {
                 member,
                 pair: object.pair,
@@ -357,9 +403,76 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if result.is_err() {
             // Failure consumed the actual original capability. A subsequent
             // attempt cannot promote uncertain bytes to positive observation.
-            self.platform.fence_unresolved();
+            self.poison_platform();
         }
         result
+    }
+    /// Consume the original private staging cell and its sole object. Checks
+    /// the original physical prefix and disposes all retained read custody,
+    /// then explicitly settles the physical lock. No semantic terminal or
+    /// ordinary reopen permission is returned.
+    pub fn drain_private_staging_fixture(
+        self,
+        object: NativeObject<'_>,
+        exact: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeSourceDrained> {
+        self.drain_exact(object, exact, None, |_, _| Ok(()), g)
+    }
+
+    pub(crate) fn drain_exact(
+        mut self,
+        object: NativeObject<'_>,
+        exact: &[u8],
+        authority_generation: Option<u64>,
+        recheck_authority: impl FnOnce(&Self, &mut RequestGrant<'a>) -> Result<()>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeSourceDrained> {
+        // The original object is consumed even on a refusal; retain no
+        // usable cell or guessed proof. Header-only retirement requires
+        // actual original clean genesis just like a submitted prefix.
+        if let Err(e) = self.check_genesis_anchor(&object, g) {
+            self.poison_platform();
+            return Err(e);
+        }
+        let retired = match self.retire_active_wal(object, exact, g) {
+            Ok(retired) => retired,
+            Err(e) => {
+                self.poison_platform();
+                return Err(e);
+            }
+        };
+        let length = u64::try_from(retired.bytes().len()).map_err(|_| crate::overflow());
+        let pair = retired.pair();
+        let digest = retired.digest();
+        let checked = self
+            .recheck_retired_wal(&retired, g)
+            .and_then(|()| recheck_authority(&self, g))
+            .and(length);
+        let released = retired.release_checked();
+        let length = match checked.and_then(|length| released.map(|()| length)) {
+            Ok(length) => length,
+            Err(e) => {
+                self.poison_platform();
+                return Err(e);
+            }
+        };
+        if self.pending.is_some() || self.active.is_some() || !self.retired {
+            self.poison_platform();
+            return Err(crate::indeterminate());
+        }
+        // Native Drop remains unchanged for all still-owned fences; take
+        // only after the exact live object and read member both drained.
+        let platform = self.platform.take().ok_or_else(crate::indeterminate)?;
+        let witness = platform.root_witness();
+        platform.release_read_checked(witness, g)?;
+        Ok(NativeSourceDrained {
+            media: self.media,
+            pair,
+            length,
+            digest,
+            authority_generation,
+        })
     }
     pub fn recheck_retired_wal(
         &self,
@@ -369,7 +482,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if !self.retired || retired.media != self.media {
             return Err(crate::refused());
         }
-        retired.member.recheck(&self.platform, g)
+        retired.member.recheck(self.platform()?, g)
     }
     pub fn media(&self) -> MediaTuple {
         self.media
@@ -387,12 +500,12 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if self.bound
             || self.genesis.is_some()
             || self.active != Some(active.id)
-            || !self.platform.owns_wal(&active.wal)
+            || !self.platform()?.owns_wal(&active.wal)
             || self.pending.is_some()
             || stage.parent() != samueldb_platform::Parent::Root
             || descriptor.store != self.meta.store
             || descriptor.generation != 0
-            || self.platform.wal_extent(&active.wal)? != 64
+            || self.platform()?.wal_extent(&active.wal)? != 64
         {
             return Err(crate::refused());
         }
@@ -405,7 +518,8 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             g,
             &AtomicBool::new(false),
         )?;
-        self.platform.check_wal_prefix(&active.wal, &expected, g)?;
+        self.platform()?
+            .check_wal_prefix(&active.wal, &expected, g)?;
         let manifest = crate::verify_manifest(descriptor, manifest_bytes, g)?;
         if !manifest.clean_genesis_shape() || manifest.active() != active.pair {
             return Err(crate::refused());
@@ -415,18 +529,22 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if "man-0" != PhysicalName::manifest(0).text() {
             return Err(crate::invalid());
         }
-        self.platform.recheck_absent_slot(Slot::A, g)?;
-        self.platform.recheck_absent_slot(Slot::B, g)?;
-        let installed = self.platform.create_immutable(name, manifest_bytes, g)?;
-        self.platform.observe(&installed, g)?;
+        self.platform()?.recheck_absent_slot(Slot::A, g)?;
+        self.platform()?.recheck_absent_slot(Slot::B, g)?;
+        let installed = self
+            .platform_mut()?
+            .create_immutable(name, manifest_bytes, g)?;
+        self.platform()?.observe(&installed, g)?;
         let bytes = descriptor.encode(g)?;
         CurrentDescriptor::verify(self.meta.store, Slot::A, &bytes, g)?;
-        let pending = self.platform.prepare_replace(stage, Slot::A, &bytes, g)?;
-        let current = self.platform.execute_replace(pending, g)?;
-        let retained = match self.platform.retain_receipt(&current, g) {
+        let pending = self
+            .platform_mut()?
+            .prepare_replace(stage, Slot::A, &bytes, g)?;
+        let current = self.platform_mut()?.execute_replace(pending, g)?;
+        let retained = match self.platform()?.retain_receipt(&current, g) {
             Ok(receipt) => receipt,
             Err(_) => {
-                self.platform.fence_unresolved();
+                self.poison_platform();
                 return Err(crate::indeterminate());
             }
         };
@@ -439,7 +557,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         });
         if self.check_genesis_anchor(active, g).is_err() {
             self.genesis = None;
-            self.platform.fence_unresolved();
+            self.poison_platform();
             return Err(crate::indeterminate());
         }
         Ok(current)
@@ -461,23 +579,23 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if anchor.pair != active.pair
             || anchor.object != active.id
             || self.active != Some(active.id)
-            || !self.platform.owns_wal(&active.wal)
+            || !self.platform()?.owns_wal(&active.wal)
         {
             return Err(crate::refused());
         }
-        let meta = self.platform.read_receipt(&self.bootstrap, g)?;
+        let meta = self.platform()?.read_receipt(&self.bootstrap, g)?;
         let meta_check = StoreMeta::verify(self.meta, meta.as_slice(), g);
         meta.into_charged().release_checked()?;
         meta_check?;
-        let current = self.platform.read_receipt(&anchor.current, g)?;
+        let current = self.platform()?.read_receipt(&anchor.current, g)?;
         let current_check =
             CurrentDescriptor::verify(self.meta.store, Slot::A, current.as_slice(), g);
         current.into_charged().release_checked()?;
         if current_check? != anchor.descriptor {
             return Err(crate::refused());
         }
-        self.platform.recheck_absent_slot(Slot::B, g)?;
-        let manifest = self.platform.read_receipt(&anchor.manifest, g)?;
+        self.platform()?.recheck_absent_slot(Slot::B, g)?;
+        let manifest = self.platform()?.read_receipt(&anchor.manifest, g)?;
         let check = (|| {
             let view = crate::verify_manifest(anchor.descriptor, manifest.as_slice(), g)?;
             if !view.clean_genesis_shape() || view.active() != anchor.pair {
@@ -496,7 +614,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             g,
             &AtomicBool::new(false),
         )?;
-        self.platform
+        self.platform()?
             .check_wal_initial_header(&active.wal, &expected, g)?;
         Ok(())
     }
@@ -504,7 +622,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
 impl Drop for NativeFence<'_, '_, '_> {
     fn drop(&mut self) {
         if self.pending.is_some() {
-            self.platform.fence_unresolved()
+            self.poison_platform()
         }
     }
 }
@@ -678,7 +796,8 @@ mod tests {
             )
             .unwrap();
         assert!(native
-            .platform
+            .platform()
+            .unwrap()
             .observe(&slot, &mut g)
             .unwrap()
             .directory_sync_returned());
@@ -781,6 +900,212 @@ mod tests {
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
+    #[test]
+    fn consumed_private_staging_checks_original_and_unlocks_after_disposal() {
+        for case in 0..3 {
+            let dir = Temp::unique();
+            let bound = limits().with(Dimension::InputBytes, 100_000);
+            let ledger = ResourceLedger::new(bound);
+            let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+            let mut root = FixtureRoot::provision(
+                &dir.0,
+                FixtureScope {
+                    provider: meta().provider16,
+                    qualification_generation: 1,
+                    closed_private_parent: true,
+                    all_writers_cooperative: true,
+                    stable_mount: true,
+                },
+                &mut g,
+            )
+            .unwrap();
+            let mut native =
+                NativeFence::fresh(root.acquire(&mut g).unwrap(), media(), meta(), &mut g).unwrap();
+            let pair = FilePair {
+                writer: [3; 16],
+                object: 1,
+            };
+            let name = PhysicalName::wal(pair).unwrap();
+            let object = native
+                .create_active_wal([7; 16], pair, &name, &mut g)
+                .unwrap();
+            let (desc, manifest) = make_manifest(&mut g, pair);
+            let receipt = native
+                .publish_clean_genesis(
+                    &object,
+                    &manifest,
+                    desc,
+                    Name::immutable(Parent::Root, "drain-stage").unwrap(),
+                    &mut g,
+                )
+                .unwrap();
+            drop(receipt);
+            let header = samueldb_encoding::encode_f1_header(
+                F1Header {
+                    kind: FileKind::Wal,
+                    writer: pair.writer,
+                    object: pair.object,
+                },
+                &mut g,
+                &AtomicBool::new(false),
+            )
+            .unwrap();
+            let path = dir.0.join("wal").join(name.text());
+            let mut expected = header;
+            if case == 1 {
+                expected[0] ^= 1;
+            }
+            if case == 2 {
+                std::fs::write(&path, expected.map(|v| v ^ 1)).unwrap();
+            }
+            let contender = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(dir.0.join("lock"))
+                .unwrap();
+            assert!(matches!(
+                contender.try_lock(),
+                Err(std::fs::TryLockError::WouldBlock)
+            ));
+            let result = native.drain_private_staging_fixture(object, &expected, &mut g);
+            if case == 0 {
+                let drained = result.unwrap();
+                assert_eq!(drained.pair(), pair);
+                assert_eq!(drained.length(), 64);
+                assert_eq!(drained.media(), media());
+                assert_eq!(drained.authority_generation(), None);
+                assert_eq!(
+                    drained.digest(),
+                    crate::checksum::digest(
+                        samueldb_encoding::DigestPurpose::WalObject,
+                        &header,
+                        &mut g
+                    )
+                    .unwrap()
+                );
+                assert_eq!(std::fs::read(&path).unwrap(), header);
+            } else {
+                assert!(result.is_err());
+                assert!(root.acquire(&mut g).is_err());
+            }
+            contender.try_lock().unwrap();
+            contender.unlock().unwrap();
+            assert_eq!(
+                std::fs::read(dir.0.join("CURRENT.A")).unwrap(),
+                desc.encode(&mut g).unwrap()
+            );
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn authority_source_drain_keeps_exact_current_journal_and_consumes_original_lock() {
+        use samueldb_storage_api::{
+            RelocationEndpoint, RelocationRecord, RelocationRoot, RelocationStore, RelocationWriter,
+        };
+        let dir = Temp::unique();
+        let target_dir = Temp::unique();
+        let j = Temp::unique();
+        let bound = limits()
+            .with(Dimension::InputBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 10_000_000)
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let scope = FixtureScope {
+            provider: meta().provider16,
+            qualification_generation: 1,
+            closed_private_parent: true,
+            all_writers_cooperative: true,
+            stable_mount: true,
+        };
+        let mut root = FixtureRoot::provision(&dir.0, scope, &mut owner).unwrap();
+        let target = FixtureRoot::provision(&target_dir.0, scope, &mut owner).unwrap();
+        let pair = FilePair {
+            writer: [3; 16],
+            object: 1,
+        };
+        let source_endpoint = root.authority_endpoint(&mut owner).unwrap();
+        let target_endpoint = target.authority_endpoint(&mut owner).unwrap();
+        let record = RelocationRecord::source_assigned(
+            RelocationStore(media().store),
+            9,
+            RelocationEndpoint {
+                root: RelocationRoot(source_endpoint.root_identity()),
+                writer: RelocationWriter(pair.writer),
+                provider: media().provider,
+            },
+        )
+        .unwrap();
+        let encoded = record.encode(&mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let journal = samueldb_platform::LocalAuthorityJournal::provision(
+            &j.0,
+            source_endpoint,
+            target_endpoint,
+            9,
+            encoded.as_slice(),
+            lineage,
+            &mut g,
+        )
+        .unwrap();
+        let guard = journal.acquire(9, encoded.as_slice(), &mut g).unwrap();
+        let mut native =
+            NativeFence::fresh(root.acquire(&mut g).unwrap(), media(), meta(), &mut g).unwrap();
+        let name = PhysicalName::wal(pair).unwrap();
+        let object = native
+            .create_active_wal([7; 16], pair, &name, &mut g)
+            .unwrap();
+        let (desc, manifest) = make_manifest(&mut g, pair);
+        let receipt = native
+            .publish_clean_genesis(
+                &object,
+                &manifest,
+                desc,
+                Name::immutable(Parent::Root, "drain-stage").unwrap(),
+                &mut g,
+            )
+            .unwrap();
+        drop(receipt);
+        let fence = crate::NativeAuthorityFence::bind(native, &object, &guard, &mut g).unwrap();
+        let header = samueldb_encoding::encode_f1_header(
+            F1Header {
+                kind: FileKind::Wal,
+                writer: pair.writer,
+                object: pair.object,
+            },
+            &mut g,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(dir.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        let drained = fence.drain_source_fixture(object, &header, &mut g).unwrap();
+        assert_eq!(drained.authority_generation(), Some(9));
+        assert_eq!(drained.length(), 64);
+        assert_eq!(drained.pair(), pair);
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        assert_eq!(guard.generation(), 9);
+        guard.recheck(&mut g).unwrap();
+        guard.release_checked(&mut g).unwrap();
+        journal.release_checked(&mut g).unwrap();
+        g.release_checked().unwrap();
+        encoded.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn mode_profiles_wrong_crc_and_slot_refuse() {
         let ledger = ResourceLedger::new(limits());

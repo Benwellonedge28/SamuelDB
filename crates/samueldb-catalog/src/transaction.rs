@@ -856,6 +856,44 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
         }
         Ok(())
     }
+    /// Match original private installed inventory to cleanup-only owner
+    /// identity and exact last creation. Does not issue a cleanup permit,
+    /// authorize writing, disclose a descriptor, or prove physical drainage.
+    pub fn validate_retirement_owner(
+        &self,
+        cleanup: &samueldb_core::context::DurableCleanupPermit<'_, 'a>,
+        original: samueldb_core::context::OriginalOperation<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let id = cleanup.identity();
+        let last = self
+            .entries
+            .as_slice()
+            .last()
+            .ok_or_else(|| crate::error(ErrorCode::Denied))?;
+        if self.unresolved
+            || !self.binding.identity.same_instance(id.instance())
+            || self.binding.store != id.store_id()
+            || self.binding.scope != cleanup.scope()
+            || self.binding.provider != id.provider()
+            || self.binding.generation != id.generation()
+            || !self.entries.same_ledger(g)
+            || !last.key.same_ledger(g)
+            || original.store_id() != self.binding.store
+            || original.scope() != self.binding.scope
+            || original.kind() != "d1c.create"
+            || original.window() != last.window
+            || original.digest() != last.digest
+            || last.prior_frontier.checked_add(1) != Some(self.frontier)
+            || last.prior_epoch.checked_add(1) != Some(self.epoch)
+            || u128::from_be_bytes(last.candidate_id()) != self.high_water
+            || !crate::namespace::matches(last.original_key(), original.key(), g)?
+        {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        Ok(())
+    }
+
     /// Exact current capacity preflight for the coordinator before physical
     /// reservation; the actual append still checks the prepaid slot.
     pub fn validate_append_capacity(

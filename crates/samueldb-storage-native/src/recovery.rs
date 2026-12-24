@@ -2594,13 +2594,18 @@ mod reopen_tests {
             )
             .unwrap();
             let AppendProgress::Complete(a) = native
-                .platform
+                .platform_mut()
+                .unwrap()
                 .append_wal(&wal.wal, 64, frame.as_slice(), g)
                 .unwrap()
             else {
                 panic!("append")
             };
-            let _barrier = native.platform.barrier_append(&wal.wal, a, g).unwrap();
+            let _barrier = native
+                .platform_mut()
+                .unwrap()
+                .barrier_append(&wal.wal, a, g)
+                .unwrap();
             frame.release_checked().unwrap();
         }
         drop(wal);

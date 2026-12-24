@@ -56,6 +56,15 @@ enum PrivateStaging {
     Armed(ChildId),
     Decided(ChildId),
     ProviderDrained(ChildId),
+    RetirementUnresolved(ChildId),
+}
+
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub(crate) enum PrivateRetirementOutcome {
+    KnownIncomplete,
+    Drained,
+    Unknown,
 }
 
 struct State<'a> {
@@ -391,7 +400,29 @@ impl<'a> Gate<'a> {
     }
 
     #[cfg(feature = "private-staging-retirement-fixture")]
-    pub(crate) fn end_private_staging_retirement(&self, id: ChildId, drained: bool) -> Result<()> {
+    pub(crate) fn validate_private_staging_retirement(&self, id: ChildId) -> Result<()> {
+        let s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || !s.closing
+            || s.private_staging != Some(PrivateStaging::Decided(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn end_private_staging_retirement(
+        &self,
+        id: ChildId,
+        outcome: PrivateRetirementOutcome,
+    ) -> Result<()> {
         let mut s = self.lock()?;
         if !s.closing
             || s.private_staging != Some(PrivateStaging::Decided(id))
@@ -400,9 +431,11 @@ impl<'a> Gate<'a> {
             return Err(denied());
         }
         s.closing = false;
-        if drained {
-            s.private_staging = Some(PrivateStaging::ProviderDrained(id));
-        }
+        s.private_staging = Some(match outcome {
+            PrivateRetirementOutcome::KnownIncomplete => PrivateStaging::Decided(id),
+            PrivateRetirementOutcome::Drained => PrivateStaging::ProviderDrained(id),
+            PrivateRetirementOutcome::Unknown => PrivateStaging::RetirementUnresolved(id),
+        });
         Ok(())
     }
 

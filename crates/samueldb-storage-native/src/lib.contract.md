@@ -374,3 +374,7 @@ ReadOnlyGenesisCapture and ReadOnlyGenesisInspection exist only under the select
 Export NativeAuthorityFence/NativeAuthorityPort only under relocation-authority-fixture forwarding existing Platform and StorageAPI selectors; no conversion from this concrete guarded owner to ordinary NativeFence. These expose only local source-assigned existing physical effect mediation, not writable restoration or global authority. Under existing historical-diagnostic-drain-fixture also export NativeRetainedDetachedB1, which retains exact original physical detached archive owner through terminal and exact postterminal checked disposition. Transient provider completion is not physical FD closure or authority.
 
 **TEST-NATIVE-LIB-252-01 (NotRun in design).** Separate selectors, ordinary D1C unaffected, compile-negative guarded fence unwrap, actual selected journal-mediated source operation and separate detached archive retention owner tests. Evidence separate.
+
+## Rev255 scoped physical drain result
+
+Expose NativeSourceDrained only as the opaque result of original Native owner checked disposal in the existing D1C fixture scope. It exposes inert comparison fields, not a writable object, platform fence, original cleanup permit or semantic authority. No new dependency or default profile is introduced. The selected journal-mediated method remains separately feature-gated through the existing relocation authority fixture. Direct external construction is compile-fail verified.

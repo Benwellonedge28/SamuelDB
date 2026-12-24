@@ -298,3 +298,7 @@ SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the 
 **REQ-DC702A958671CB70FB58-R224-01.** Default-off d1c-id1 selects exact prior planned WAL/MVCC/Catalog/Schema/Model/Security/Storage-API/Core/Resource/Error normal owner edges, no dev/build/recovery/index-api edge. No new package or role outside declared transaction paths; simultaneous g1-v and tx-plan-v1 refused. G1V still excludes WAL.
 
 **TEST-DC702A958671CB70FB58-R224-01 (verifies REQ-DC702A958671CB70FB58-R224-01).** Actual scoped compilation plus exact graph/manifest edge selection, previous independently selected profile regressions and mixed selector refusals. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+## Rev255 — selected private retirement build profile
+
+**REQ-DC702A958671CB70FB58-R255-01.** Add default-off private-staging-retirement-fixture forwarding d1c-id1 and the existing Core dependency's same-name selected feature. No new dependency edge, provider selection, default activation, lockfile modification, normal write admission or production authority. Retain all prior feature exclusions.
