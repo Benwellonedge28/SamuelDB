@@ -332,3 +332,9 @@ This amendment is limited to a protected design review and conditional future st
 **TEST-22F92F4991ED9592EB04-R229-01 (NotRun; verifies REQ-22F92F4991ED9592EB04-R229-01).** Run actual checked row Commit, standalone Abort and linked Abort ranges over same physical scope; compare recorded original, conflict digest, F/E/H, physical coverage, cancellation and all charges. Wrong request, reused keys/TxID, incompatible cuts and unresolved drop MUST NOT advance or authorize a new operation. Physical end proof and Model apply are separately qualified by the coordinator.
 
 Design requirement and runtime evidence remain distinct. This append-only body does not activate any new production profile.
+
+## Rev254 — pre-submission replay allocation refusal cleanup
+
+**REQ-22F92F4991ED9592EB04-R254-01.** On second retained replay-container allocation refusal, release the first charged reservation before returning. If copying a new replay key fails for work or capacity reasons, release the exact unpublished key buffer before returning. No uncertainty is fabricated for work not submitted to a physical provider. Existing unknown-after-submission retention and original operation identity rules remain unchanged.
+
+**TEST-22F92F4991ED9592EB04-R254-01.** With retained and memory allowance sized for the first replay-entry allocation alone, constructing the second container refuses; explicit grant release settles the whole ledger to zero.

@@ -216,6 +216,14 @@ impl<'a> ReplayState<'a> {
         if high_water - 1 > u128::from(capacity) {
             return Err(replay_exhausted());
         }
+        let entries = g.try_retained_vector(capacity)?;
+        let fences = match g.try_retained_vector(capacity) {
+            Ok(v) => v,
+            Err(e) => {
+                entries.release_checked()?;
+                return Err(e);
+            }
+        };
         Ok(Self {
             store,
             decision_frontier: frontier,
@@ -223,8 +231,8 @@ impl<'a> ReplayState<'a> {
             high_water,
             coverage,
             next_segment: None,
-            entries: g.try_retained_vector(capacity)?,
-            fences: g.try_retained_vector(capacity)?,
+            entries,
+            fences,
             batch: None,
             seed_finished: false,
             blocked: false,
@@ -340,8 +348,14 @@ impl<'a> ReplayState<'a> {
         g.check_input_bytes(len)?;
         let mut key = g.try_retained_vector(len)?;
         for &v in b.key.key {
-            g.consume_work(1)?;
-            key.try_push_owned(v).map_err(|_| replay_exhausted())?;
+            if let Err(e) = g.consume_work(1) {
+                key.release_checked()?;
+                return Err(e);
+            }
+            if let Err(e) = key.try_push(v) {
+                key.release_checked()?;
+                return Err(e);
+            }
         }
         Ok(ReplayEntry {
             store: b.key.store,
@@ -1693,6 +1707,19 @@ mod tests {
             .with(Dimension::InputBytes, 1_000_000)
             .with(Dimension::OutputBytes, 1_000_000)
     }
+    #[test]
+    fn replay_second_allocation_refusal_releases_first_reservation() {
+        let bytes = core::mem::size_of::<ReplayEntry<'_>>() as u64;
+        let q = budget()
+            .with(Dimension::MemoryBytes, bytes)
+            .with(Dimension::RetainedBytes, bytes);
+        let ledger = ResourceLedger::new(q);
+        let mut g = ledger.admit(Estimate::known(q)).unwrap();
+        assert!(ReplayState::from_seed([1; 16], 0, 0, 1, None, 1, &mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     fn loc(ord: u64) -> ReservationLocation {
         ReservationLocation {
             writer: [7; 16],

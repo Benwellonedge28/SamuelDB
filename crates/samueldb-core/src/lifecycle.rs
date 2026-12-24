@@ -50,6 +50,14 @@ struct Child<'a> {
     #[cfg(feature = "q0-read-extension")]
     last_q0_transfer: Option<Q0AttemptKey>,
 }
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum PrivateStaging {
+    Armed(ChildId),
+    Decided(ChildId),
+    ProviderDrained(ChildId),
+}
+
 struct State<'a> {
     state: LifecycleState,
     generation: u64,
@@ -60,6 +68,8 @@ struct State<'a> {
     q0_last_tick: Option<u64>,
     closing: bool,
     close_notified: bool,
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    private_staging: Option<PrivateStaging>,
     book: ChargedBuffer<'a, Vec<Option<Child<'a>>>>,
 }
 pub(crate) struct Gate<'a> {
@@ -106,6 +116,8 @@ impl<'a> Gate<'a> {
                 q0_last_tick: None,
                 closing: false,
                 close_notified: false,
+                #[cfg(feature = "private-staging-retirement-fixture")]
+                private_staging: None,
                 book,
             }),
         })
@@ -126,6 +138,10 @@ impl<'a> Gate<'a> {
         )?;
         let mut s = self.lock()?;
         if s.state != LifecycleState::Ready {
+            return Err(unavailable());
+        }
+        #[cfg(feature = "private-staging-retirement-fixture")]
+        if s.private_staging.is_some() {
             return Err(unavailable());
         }
         let next = s.next_child.checked_add(1).ok_or_else(overflow)?;
@@ -288,6 +304,10 @@ impl<'a> Gate<'a> {
     /// the instance is ready. The admission fence takes effect immediately.
     pub(crate) fn begin_close(&self) -> Result<bool> {
         let mut s = self.lock()?;
+        #[cfg(feature = "private-staging-retirement-fixture")]
+        if s.private_staging.is_some() {
+            return Ok(false);
+        }
         if s.state == LifecycleState::Closed || s.closing {
             return Ok(false);
         }
@@ -297,6 +317,95 @@ impl<'a> Gate<'a> {
         s.closing = true;
         Ok(true)
     }
+    /// Exact owner-selected child may be armed only before dispatch, while
+    /// it is the sole counted child and ordinary admission is still open.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn arm_private_staging(&self, id: ChildId) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Ready
+            || s.closing
+            || s.private_staging.is_some()
+            || Self::child(&s, id)?.state != ChildState::Active
+            || s.book.as_slice().iter().flatten().any(|c| c.id != id)
+        {
+            return Err(denied());
+        }
+        s.private_staging = Some(PrivateStaging::Armed(id));
+        Ok(())
+    }
+
+    /// Only an exact original owner-reported DecidedUnpublished can enter
+    /// this branch. Still unresolved custody; no terminal receipt.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn private_staging_decided(&self, id: ChildId) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.private_staging != Some(PrivateStaging::Armed(id))
+            || Self::child(&s, id)?.state != ChildState::Active
+        {
+            return Err(denied());
+        }
+        s.book.as_mut_slice()[id.slot]
+            .as_mut()
+            .ok_or_else(denied)?
+            .state = ChildState::Unresolved;
+        s.private_staging = Some(PrivateStaging::Decided(id));
+        Self::set_fenced(&mut s, LifecycleState::Unavailable);
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn private_staging_child(&self) -> Result<ChildId> {
+        let s = self.lock()?;
+        match s.private_staging {
+            Some(PrivateStaging::Decided(id))
+                if Self::child(&s, id)?.state == ChildState::Unresolved =>
+            {
+                Ok(id)
+            }
+            _ => Err(denied()),
+        }
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn begin_private_staging_retirement(&self, id: ChildId) -> Result<Option<bool>> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        match s.private_staging {
+            Some(PrivateStaging::ProviderDrained(original)) if original == id => Ok(Some(false)),
+            Some(PrivateStaging::Decided(original)) if original == id && !s.closing => {
+                s.closing = true;
+                Ok(Some(true))
+            }
+            Some(PrivateStaging::Decided(original)) if original == id => Ok(None),
+            _ => Err(denied()),
+        }
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn end_private_staging_retirement(&self, id: ChildId, drained: bool) -> Result<()> {
+        let mut s = self.lock()?;
+        if !s.closing
+            || s.private_staging != Some(PrivateStaging::Decided(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+        {
+            return Err(denied());
+        }
+        s.closing = false;
+        if drained {
+            s.private_staging = Some(PrivateStaging::ProviderDrained(id));
+        }
+        Ok(())
+    }
+
     pub(crate) fn notified(&self) -> Result<bool> {
         Ok(self.lock()?.close_notified)
     }

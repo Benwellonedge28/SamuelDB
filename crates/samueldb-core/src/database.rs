@@ -2345,6 +2345,71 @@ pub struct DurableDatabase<'h, 'a, P: DurableEnginePort<'a>> {
     gate: Gate<'a>,
 }
 
+/// Local retirement result for inspection only. Never a database close,
+/// durable operation outcome, publication receipt or writer admission.
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrivateStagingDrain {
+    OwnerDrainedClaimHeld,
+    DrainIncomplete,
+}
+
+/// One actual selected owner-reported DecidedUnpublished dispatch. Original
+/// complete request identity remains borrowed, and this non-cloneable
+/// inspection witness borrows its actual original database. Losing it
+/// cannot settle its original child or return the counted Registry claim.
+///
+/// ```compile_fail
+/// use samueldb_core::{PrivateStagingInspection, DurableEnginePort};
+/// fn forge<'d,'h,'a,'p,P: DurableEnginePort<'a>>() -> PrivateStagingInspection<'d,'h,'a,'p,P> {
+///     PrivateStagingInspection { database: todo!(), original: todo!(), child: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStagingInspection<'d, 'h, 'a, 'p, P: DurableEnginePort<'a>> {
+    database: &'d DurableDatabase<'h, 'a, P>,
+    original: OriginalOperation<'p>,
+    child: ChildId,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'a, 'p, P: DurableEnginePort<'a>> PrivateStagingInspection<'_, '_, 'a, 'p, P> {
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    /// Request exactly the original owner's cleanup. This releases only
+    /// provider activity if the owner confirms actual completed retirement;
+    /// the Core child and Registry claim stay counted and ordinary admission
+    /// remains fenced. A separate native physical inspection/replay is needed.
+    pub fn retire_owner_for_inspection(&self) -> Result<PrivateStagingDrain> {
+        let db = self.database;
+        match db.gate.begin_private_staging_retirement(self.child)? {
+            None => return Ok(PrivateStagingDrain::DrainIncomplete),
+            Some(false) => return Ok(PrivateStagingDrain::OwnerDrainedClaimHeld),
+            Some(true) => {}
+        }
+        let permit = DurableCleanupPermit {
+            identity: db.identity.project_same_instance(),
+            scope: db.context.scope,
+        };
+        let result = (|| {
+            let adapter = db.adapter_cleanup()?;
+            if !db.gate.notified()? {
+                adapter.close_admission(&permit, &db.instance)?;
+                db.gate.set_notified()?;
+            }
+            let drained = adapter.retire(&permit, &db.instance)?;
+            Ok(drained.matches(&permit))
+        })();
+        db.gate
+            .end_private_staging_retirement(self.child, matches!(result, Ok(true)))?;
+        match result {
+            Ok(true) => Ok(PrivateStagingDrain::OwnerDrainedClaimHeld),
+            Ok(false) => Ok(PrivateStagingDrain::DrainIncomplete),
+            Err(e) => Err(e),
+        }
+    }
+}
+
 /// Pending → Adopted only after exact opening observation and same live
 /// instance recovery proof verification. Failure without drain retains lease.
 #[cfg(feature = "d1c-id1")]
@@ -2608,6 +2673,7 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         phase: DurablePhase,
         original: Option<OriginalOperation<'p>>,
         mut grant: RequestGrant<'a>,
+        #[cfg(feature = "private-staging-retirement-fixture")] private_staging: bool,
         dispatch: impl for<'o> FnOnce(
             &'o DurableAttempt<'o, 'a>,
             &P,
@@ -2637,6 +2703,10 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         } else if matches!(phase, DurablePhase::Reserve | DurablePhase::Resolve) {
             return Err(denied());
         }
+        #[cfg(feature = "private-staging-retirement-fixture")]
+        if private_staging {
+            grant.consume_work(self.context.child_capacity)?;
+        }
         let adapter = self.adapter_live()?;
         let live = || self.adapter_live().map(|_| ());
         let child = self.gate.reserve_child(&mut grant)?;
@@ -2665,6 +2735,15 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         if let Err(e) = permit.validate_current() {
             self.gate.finish_child(child)?;
             return Err(e);
+        }
+        #[cfg(feature = "private-staging-retirement-fixture")]
+        if private_staging {
+            if let Err(e) = self.gate.arm_private_staging(child) {
+                self.gate.finish_child(child)?;
+                owned.release_checked()?;
+                grant.release_checked()?;
+                return Err(e);
+            }
         }
         let observation = dispatch(&permit, adapter, &self.instance, owned);
         if grant.release_checked().is_err() {
@@ -2710,6 +2789,11 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
                         Ok(DurableDisposition::Unresolved)
                     }
                     DurableDisposition::DecidedUnpublished => {
+                        #[cfg(feature = "private-staging-retirement-fixture")]
+                        if private_staging {
+                            self.gate.private_staging_decided(child)?;
+                            return Ok(DurableDisposition::DecidedUnpublished);
+                        }
                         self.gate.unresolved(child);
                         Ok(DurableDisposition::DecidedUnpublished)
                     }
@@ -2726,9 +2810,14 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         request: P::ReadRequest,
         grant: RequestGrant<'a>,
     ) -> Result<DurableDisposition<P::ReadResult>> {
-        self.run(DurablePhase::Read, None, grant, |p, a, i, g| {
-            a.read(p, i, request, g)
-        })
+        self.run(
+            DurablePhase::Read,
+            None,
+            grant,
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            false,
+            |p, a, i, g| a.read(p, i, request, g),
+        )
     }
     pub fn write(
         &mut self,
@@ -2736,9 +2825,14 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         original: Option<OriginalOperation<'_>>,
         grant: RequestGrant<'a>,
     ) -> Result<DurableDisposition<P::WriteResult>> {
-        self.run(DurablePhase::Write, original, grant, |p, a, i, g| {
-            a.write(p, i, request, g)
-        })
+        self.run(
+            DurablePhase::Write,
+            original,
+            grant,
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            false,
+            |p, a, i, g| a.write(p, i, request, g),
+        )
     }
     pub fn reserve(
         &mut self,
@@ -2750,6 +2844,8 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
             DurablePhase::Reserve,
             Some(original),
             grant,
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            false,
             |p, a, i, g| a.reserve(p, i, request, g),
         )
     }
@@ -2762,9 +2858,48 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
             DurablePhase::Resolve,
             Some(original),
             grant,
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            false,
             |p, a, i, g| a.resolve(p, i, g),
         )
     }
+
+    /// Explicit local staging inspection path. An exact owner-reported
+    /// DecidedUnpublished is necessary, not sufficient for importing rows.
+    /// The original counted lease and child remain unresolved even if the
+    /// actual provider later drains its writer. No ordinary result escapes.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub fn write_private_staging_fixture<'d, 'p>(
+        &'d mut self,
+        request: P::WriteRequest,
+        original: OriginalOperation<'p>,
+        grant: RequestGrant<'a>,
+    ) -> Result<PrivateStagingInspection<'d, 'h, 'a, 'p, P>> {
+        let observation = self.run(
+            DurablePhase::Write,
+            Some(original),
+            grant,
+            true,
+            |p, a, i, g| a.write(p, i, request, g),
+        );
+        match observation {
+            Ok(DurableDisposition::DecidedUnpublished) => {
+                let child = self.gate.private_staging_child()?;
+                Ok(PrivateStagingInspection {
+                    database: self,
+                    original,
+                    child,
+                })
+            }
+            Ok(other) => {
+                drop(other);
+                self.gate.fence();
+                Err(unavailable())
+            }
+            Err(e) => Err(e),
+        }
+    }
+
     pub fn close(&self) -> Result<DrainObservation> {
         self.close_internal(
             #[cfg(feature = "relocation-authority-fixture")]
@@ -2950,6 +3085,25 @@ mod durable_tests {
             r: (),
             g: RequestGrant<'a>,
         ) -> Result<DurableObservation<'p, 'a, ()>> {
+            #[cfg(feature = "private-staging-retirement-fixture")]
+            if matches!(self.session_fault.get(), 8..=10) {
+                p.validate_current()?;
+                assert_eq!(p.identity().incarnation(), *i);
+                assert!(p.original().is_some());
+                g.release_checked()?;
+                let mut observation = DurableObservation::from_owner(
+                    p,
+                    if self.session_fault.get() == 9 {
+                        DurableDisposition::Unresolved
+                    } else {
+                        DurableDisposition::DecidedUnpublished
+                    },
+                );
+                if self.session_fault.get() == 10 {
+                    observation.dispatch_sequence += 1;
+                }
+                return Ok(observation);
+            }
             if self.reserve_unresolved.get() {
                 p.validate_current()?;
                 assert_eq!(p.identity().incarnation(), *i);
@@ -3372,6 +3526,138 @@ mod durable_tests {
         assert!(next.read((), grant(&ledger)).is_err());
         assert_eq!(next.close().unwrap(), DrainObservation::Closed);
     }
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    #[test]
+    fn selected_private_staging_owner_drain_retains_original_child_and_claim() {
+        for fault in [8, 9, 10, 0] {
+            let ledger = ResourceLedger::new(budget(1_000_000));
+            let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+            let mut authority = registry.bootstrap().unwrap();
+            let owner = Owner {
+                initialized: Cell::new(0),
+                ready: Cell::new(true),
+                drain: Cell::new(false),
+                reserve_unresolved: Cell::new(false),
+                resolves: Cell::new(0),
+                session_fault: Cell::new(fault),
+                commits: Cell::new(0),
+                writer_active: Cell::new(true),
+            };
+            let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+            let local = LocalScope::from_reviewed_label([1; 16]);
+            let record = ReviewedD1cStaticRecord::new(
+                &owner,
+                d,
+                local,
+                D1cConformanceEvidence {
+                    provider_qualification: [4; 32],
+                    exact_identity: true,
+                    fenced_writer: true,
+                    recovery: true,
+                    durable_barrier: true,
+                    exact_cleanup: true,
+                },
+            );
+            let approved = authority
+                .prepare_d1c_static(&owner, d, local, record)
+                .unwrap();
+            let binding = authority.bind_approved_static(approved, 0).unwrap();
+            let store = StoreId::new([8; 16]).unwrap();
+            let scope = DurableScope::new([1; 16], [2; 16], 1).unwrap();
+            let request = DurableOpenRequest {
+                descriptor: d,
+                expected_store: store,
+                scope,
+                local_scope: local,
+                version: DurableVersion::mode3(),
+                ceiling: budget(10000),
+                child_capacity: 2,
+            };
+            let open = || {
+                let mut g = grant(&ledger);
+                let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g)
+                    .unwrap();
+                let p = binding
+                    .acquire(
+                        ctx.view(),
+                        ctx.offer(),
+                        Role::LocalDurableEnginePort,
+                        local,
+                        grant(&ledger),
+                    )
+                    .unwrap();
+                open_durable(ctx, p, g)
+            };
+            let mut db = open().unwrap();
+            let operation =
+                OriginalOperation::new(store, scope, 1, "d1c.create", b"exact", [3; 32]).unwrap();
+            let foreign = OriginalOperation::new(
+                StoreId::new([7; 16]).unwrap(),
+                scope,
+                1,
+                "d1c.create",
+                b"exact",
+                [3; 32],
+            )
+            .unwrap();
+            assert!(db
+                .write_private_staging_fixture((), foreign, grant(&ledger))
+                .is_err());
+            assert_eq!(db.lifecycle(), LifecycleState::Ready);
+            {
+                let result = db.write_private_staging_fixture((), operation, grant(&ledger));
+                if fault == 8 {
+                    let witness = result.unwrap();
+                    assert!(witness.original() == operation);
+                    assert_eq!(
+                        witness.retire_owner_for_inspection().unwrap(),
+                        PrivateStagingDrain::DrainIncomplete
+                    );
+                    assert!(owner.writer_active.get());
+                    assert!(open().is_err());
+                    owner.drain.set(true);
+                    assert_eq!(
+                        witness.retire_owner_for_inspection().unwrap(),
+                        PrivateStagingDrain::OwnerDrainedClaimHeld
+                    );
+                    assert_eq!(
+                        witness.retire_owner_for_inspection().unwrap(),
+                        PrivateStagingDrain::OwnerDrainedClaimHeld
+                    );
+                    assert!(!owner.writer_active.get());
+                } else {
+                    assert!(result.is_err());
+                    owner.drain.set(true);
+                }
+            }
+            assert_eq!(db.lifecycle(), LifecycleState::Unavailable);
+            assert!(!db.opening_descriptor().capabilities.effective());
+            assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+            assert_eq!(authority.usage().unwrap().adopted, 1);
+            assert!(db.write((), Some(operation), grant(&ledger)).is_err());
+            assert!(db.resolve(operation, grant(&ledger)).is_err());
+            assert!(open().is_err());
+            assert_eq!(owner.initialized.get(), 1);
+            // Dropping the only inspection handle or original database does
+            // not return the original Registry claim.
+            drop(db);
+            if fault == 0 {
+                // Unexpected completed result has no outstanding child debt,
+                // but the selected Registry claim still prevents admission.
+                assert!(open().is_err());
+            } else {
+                // Losing unresolved resource custody additionally fences the
+                // original Resource ledger itself.
+                assert!(ledger.admit(Estimate::known(budget(10000))).is_err());
+            }
+            assert_eq!(authority.usage().unwrap().adopted, 1);
+            assert_eq!(owner.initialized.get(), 1);
+            if fault != 8 {
+                assert!(owner.writer_active.get());
+            }
+        }
+    }
+
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
     fn selected_old_source_retirement_keeps_counted_local_exclusion() {

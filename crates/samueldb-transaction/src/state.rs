@@ -446,3 +446,269 @@ pub trait RecoveredStateSource<'a> {
         grant: &mut samueldb_resource::RequestGrant<'a>,
     ) -> samueldb_error::Result<(RecoveredStateCandidate<'a>, Self::ProviderProof)>;
 }
+
+/// Retained planned row identity and exact canonical request preimage.
+#[cfg(feature = "d1c-id1")]
+pub struct PrivateImportStage<'p> {
+    pub binding: crate::RowReplayBinding<'p>,
+    pub request: &'p [u8],
+}
+
+/// Inert exact create plus insert-only staged operation census. No recovered
+/// owner admission, typed Model publication, receipt or writer capability.
+#[cfg(feature = "d1c-id1")]
+pub struct RecoveredImportStageCandidate<'a> {
+    creates: RecoveredStateCandidate<'a>,
+    rows: crate::RowOutcomeLedger<'a>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> RecoveredImportStageCandidate<'a> {
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.rows.coordinates()
+    }
+    pub fn creates(&self) -> &crate::ReplayState<'a> {
+        self.creates.replay()
+    }
+    pub fn rows(&self) -> &crate::RowOutcomeLedger<'a> {
+        &self.rows
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        self.rows
+            .release_checked()
+            .and(self.creates.into_replay().release_checked())
+    }
+
+    /// Compare exact independently retained create and staged active prefixes.
+    /// Every stage is a fresh mapped target insert; replacements, deletion,
+    /// source receipts, repeated keys, absent or extra stages are refused.
+    #[allow(clippy::too_many_arguments)]
+    pub fn verify(
+        create: &samueldb_wal::SegmentScan<'_, 'a>,
+        staged: &samueldb_wal::SegmentScan<'_, 'a>,
+        context: samueldb_wal::WalContext,
+        create_digest: [u8; 32],
+        stage_digest: [u8; 32],
+        planned_creates: &[crate::ReplayBinding<'_>],
+        planned_rows: &[PrivateImportStage<'_>],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<Self> {
+        use core::sync::atomic::Ordering;
+        use samueldb_storage_api::{D1cObjectDescriptor, D1cRowEffect};
+        use samueldb_wal::Record;
+        if c.load(Ordering::Acquire) {
+            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+        }
+        let creates_count =
+            u64::try_from(planned_creates.len()).map_err(|_| crate::replay_exhausted())?;
+        let rows_count =
+            u64::try_from(planned_rows.len()).map_err(|_| crate::replay_exhausted())?;
+        let end = creates_count
+            .checked_add(rows_count)
+            .ok_or_else(crate::replay_exhausted)?;
+        if rows_count == 0
+            || !staged.same_ledger(g)
+            || staged.context() != context
+            || !staged.complete()
+            || staged.sealed()
+            || staged.has_open_batch()
+            || staged.observed_digest() != stage_digest
+            || staged.last_commit() != end
+        {
+            return Err(crate::replay_denied());
+        }
+        let prefix = create.bytes();
+        g.check_input_bytes(u64::try_from(prefix.len()).map_err(|_| crate::replay_exhausted())?)?;
+        for chunk in prefix.chunks(64).zip(staged.bytes().chunks(64)) {
+            g.consume_work(u64::try_from(chunk.0.len()).map_err(|_| crate::replay_exhausted())?)?;
+            if c.load(Ordering::Acquire) {
+                return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+            }
+            if !chunk.1.starts_with(chunk.0) {
+                return Err(crate::replay_denied());
+            }
+        }
+        if staged.bytes().len() < prefix.len() {
+            return Err(crate::replay_denied());
+        }
+        let creates = RecoveredStateCandidate::from_private_import_prefix(
+            create,
+            context,
+            create_digest,
+            planned_creates,
+            g,
+            c,
+        )?;
+        let checked = (|| {
+            let mut parsed = g.try_retained_vector(creates_count)?;
+            let build = (|| {
+                for (i, rec) in create
+                    .records()
+                    .iter()
+                    .filter(|r| matches!(r.record(), Record::Mutation(_)))
+                    .enumerate()
+                {
+                    let Record::Mutation(m) = rec.record() else {
+                        return Err(crate::replay_corrupt());
+                    };
+                    let expected = planned_creates.get(i).ok_or_else(crate::replay_corrupt)?;
+                    if expected.key.tenant != context.store {
+                        return Err(crate::replay_denied());
+                    }
+                    parsed
+                        .try_push_owned((
+                            expected.object,
+                            samueldb_storage_api::decode_d1c_descriptor(m.value, g, c)?,
+                        ))
+                        .map_err(|_| crate::replay_exhausted())?;
+                }
+                if parsed.as_slice().len() != planned_creates.len() {
+                    return Err(crate::replay_corrupt());
+                }
+                let mut descriptors = g.try_retained_vector(creates_count)?;
+                let result = (|| {
+                    for (object_id, descriptor) in parsed.as_slice() {
+                        descriptors
+                            .try_push_owned(D1cObjectDescriptor {
+                                object_id: *object_id,
+                                descriptor,
+                            })
+                            .map_err(|_| crate::replay_exhausted())?;
+                    }
+                    let mut rows = crate::RowOutcomeLedger::from_candidate(
+                        context.store,
+                        creates_count,
+                        creates_count,
+                        u128::from(creates_count) + 1,
+                        creates.replay().coverage(),
+                        rows_count,
+                        g,
+                    )?;
+                    let result = (|| {
+                        let mut first = create.records().len();
+                        let records = staged.records();
+                        for plan in planned_rows {
+                            let binding = plan.binding;
+                            let decoded = samueldb_storage_api::decode_d1c_write_request(
+                                plan.request,
+                                descriptors.as_slice(),
+                                g,
+                                c,
+                            )?;
+                            if decoded.store() != context.store
+                                || decoded.tenant() != context.store
+                                || decoded.epoch() != creates_count
+                            {
+                                return Err(crate::replay_denied());
+                            }
+                            let mut cursor = decoded.mutations();
+                            while let Some(m) = cursor.next(g, c)? {
+                                if m.old_position.is_some()
+                                    || !matches!(m.effect, D1cRowEffect::Put(_))
+                                {
+                                    return Err(crate::replay_denied());
+                                }
+                                for prior in records
+                                    .get(create.records().len()..first)
+                                    .ok_or_else(crate::replay_corrupt)?
+                                {
+                                    if c.load(Ordering::Acquire) {
+                                        return Err(crate::replay_error(
+                                            samueldb_error::ErrorCode::Cancelled,
+                                        ));
+                                    }
+                                    g.consume_work(
+                                        u64::try_from(m.key.len())
+                                            .map_err(|_| crate::replay_exhausted())?
+                                            .checked_add(1)
+                                            .ok_or_else(crate::replay_exhausted)?,
+                                    )?;
+                                    if matches!(prior.record(), Record::Mutation(p) if p.object == m.object_id && p.key == m.key)
+                                    {
+                                        return Err(crate::replay_denied());
+                                    }
+                                }
+                            }
+                            cursor.finish()?;
+                            let mut terminal =
+                                first.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+                            while matches!(
+                                records.get(terminal).map(|r| r.record()),
+                                Some(Record::Mutation(_))
+                            ) {
+                                g.consume_work(1)?;
+                                if c.load(Ordering::Acquire) {
+                                    return Err(crate::replay_error(
+                                        samueldb_error::ErrorCode::Cancelled,
+                                    ));
+                                }
+                                terminal = terminal
+                                    .checked_add(1)
+                                    .ok_or_else(crate::replay_exhausted)?;
+                            }
+                            if !matches!(
+                                records.get(terminal).map(|r| r.record()),
+                                Some(Record::Commit(_))
+                            ) {
+                                return Err(crate::replay_denied());
+                            }
+                            rows.observe_scanned_terminal(
+                                binding,
+                                staged,
+                                u64::try_from(first).map_err(|_| crate::replay_exhausted())?,
+                                terminal,
+                                Some(plan.request),
+                                descriptors.as_slice(),
+                                g,
+                                c,
+                            )?;
+                            first = terminal
+                                .checked_add(1)
+                                .ok_or_else(crate::replay_exhausted)?;
+                        }
+                        if first != records.len()
+                            || rows.len() != planned_rows.len()
+                            || rows.coordinates()
+                                != (end, creates_count, u128::from(creates_count) + 1)
+                            || rows.is_blocked()
+                        {
+                            return Err(crate::replay_denied());
+                        }
+                        if c.load(Ordering::Acquire) {
+                            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+                        }
+                        Ok(())
+                    })();
+                    match result {
+                        Ok(()) => Ok(rows),
+                        Err(e) => {
+                            rows.release_checked()?;
+                            Err(e)
+                        }
+                    }
+                })();
+                if let Err(e) = descriptors.release_checked() {
+                    if let Ok(rows) = result {
+                        rows.release_checked()?;
+                    }
+                    return Err(e);
+                }
+                result
+            })();
+            if let Err(e) = parsed.release_checked() {
+                if let Ok(rows) = build {
+                    rows.release_checked()?;
+                }
+                return Err(e);
+            }
+            build
+        })();
+        match checked {
+            Ok(rows) => Ok(Self { creates, rows }),
+            Err(e) => {
+                creates.into_replay().release_checked()?;
+                Err(e)
+            }
+        }
+    }
+}

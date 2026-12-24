@@ -45,6 +45,7 @@ pub struct RetentionObservation {
 /// ```
 pub struct VacuumPlan<'a> {
     observation: RetentionObservation,
+    original: ChargedBuffer<'a, Vec<FixtureRecord>>,
     kept: ChargedBuffer<'a, Vec<RecordIdentity>>,
     eligible_only: ChargedBuffer<'a, Vec<RecordIdentity>>,
 }
@@ -55,7 +56,8 @@ impl VacuumPlan<'_> {
     pub fn eligible_only(&self) -> &[RecordIdentity] {
         self.eligible_only.as_slice()
     }
-    /// Revalidation confers no actual removal authority.
+    /// Retention metadata only; this does not compare the original record
+    /// inventory and MUST NOT be used as inventory revalidation or removal authority.
     pub fn revalidate(
         &self,
         current: RetentionObservation,
@@ -67,10 +69,39 @@ impl VacuumPlan<'_> {
         }
         Ok(())
     }
+    /// Revalidate the exact complete independently observed roster, including
+    /// original values and tombstones, not merely its generation/count or
+    /// the identities of proposed omissions. No physical removal authority.
+    pub fn revalidate_inventory(
+        &self,
+        current: RetentionObservation,
+        independent: RetentionObservation,
+        records: &[FixtureRecord],
+        independent_records: &[FixtureRecord],
+        grant: &mut RequestGrant<'_>,
+        cancelled: &AtomicBool,
+    ) -> Result<()> {
+        plan_step(grant, cancelled)?;
+        self.revalidate(current, independent)?;
+        let original = self.original.as_slice();
+        if original.len() != records.len() || original.len() != independent_records.len() {
+            return Err(plan_error(ErrorCode::Serialization));
+        }
+        for ((expected, observed), separately_observed) in
+            original.iter().zip(records).zip(independent_records)
+        {
+            plan_step(grant, cancelled)?;
+            if expected != observed || expected != separately_observed {
+                return Err(plan_error(ErrorCode::Serialization));
+            }
+        }
+        check_plan_cancel(cancelled)
+    }
     pub fn release_checked(self) -> Result<()> {
         let first = self.kept.release_checked();
         let second = self.eligible_only.release_checked();
-        first.and(second)
+        let third = self.original.release_checked();
+        first.and(second).and(third)
     }
 }
 fn qualify(observation: RetentionObservation, independent: RetentionObservation) -> Result<()> {
@@ -103,7 +134,7 @@ fn classify(
     floor: u64,
     grant: &mut RequestGrant<'_>,
     cancelled: &AtomicBool,
-    mut visit: impl FnMut(RecordIdentity, bool) -> Result<()>,
+    mut visit: impl FnMut(FixtureRecord, bool) -> Result<()>,
 ) -> Result<()> {
     let mut previous: Option<RecordIdentity> = None;
     let mut predecessor = false;
@@ -128,7 +159,7 @@ fn classify(
         } else {
             false
         };
-        visit(id, keep)?;
+        visit(*record, keep)?;
         previous = Some(id);
     }
     Ok(())
@@ -154,16 +185,30 @@ pub fn plan_vacuum<'a>(
             .ok_or_else(|| plan_error(ErrorCode::ResourceExhausted))?;
         Ok(())
     })?;
+    let total_count = keep_count
+        .checked_add(omit_count)
+        .ok_or_else(|| plan_error(ErrorCode::ResourceExhausted))?;
     let mut kept = grant.try_retained_vector(keep_count)?;
     let mut eligible_only = grant.try_retained_vector(omit_count)?;
-    classify(records, observation.floor, grant, cancelled, |id, keep| {
-        let dst = if keep { &mut kept } else { &mut eligible_only };
-        dst.try_push_owned(id)
-            .map_err(|_| plan_error(ErrorCode::ResourceExhausted))
-    })?;
+    let mut original = grant.try_retained_vector(total_count)?;
+    classify(
+        records,
+        observation.floor,
+        grant,
+        cancelled,
+        |record, keep| {
+            original
+                .try_push_owned(record)
+                .map_err(|_| plan_error(ErrorCode::ResourceExhausted))?;
+            let dst = if keep { &mut kept } else { &mut eligible_only };
+            dst.try_push_owned(record.identity)
+                .map_err(|_| plan_error(ErrorCode::ResourceExhausted))
+        },
+    )?;
     check_plan_cancel(cancelled)?;
     Ok(VacuumPlan {
         observation,
+        original,
         kept,
         eligible_only,
     })
@@ -325,9 +370,146 @@ mod tests {
         grant.release_checked().unwrap();
         assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
     }
+
+    #[test]
+    fn mv03_exact_revalidation_rejects_same_generation_changed_roster() {
+        let q = budget(1000, 4096);
+        let owner = ResourceLedger::new(q);
+        let mut grant = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let o = obs(5);
+        let p = plan_vacuum(&R, o, o, &mut grant, &c).unwrap();
+        p.revalidate_inventory(o, o, &R, &R, &mut grant, &c)
+            .unwrap();
+        let altered = |i: usize, effect: RecordEffect| {
+            let mut r = R;
+            r[i].effect = effect;
+            r
+        };
+        let omitted_value_changed = altered(3, RecordEffect::Put(7));
+        let kept_value_changed = altered(0, RecordEffect::Put(0));
+        let predecessor_changed = altered(2, RecordEffect::Tombstone);
+        let tombstone_changed = altered(1, RecordEffect::Put(55));
+        let mut different_identity = R;
+        different_identity[3].identity.version = 1;
+        let mut reordered = R;
+        reordered.swap(0, 1);
+        for changed in [
+            omitted_value_changed,
+            kept_value_changed,
+            predecessor_changed,
+            tombstone_changed,
+            different_identity,
+            reordered,
+        ] {
+            assert!(p.revalidate(o, o).is_ok()); // metadata alone proves nothing about inventory
+            for (actual, independent) in [(&R, &changed), (&changed, &R), (&changed, &changed)] {
+                assert_eq!(
+                    p.revalidate_inventory(o, o, actual, independent, &mut grant, &c)
+                        .unwrap_err()
+                        .code(),
+                    ErrorCode::Serialization
+                );
+            }
+        }
+        assert_eq!(
+            p.revalidate_inventory(o, o, &R[0..5], &R[0..5], &mut grant, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Serialization
+        );
+        let changed_pin = RetentionObservation { generation: 7, ..o };
+        assert_eq!(
+            p.revalidate_inventory(changed_pin, changed_pin, &R, &R, &mut grant, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Serialization
+        );
+        c.store(true, std::sync::atomic::Ordering::Release);
+        assert_eq!(
+            p.revalidate_inventory(o, o, &R, &R, &mut grant, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        p.release_checked().unwrap();
+        grant.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv03_exact_revalidation_work_refusal_preserves_plan_and_charges() {
+        let q = budget(15, 4096);
+        let owner = ResourceLedger::new(q);
+        let mut grant = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let o = obs(5);
+        let p = plan_vacuum(&R, o, o, &mut grant, &c).unwrap();
+        let held = owner.snapshot().unwrap().held();
+        assert_eq!(
+            p.revalidate_inventory(o, o, &R, &R, &mut grant, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::ResourceExhausted
+        );
+        // Work allowance was consumed, but the original retained plan stays
+        // accounted and unchanged until its owner explicitly settles it.
+        assert_eq!(p.eligible_only(), &[R[3].identity, R[5].identity]);
+        let now = owner.snapshot().unwrap().held();
+        assert_eq!(
+            held.get(Dimension::RetainedBytes),
+            now.get(Dimension::RetainedBytes)
+        );
+        p.release_checked().unwrap();
+        grant.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv03_exact_roster_many_keys_preserves_sparse_horizons() {
+        let q = budget(100_000, 1_000_000);
+        let owner = ResourceLedger::new(q);
+        let mut grant = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let mut original = Vec::new();
+        for key in 1..=2048 {
+            original.extend([
+                record(key, 100, RecordEffect::Put(key)),
+                record(key, 70, RecordEffect::Tombstone),
+                record(key, 25, RecordEffect::Put(key + 20)),
+                record(key, 2, RecordEffect::Put(0)),
+            ]);
+        }
+        let independently_read = original.clone();
+        let o = obs(50);
+        let p = plan_vacuum(&original, o, o, &mut grant, &c).unwrap();
+        assert_eq!(p.kept().len(), 6144);
+        assert_eq!(p.eligible_only().len(), 2048);
+        for (key_index, group) in original.chunks_exact(4).enumerate() {
+            let kept = &p.kept()[key_index * 3..key_index * 3 + 3];
+            let key = group[0].identity.key;
+            for horizon in [50, 69, 70, 99, 100, u64::MAX] {
+                assert_eq!(
+                    visible(group.iter().copied(), key, horizon),
+                    visible(
+                        group.iter().copied().filter(|r| kept.contains(&r.identity)),
+                        key,
+                        horizon
+                    )
+                );
+            }
+            assert_eq!(p.eligible_only()[key_index], group[3].identity);
+        }
+        p.revalidate_inventory(o, o, &original, &independently_read, &mut grant, &c)
+            .unwrap();
+        p.release_checked().unwrap();
+        grant.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn mv03_budget_refusal_settles_partial_plan() {
-        for (work, memory) in [(12, 2048), (100, 64)] {
+        for (work, memory) in [(12, 2048), (100, 64), (100, 128)] {
             let q = budget(work, memory);
             let owner = ResourceLedger::new(q);
             let mut grant = owner.admit(Estimate::known(q)).unwrap();

@@ -2403,6 +2403,10 @@ pub struct CopyTargetOperation<'e> {
 }
 #[cfg(feature = "archive-typed-fixture")]
 pub struct CopyTargetRow<'e> {
+    /// Original live member identity in the checked source inventory;
+    /// never interpreted as a target identity or write coordinate.
+    pub source_key: &'e [u8],
+    pub source_version: u64,
     pub key: &'e [u8],
     pub value: &'e [u8],
     pub target_version: u64,
@@ -2573,6 +2577,9 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
                     return Err(invalid());
                 }
                 compare_import_bytes(desc.bytes, target.descriptor, g, c)?;
+                if e.stage == CopyTargetStage::LiveRowsCompared {
+                    compare_source_member_mapping(source.rows, target.rows, g, c)?;
+                }
                 for (row, want) in inventory.members().iter().zip(target.rows) {
                     step(g, c, 1)?;
                     if row.position != want.target_version || row.object != target.target_object {
@@ -2601,5 +2608,156 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
             objects: e.epoch,
             rows,
         })
+    }
+}
+
+/// Existing Checkpoint live inventory is strictly lexicographically ordered
+/// by canonical key bytes, independently of logical query ordering. The
+/// source expectations have already been rechecked in that exact order.
+#[cfg(feature = "archive-typed-fixture")]
+fn compare_source_member_mapping<'a>(
+    source: &[B1ImportRowExpectation<'_>],
+    target: &[CopyTargetRow<'_>],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<()> {
+    if source.len() != target.len() {
+        return Err(invalid());
+    }
+    let mut seen = g.try_retained_vector::<u8>(n(source.len())?)?;
+    let result = (|| {
+        for _ in source {
+            step(g, c, 1)?;
+            push(&mut seen, 0)?;
+        }
+        for row in target {
+            step(g, c, 1)?;
+            let (mut lo, mut hi) = (0usize, source.len());
+            let mut matched = None;
+            while lo < hi {
+                step(g, c, 1)?;
+                let mid = lo + (hi - lo) / 2;
+                match import_key_cmp(source[mid].key, row.source_key, g, c)? {
+                    core::cmp::Ordering::Less => lo = mid.checked_add(1).ok_or_else(shortage)?,
+                    core::cmp::Ordering::Greater => hi = mid,
+                    core::cmp::Ordering::Equal => {
+                        matched = Some(mid);
+                        break;
+                    }
+                }
+            }
+            let at = matched.ok_or_else(invalid)?;
+            let slot = seen.as_mut_slice().get_mut(at).ok_or_else(invalid)?;
+            if *slot != 0 || source[at].source_version != row.source_version {
+                return Err(invalid());
+            }
+            *slot = 1;
+        }
+        for slot in seen.as_slice() {
+            step(g, c, 1)?;
+            if *slot != 1 {
+                return Err(invalid());
+            }
+        }
+        step(g, c, 0)
+    })();
+    seen.release_checked()?;
+    result
+}
+
+#[cfg(feature = "archive-typed-fixture")]
+fn import_key_cmp(
+    a: &[u8],
+    b: &[u8],
+    g: &mut RequestGrant<'_>,
+    c: &AtomicBool,
+) -> Result<core::cmp::Ordering> {
+    g.check_input_bytes(n(a.len())?)?;
+    g.check_input_bytes(n(b.len())?)?;
+    step(g, c, 0)?;
+    for (x, y) in a.chunks(64).zip(b.chunks(64)) {
+        step(
+            g,
+            c,
+            n(x.len())?.checked_add(n(y.len())?).ok_or_else(shortage)?,
+        )?;
+        let order = x.cmp(y);
+        if order != core::cmp::Ordering::Equal {
+            return Ok(order);
+        }
+    }
+    Ok(a.len().cmp(&b.len()))
+}
+
+#[cfg(all(test, feature = "archive-typed-fixture"))]
+mod copy_source_mapping_tests {
+    use super::*;
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    #[test]
+    fn complete_nonpositional_bijection_duplicate_and_prefix_keys() {
+        let q = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::WorkUnits, 10000);
+        let ledger = ResourceLedger::new(q);
+        let mut g = ledger.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let a = [1u8; 64];
+        let mut longer = a.to_vec();
+        longer.push(2);
+        let source = [
+            B1ImportRowExpectation {
+                key: &a,
+                row: b"A",
+                source_version: 3,
+            },
+            B1ImportRowExpectation {
+                key: &longer,
+                row: b"B",
+                source_version: 4,
+            },
+        ];
+        let one = CopyTargetRow {
+            source_key: &longer,
+            source_version: 4,
+            key: b"1",
+            value: b"B",
+            target_version: 2,
+        };
+        let two = CopyTargetRow {
+            source_key: &a,
+            source_version: 3,
+            key: b"2",
+            value: b"A",
+            target_version: 2,
+        };
+        compare_source_member_mapping(&source, &[one, two], &mut g, &c).unwrap();
+        let same1 = CopyTargetRow {
+            source_key: &longer,
+            source_version: 4,
+            key: b"1",
+            value: b"B",
+            target_version: 2,
+        };
+        let same2 = CopyTargetRow {
+            source_key: &longer,
+            source_version: 4,
+            key: b"2",
+            value: b"B",
+            target_version: 2,
+        };
+        assert!(compare_source_member_mapping(&source, &[same1, same2], &mut g, &c).is_err());
+        c.store(true, core::sync::atomic::Ordering::Release);
+        let row = CopyTargetRow {
+            source_key: &a,
+            source_version: 3,
+            key: b"1",
+            value: b"A",
+            target_version: 2,
+        };
+        assert!(compare_source_member_mapping(&source[..1], &[row], &mut g, &c).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

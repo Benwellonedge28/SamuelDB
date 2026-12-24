@@ -480,7 +480,10 @@ pub use retry::{
     RowOutcomeLedger, RowReplayBinding, TerminalCandidate, TerminalCandidateProgress, WindowFence,
 };
 #[cfg(feature = "d1c-id1")]
-pub use state::{RecoveredStateCandidate, RecoveredStateSource};
+pub use state::{
+    PrivateImportStage, RecoveredImportStageCandidate, RecoveredStateCandidate,
+    RecoveredStateSource,
+};
 #[cfg(feature = "d1c-id1")]
 pub use transaction::{
     DurableCreateStage, LocalCreateCoordinator, LocalCreateProgress, LocalPointResult,

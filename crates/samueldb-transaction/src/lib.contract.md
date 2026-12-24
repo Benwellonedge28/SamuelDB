@@ -390,3 +390,7 @@ The documented requirement and actual runtime evidence are distinct; this amendm
 **TEST-089B5A02FD931DE60462-R232-01 (NotRun; verifies REQ-089B5A02FD931DE60462-R232-01).** Build/test selected D1C and prior independent volatile/query/plan features, compile-negative attempts at forged result fields, and verify caller disposes copied page without retiring original history.
 
 This append-only design adds owner-private candidate scope only. Runtime evidence, public result publication and full profile qualification remain distinct.
+
+## Rev254 — selected private staged import inspection export
+
+**REQ-089B5A02FD931DE60462-R254-01.** Existing default-off d1c-id1 MAY export PrivateImportStage and RecoveredImportStageCandidate as exact checked private create+insert-only staged census. Neither carries writer, receipt, model or owner-publication authority. No feature or dependency is added; full owner authority remains separately held. Companion [state.contract.md](state.contract.md) owns exact checks, scope and testing.

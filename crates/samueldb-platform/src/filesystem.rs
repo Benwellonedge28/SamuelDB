@@ -3866,6 +3866,7 @@ pub struct AuthorityEndpoint<'p> {
     parent_id: FileId,
     root: File,
     id: FileId,
+    parents: [FileId; 4],
     anchor: FileId,
     scope: FixtureScope,
 }
@@ -3886,13 +3887,28 @@ impl AuthorityEndpoint<'_> {
         {
             return Err(denied());
         }
-        check_dir(self.path, self.id)?;
+        for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+            path_call(self.path, role, None, g, |p, _| {
+                check_dir(p, self.parents[role.index()]).map(drop)
+            })?;
+        }
         path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
             let (_, id) = checked_file(p, false)?;
             if id != self.anchor {
                 return Err(denied());
             }
             Ok(())
+        })
+    }
+    fn lock_endpoint(&self, g: &mut RequestGrant<'_>) -> Result<File> {
+        self.recheck(g)?;
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (file, id) = checked_file(p, true)?;
+            if id != self.anchor {
+                return Err(denied());
+            }
+            lock(&file)?;
+            Ok(file)
         })
     }
 }
@@ -3911,6 +3927,7 @@ impl<'p> FixtureRoot<'p> {
             parent_id,
             root,
             id: self.parents[0],
+            parents: self.parents,
             anchor: self.anchor,
             scope: self.scope,
         };
@@ -4434,6 +4451,33 @@ impl<'v, 'p, 'a> LocalAuthorityGuard<'v, 'p, 'a> {
         }
         result
     }
+    /// Acquire both exact original cooperative endpoint locks while retaining
+    /// the third-root journal guard. This cannot attest historical writer drain.
+    pub fn acquire_quiescence<'q>(
+        &'q mut self,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthorityQuiescence<'q, 'v, 'p, 'a>> {
+        self.recheck(g)?;
+        let source_lock = self.journal.source.lock_endpoint(g)?;
+        let target_lock = match self.journal.target.lock_endpoint(g) {
+            Ok(file) => file,
+            Err(e) => {
+                if source_lock.unlock().is_err() {
+                    self.failed.store(true, Ordering::Release);
+                    return Err(unresolved());
+                }
+                return Err(e);
+            }
+        };
+        let scope = LocalAuthorityQuiescence {
+            guard: self,
+            source_lock,
+            target_lock,
+            settled: false,
+        };
+        scope.recheck(g)?;
+        Ok(scope)
+    }
     pub fn compare_append(
         &mut self,
         expected_generation: u64,
@@ -4515,6 +4559,82 @@ impl<'v, 'p, 'a> LocalAuthorityGuard<'v, 'p, 'a> {
         result.and(settlement).and(unlock)
     }
 }
+/// Exclusive cooperative local endpoint exclusion, not durable drain or
+/// permission. Borrowing the exact current guard prohibits ordinary current
+/// append/release while this scope is held. It exposes no endpoint writer.
+///
+/// ```compile_fail
+/// use samueldb_platform::LocalAuthorityQuiescence;
+/// fn cannot_extract<'q,'v,'p,'a>(scope: LocalAuthorityQuiescence<'q,'v,'p,'a>)
+///     -> samueldb_platform::LocalAuthorityGuard<'v,'p,'a> {
+///     scope
+/// }
+/// ```
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthorityQuiescence<'q, 'v, 'p, 'a> {
+    guard: &'q mut LocalAuthorityGuard<'v, 'p, 'a>,
+    source_lock: File,
+    target_lock: File,
+    settled: bool,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'a> LocalAuthorityQuiescence<'_, '_, '_, 'a> {
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.guard.same_ledger(g) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.guard.recheck(g)?;
+            for (held, endpoint) in [
+                (&self.source_lock, &self.guard.journal.source),
+                (&self.target_lock, &self.guard.journal.target),
+            ] {
+                let meta = held.metadata().map_err(io)?;
+                if FileId::from(&meta) != endpoint.anchor || meta.nlink() != 1 {
+                    return Err(denied());
+                }
+                endpoint.recheck(g)?;
+            }
+            Ok(())
+        })();
+        if result.is_err() {
+            self.guard.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    /// Opaque append only; semantic owner must independently qualify phase,
+    /// previous drain and original operation. No automatic phase inference.
+    pub fn compare_append(
+        &mut self,
+        expected_generation: u64,
+        expected: &[u8],
+        next_generation: u64,
+        next: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.recheck(g)?;
+        self.guard
+            .compare_append(expected_generation, expected, next_generation, next, g)?;
+        self.recheck(g).map_err(|_| unresolved())
+    }
+    pub fn release_checked(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let validation = self.recheck(g);
+        let target = self.target_lock.unlock().map_err(io);
+        let source = self.source_lock.unlock().map_err(io);
+        let result = validation.and(target).and(source);
+        self.settled = result.is_ok();
+        result
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl Drop for LocalAuthorityQuiescence<'_, '_, '_, '_> {
+    fn drop(&mut self) {
+        if !self.settled {
+            self.guard.failed.store(true, Ordering::Release);
+        }
+    }
+}
+
 /// Move-only original local journal observation. It is not a current guard
 /// and may outlive a single guard but never the original journal. No adoption,
 /// authorization, durable receipt, or semantic transition follows.
@@ -7091,6 +7211,83 @@ mod tests {
 
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
+    fn actual_authority_quiescence_excludes_both_endpoints_and_fences_changed_directory() {
+        for mode in 0..3 {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let moved = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let mut target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"source assigned",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            let mut guard = journal.acquire(1, b"source assigned", &mut g).unwrap();
+            let source_live = source.acquire(&mut g).unwrap();
+            assert!(guard.acquire_quiescence(&mut g).is_err());
+            drop(source_live);
+            let target_live = target.acquire(&mut g).unwrap();
+            assert!(guard.acquire_quiescence(&mut g).is_err());
+            // Acquiring source after failed target acquisition verifies rollback
+            // of the partial local lock custody, not physical write rollback.
+            drop(source.acquire(&mut g).unwrap());
+            drop(target_live);
+            let mut quiet = guard.acquire_quiescence(&mut g).unwrap();
+            assert!(source.acquire(&mut g).is_err());
+            assert!(target.acquire(&mut g).is_err());
+            quiet
+                .compare_append(1, b"source assigned", 2, b"no writer", &mut g)
+                .unwrap();
+            match mode {
+                0 => {
+                    quiet
+                        .compare_append(2, b"no writer", 3, b"target prepared", &mut g)
+                        .unwrap();
+                    quiet.release_checked(&mut g).unwrap();
+                    assert_eq!(guard.generation(), 3);
+                    assert_eq!(guard.bytes(), b"target prepared");
+                    guard.release_checked(&mut g).unwrap();
+                    drop(source.acquire(&mut g).unwrap());
+                    drop(target.acquire(&mut g).unwrap());
+                }
+                1 => {
+                    fs::rename(dst.0.join("data"), &moved.0).unwrap();
+                    fs::create_dir(dst.0.join("data")).unwrap();
+                    assert!(quiet
+                        .compare_append(2, b"no writer", 3, b"target prepared", &mut g)
+                        .is_err());
+                    assert!(!authority.0.join("authority-00000000000000000003").exists());
+                    fs::remove_dir(dst.0.join("data")).unwrap();
+                    fs::rename(&moved.0, dst.0.join("data")).unwrap();
+                    assert!(quiet.release_checked(&mut g).is_err());
+                    assert!(guard.release_checked(&mut g).is_err());
+                }
+                _ => {
+                    drop(quiet);
+                    assert!(guard.recheck(&mut g).is_err());
+                    assert!(guard.release_checked(&mut g).is_err());
+                }
+            }
+            journal.release_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
     fn actual_authority_historical_witness_survives_successors_not_rewritten_chain() {
         for tamper in [false, true] {
             let src = TestPath::new();
@@ -7344,6 +7541,7 @@ mod tests {
             parent_id: ids[0],
             root,
             id: ids[1],
+            parents: [ids[1], ids[3], ids[4], ids[5]],
             anchor: ids[2],
             scope: scope(),
         };
@@ -7371,27 +7569,27 @@ mod tests {
         let ledger = ResourceLedger::new(bound);
         let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
         let (mut g, _) = owner.split_attempt(owner.held()).unwrap();
-        let source = authority_test_endpoint(Path::new(&source_path), &ids[..3], &mut g);
-        let target = authority_test_endpoint(Path::new(&target_path), &ids[3..6], &mut g);
-        let parent = check_dir(path.parent().unwrap(), ids[6]).unwrap();
-        let root = check_dir(path, ids[7]).unwrap();
+        let source = authority_test_endpoint(Path::new(&source_path), &ids[..6], &mut g);
+        let target = authority_test_endpoint(Path::new(&target_path), &ids[6..12], &mut g);
+        let parent = check_dir(path.parent().unwrap(), ids[12]).unwrap();
+        let root = check_dir(path, ids[13]).unwrap();
         let initial = read_authority_record(path, 1, (&[], None), &mut g).unwrap();
-        assert_eq!(initial.id, ids[9]);
+        assert_eq!(initial.id, ids[15]);
         assert_eq!(initial.payload.as_slice(), b"initial");
         let journal = LocalAuthorityJournal {
             path,
             parent,
-            parent_id: ids[6],
+            parent_id: ids[12],
             root,
-            root_id: ids[7],
-            anchor_id: ids[8],
+            root_id: ids[13],
+            anchor_id: ids[14],
             source,
             target,
             initial_generation: 1,
             initial_bytes: b"initial",
-            initial_id: ids[9],
+            initial_id: ids[15],
             initial,
-            last_seen: std::sync::Mutex::new((1, ids[9])),
+            last_seen: std::sync::Mutex::new((1, ids[15])),
         };
         if cut == 0 {
             assert!(journal.acquire(1, b"initial", &mut g).is_err());
@@ -7408,6 +7606,20 @@ mod tests {
         if cut == 7 {
             assert!(journal.acquire(2, b"next", &mut g).is_err());
             std::process::exit(79);
+        }
+        if cut == 8 {
+            assert!(journal.source.lock_endpoint(&mut g).is_err());
+            assert!(journal.target.lock_endpoint(&mut g).is_err());
+            std::process::exit(79);
+        }
+        if cut == 9 {
+            let mut guard = journal.acquire(4, b"no writer", &mut g).unwrap();
+            let mut quiet = guard.acquire_quiescence(&mut g).unwrap();
+            quiet
+                .compare_append(4, b"no writer", 5, b"target prepared", &mut g)
+                .unwrap();
+            // Three actual locks held through complete successor publication.
+            std::process::exit(78);
         }
         let mut guard = journal.acquire(1, b"initial", &mut g).unwrap();
         guard
@@ -7450,9 +7662,15 @@ mod tests {
                 journal.source.parent_id,
                 journal.source.id,
                 journal.source.anchor,
+                journal.source.parents[1],
+                journal.source.parents[2],
+                journal.source.parents[3],
                 journal.target.parent_id,
                 journal.target.id,
                 journal.target.anchor,
+                journal.target.parents[1],
+                journal.target.parents[2],
+                journal.target.parents[3],
                 journal.parent_id,
                 journal.root_id,
                 journal.anchor_id,
@@ -7509,8 +7727,29 @@ mod tests {
                 assert!(journal
                     .resolve_historical(&witness, 2, b"wrong", &mut g)
                     .is_err());
-                let current = journal.resolve(3, b"later", &mut g).unwrap();
+                let mut current = journal.resolve(3, b"later", &mut g).unwrap();
+                let mut quiet = current.acquire_quiescence(&mut g).unwrap();
+                assert_eq!(child(8), Some(79));
+                quiet
+                    .compare_append(3, b"later", 4, b"no writer", &mut g)
+                    .unwrap();
+                quiet.release_checked(&mut g).unwrap();
+                let predecessor = current.retain_witness(&mut g).unwrap();
                 current.release_checked(&mut g).unwrap();
+                assert_eq!(child(9), Some(78));
+                assert!(journal.resolve(4, b"no writer", &mut g).is_err());
+                journal
+                    .resolve_historical(&predecessor, 4, b"no writer", &mut g)
+                    .unwrap();
+                journal
+                    .resolve_historical(&witness, 2, b"next", &mut g)
+                    .unwrap();
+                let mut prepared = journal.resolve(5, b"target prepared", &mut g).unwrap();
+                let quiet = prepared.acquire_quiescence(&mut g).unwrap();
+                assert_eq!(child(8), Some(79));
+                quiet.release_checked(&mut g).unwrap();
+                prepared.release_checked(&mut g).unwrap();
+                predecessor.release_checked(&g).unwrap();
                 witness.release_checked(&g).unwrap();
             }
             journal.release_checked(&mut g).unwrap();

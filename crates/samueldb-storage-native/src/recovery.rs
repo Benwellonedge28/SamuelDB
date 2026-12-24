@@ -1758,80 +1758,75 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         drop(platform);
         drained
     }
-    /// Concrete immutable rotation staging only. An independently verified
-    /// recovery/terminal/allocation proof is still required before CURRENT
-    /// publication; this owner never accepts a raw positive boolean.
-    pub fn stage_rotation(
-        mut self,
+    // Shared structural candidate check: no physical effects or authority.
+    fn verify_rotation_candidate<'b>(
+        &self,
         descriptor: crate::CurrentDescriptor,
-        bytes: &[u8],
-        supplied: &[StagedInput<'_>],
+        bytes: &'b [u8],
         g: &mut RequestGrant<'a>,
-    ) -> Result<StagedRotation<'r, 'p, 'a>> {
-        let mut stage = RotationReadStage::default();
-        let checked = (|| {
-            self.recheck(g)?;
-            #[cfg(feature = "historical-diagnostic-drain-fixture")]
-            if self.h1_archive.is_some() {
-                return Err(crate::refused());
-            }
-            if self.selected.generation.checked_add(1) != Some(descriptor.generation)
-                || descriptor.store != self.meta.store
-                || descriptor.manifest == self.selected.manifest
-            {
-                return Err(crate::refused());
-            }
-            let old = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
-            let candidate = crate::verify_manifest(descriptor, bytes, g)?;
-            let next = candidate.active();
-            // New writer after takeover; no reuse of old physical pair or writer.
-            if candidate.parent_digest() != self.selected.digest
-                || next.writer == self.active_pair.writer
-                || next == self.active_pair
-                || candidate.checkpoint_position() != old.checkpoint_position()
-                || candidate.catalog_epoch() != old.catalog_epoch()
-                || candidate.policy_epoch() != old.policy_epoch()
-            {
-                return Err(crate::refused());
-            }
-            match self.active_scan {
-                PhysicalScan::Complete { frames: 0, .. } => {
-                    if candidate.active_previous() != old.active_previous()
-                        || candidate.objects().any(|o| o.pair() == self.active_pair)
-                    {
-                        return Err(crate::refused());
-                    }
+    ) -> Result<crate::ManifestView<'b>> {
+        self.recheck(g)?;
+        #[cfg(feature = "historical-diagnostic-drain-fixture")]
+        if self.h1_archive.is_some() {
+            return Err(crate::refused());
+        }
+        if self.selected.generation.checked_add(1) != Some(descriptor.generation)
+            || descriptor.store != self.meta.store
+            || descriptor.manifest == self.selected.manifest
+        {
+            return Err(crate::refused());
+        }
+        let old = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
+        let candidate = crate::verify_manifest(descriptor, bytes, g)?;
+        let next = candidate.active();
+        // New writer after takeover; no reuse of old physical pair or writer.
+        if candidate.parent_digest() != self.selected.digest
+            || next.writer == self.active_pair.writer
+            || next == self.active_pair
+            || candidate.checkpoint_position() != old.checkpoint_position()
+            || candidate.catalog_epoch() != old.catalog_epoch()
+            || candidate.policy_epoch() != old.policy_epoch()
+        {
+            return Err(crate::refused());
+        }
+        match self.active_scan {
+            PhysicalScan::Complete { frames: 0, .. } => {
+                if candidate.active_previous() != old.active_previous()
+                    || candidate.objects().any(|o| o.pair() == self.active_pair)
+                {
+                    return Err(crate::refused());
                 }
-                PhysicalScan::Complete { frames, .. } => {
-                    let old_bytes = self.active.bytes();
-                    let full = crate::checksum::digest(
-                        samueldb_encoding::DigestPurpose::WalObject,
-                        old_bytes,
-                        g,
-                    )?;
-                    let sealed = candidate
-                        .sealed()
-                        .find(|s| s.object.pair() == self.active_pair)
-                        .ok_or_else(crate::refused)?;
-                    let old_length =
-                        u64::try_from(old_bytes.len()).map_err(|_| crate::overflow())?;
-                    if sealed.object.length() != old_length
-                        || sealed.object.digest() != full
-                        || candidate.active_previous() != full
-                        || sealed.predecessor != old.active_previous()
-                    {
-                        return Err(crate::refused());
-                    }
-                    check_seal_shape(
-                        old_bytes,
-                        frames,
-                        sealed.last_commit,
-                        old.active_previous(),
-                        g,
-                    )?;
-                }
-                PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
             }
+            PhysicalScan::Complete { frames, .. } => {
+                let old_bytes = self.active.bytes();
+                let full = crate::checksum::digest(
+                    samueldb_encoding::DigestPurpose::WalObject,
+                    old_bytes,
+                    g,
+                )?;
+                let sealed = candidate
+                    .sealed()
+                    .find(|s| s.object.pair() == self.active_pair)
+                    .ok_or_else(crate::refused)?;
+                let old_length = u64::try_from(old_bytes.len()).map_err(|_| crate::overflow())?;
+                if sealed.object.length() != old_length
+                    || sealed.object.digest() != full
+                    || candidate.active_previous() != full
+                    || sealed.predecessor != old.active_previous()
+                {
+                    return Err(crate::refused());
+                }
+                check_seal_shape(
+                    old_bytes,
+                    frames,
+                    sealed.last_commit,
+                    old.active_previous(),
+                    g,
+                )?;
+            }
+            PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
+        }
+        {
             let mut next_sealed = candidate.sealed();
             for prior in old.sealed() {
                 g.consume_work(1)?;
@@ -1856,21 +1851,154 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
                 }
                 PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
             }
-            // Preserve existing history references in this narrow rotation candidate;
-            // no omission/retirement or arbitrary checkpoint replacement qualifies.
-            for previous in old.objects() {
-                let mut found = false;
-                for o in candidate.objects() {
-                    g.consume_work(1)?;
-                    if o == previous {
-                        found = true;
-                        break;
-                    }
-                }
-                if !found {
-                    return Err(crate::refused());
+        }
+        // Preserve existing history references in this narrow rotation candidate;
+        // no omission/retirement or arbitrary checkpoint replacement qualifies.
+        for previous in old.objects() {
+            let mut found = false;
+            for o in candidate.objects() {
+                g.consume_work(1)?;
+                if o == previous {
+                    found = true;
+                    break;
                 }
             }
+            if !found {
+                return Err(crate::refused());
+            }
+        }
+        Ok(candidate)
+    }
+
+    /// Reacquire an already prepared private relocation stage from actual
+    /// retained target members. Only an exact independently expected candidate
+    /// and current TargetPrepared journal qualify. Never creates or replaces a
+    /// file, publishes CURRENT, issues authority or infers old inode continuity.
+    #[cfg(feature = "relocation-authority-fixture")]
+    pub fn reopen_relocation_prepared_fixture(
+        mut self,
+        descriptor: crate::CurrentDescriptor,
+        expected_manifest: &[u8],
+        source: &ReopenInspection<'_, '_, 'a>,
+        authority: &samueldb_platform::LocalAuthorityGuard<'_, '_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<StagedRotation<'r, 'p, 'a>> {
+        use samueldb_storage_api::{RelocationPhase, RelocationRecord};
+        let mut stage = RotationReadStage::default();
+        let checked = (|| {
+            source.verify_relocation_closed_source_fixture(authority, g)?;
+            authority.recheck_effect_root(&self.platform, g)?;
+            let record = RelocationRecord::decode(authority.bytes(), g)?;
+            let RelocationPhase::TargetPrepared(plan, layout) = record.phase() else {
+                return Err(crate::refused());
+            };
+            if !authority.matches_target(self.platform.root_witness())
+                || plan.target.root.0 != self.platform.relocation_root_identity()
+                || record.store().0 != self.media.store
+                || plan.target.provider != self.media.provider
+                || layout.successor_generation != descriptor.generation
+                || layout.successor_digest != descriptor.digest
+            {
+                return Err(crate::refused());
+            }
+            let candidate = self.verify_rotation_candidate(descriptor, expected_manifest, g)?;
+            let next = candidate.active();
+            if next.writer != layout.active_writer.0
+                || next.object != layout.active_object
+                || candidate.parent_digest() != layout.parent_digest
+                || candidate.active_previous() != layout.active_predecessor
+            {
+                return Err(crate::refused());
+            }
+            let manifest_name = crate::PhysicalName::manifest(descriptor.generation);
+            stage.new_manifest = Some(required_member(
+                &mut self.platform,
+                manifest_name.name()?,
+                g,
+            )?);
+            let actual = stage
+                .new_manifest
+                .as_ref()
+                .ok_or_else(crate::indeterminate)?;
+            g.consume_work(u64::try_from(expected_manifest.len()).map_err(|_| crate::overflow())?)?;
+            if actual.bytes() != expected_manifest {
+                return Err(crate::refused());
+            }
+            let next_name = crate::PhysicalName::wal(next)?;
+            stage.new_active = Some(required_member(&mut self.platform, next_name.name()?, g)?);
+            let active = stage.new_active.as_ref().ok_or_else(crate::indeterminate)?;
+            // Exact header only, no tolerated partial append or extra bytes.
+            let header = samueldb_encoding::encode_f1_header(
+                samueldb_encoding::F1Header {
+                    kind: FileKind::Wal,
+                    writer: next.writer,
+                    object: next.object,
+                },
+                g,
+                &AtomicBool::new(false),
+            )?;
+            if active.bytes() != header {
+                return Err(crate::refused());
+            }
+            stage.inventory = Some(g.try_retained_vector(
+                u64::try_from(candidate.object_count()).map_err(|_| crate::overflow())?,
+            )?);
+            let inventory = stage.inventory.as_mut().ok_or_else(crate::indeterminate)?;
+            for obj in candidate.objects() {
+                let name = member_name(obj)?;
+                let member = required_member(&mut self.platform, name.name()?, g)?;
+                if let Err(e) = crate::verify_immutable(obj, member.bytes(), g) {
+                    member.release_checked()?;
+                    return Err(e);
+                }
+                if let Err(member) = inventory.try_push_owned(member) {
+                    member.release_checked()?;
+                    return Err(crate::overflow());
+                }
+            }
+            Ok(())
+        })();
+        if let Err(e) = checked {
+            return self.refuse_rotation(stage, e, g);
+        }
+        match stage {
+            RotationReadStage {
+                inventory: Some(inventory),
+                new_active: Some(new_active),
+                new_manifest: Some(new_manifest),
+                ..
+            } => {
+                let staged = StagedRotation {
+                    original: self,
+                    descriptor,
+                    new_manifest,
+                    new_active,
+                    inventory,
+                };
+                if let Err(e) = staged.verify_relocation_prepared_fixture(source, authority, g) {
+                    staged.release_checked()?;
+                    return Err(e);
+                }
+                Ok(staged)
+            }
+            stage => self.refuse_rotation(stage, crate::indeterminate(), g),
+        }
+    }
+
+    /// Concrete immutable rotation staging only. An independently verified
+    /// recovery/terminal/allocation proof is still required before CURRENT
+    /// publication; this owner never accepts a raw positive boolean.
+    pub fn stage_rotation(
+        mut self,
+        descriptor: crate::CurrentDescriptor,
+        bytes: &[u8],
+        supplied: &[StagedInput<'_>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<StagedRotation<'r, 'p, 'a>> {
+        let mut stage = RotationReadStage::default();
+        let checked = (|| {
+            let candidate = self.verify_rotation_candidate(descriptor, bytes, g)?;
+            let next = candidate.active();
             // Verify supplied inventory before creating anything. No surplus or duplicates.
             for (i, s) in supplied.iter().enumerate() {
                 let mut found = None;
@@ -2134,7 +2262,29 @@ impl<'a> StagedRotation<'_, '_, 'a> {
         {
             equal(left.bytes(), right.bytes())?;
         }
+        let old = crate::verify_manifest(source.selected, source.manifest_bytes(), g)?;
         let candidate = crate::verify_manifest(self.descriptor, self.new_manifest.bytes(), g)?;
+        // Relocation preserves the original outcome pointer and exact object
+        // inventory; the only additional reference is the original sealed tail.
+        if candidate.outcome() != old.outcome()
+            || old.object_count().checked_add(1) != Some(candidate.object_count())
+        {
+            return Err(crate::refused());
+        }
+        let mut old_objects = old.objects();
+        for object in candidate.objects() {
+            g.consume_work(1)?;
+            if object.pair() == source.active_pair {
+                if object.kind() != 5 {
+                    return Err(crate::refused());
+                }
+            } else if old_objects.next() != Some(object) {
+                return Err(crate::refused());
+            }
+        }
+        if old_objects.next().is_some() {
+            return Err(crate::refused());
+        }
         let active = candidate.active();
         if candidate.parent_digest() != layout.parent_digest
             || candidate.active_previous() != layout.active_predecessor
@@ -4190,8 +4340,14 @@ mod reopen_tests {
         let p = Temp::new();
         let t = Temp::new();
         let j = Temp::new();
-        let ledger = ResourceLedger::new(q());
-        let mut owner = ledger.admit(Estimate::known(q())).unwrap();
+        let bound = q()
+            .with(Dimension::WorkUnits, 20_000_000)
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::InputBytes, 1_000_000)
+            .with(Dimension::OutputBytes, 1_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
         let (old, old_manifest) = genesis(pair(3, 1), &mut owner);
         let (base, base_manifest, active, outcome, outcome_bytes) =
             rotation_candidate(old, &mut owner);
@@ -4387,6 +4543,49 @@ mod reopen_tests {
             std::fs::read(t.0.join("CURRENT.B")).unwrap(),
             base.encode(&mut g).unwrap()
         );
+        // Release both original handles and the current journal guard, then
+        // reopen independently from exact expected bytes under fresh local
+        // root fences. Neither CURRENT nor the successor bytes are rewritten.
+        staged.release_checked().unwrap();
+        original.release_checked().unwrap();
+        guard.release_checked(&mut g).unwrap();
+        let guard = journal.acquire(11, &prepared, &mut g).unwrap();
+        let original =
+            ReopenInspection::inspect(source.acquire(&mut g).unwrap(), media(3), meta(), &mut g)
+                .unwrap();
+        let reopened =
+            ReopenInspection::inspect(target.acquire(&mut g).unwrap(), media(3), meta(), &mut g)
+                .unwrap();
+        let mut wrong_manifest = candidate_bytes.clone();
+        wrong_manifest[0] ^= 1;
+        assert!(reopened
+            .reopen_relocation_prepared_fixture(
+                candidate,
+                &wrong_manifest,
+                &original,
+                &guard,
+                &mut g
+            )
+            .is_err());
+        let reopened =
+            ReopenInspection::inspect(target.acquire(&mut g).unwrap(), media(4), meta(), &mut g)
+                .unwrap();
+        let staged = reopened
+            .reopen_relocation_prepared_fixture(
+                candidate,
+                &candidate_bytes,
+                &original,
+                &guard,
+                &mut g,
+            )
+            .unwrap();
+        assert_eq!(staged.candidate_manifest_bytes(), candidate_bytes);
+        assert_eq!(staged.successor_header_bytes().len(), 64);
+        assert!(!staged.successor_published());
+        assert_eq!(
+            std::fs::read(t.0.join("CURRENT.B")).unwrap(),
+            base.encode(&mut g).unwrap()
+        );
         let path =
             t.0.join("wal")
                 .join(PhysicalName::wal(next_active).unwrap().text());
@@ -4397,6 +4596,37 @@ mod reopen_tests {
             .verify_relocation_prepared_fixture(&original, &guard, &mut g)
             .is_err());
         staged.release_checked().unwrap();
+        let reopened =
+            ReopenInspection::inspect(target.acquire(&mut g).unwrap(), media(5), meta(), &mut g)
+                .unwrap();
+        assert!(reopened
+            .reopen_relocation_prepared_fixture(
+                candidate,
+                &candidate_bytes,
+                &original,
+                &guard,
+                &mut g
+            )
+            .is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), changed);
+        std::fs::remove_file(&path).unwrap();
+        let reopened =
+            ReopenInspection::inspect(target.acquire(&mut g).unwrap(), media(6), meta(), &mut g)
+                .unwrap();
+        assert!(reopened
+            .reopen_relocation_prepared_fixture(
+                candidate,
+                &candidate_bytes,
+                &original,
+                &guard,
+                &mut g
+            )
+            .is_err());
+        assert!(!path.exists());
+        assert_eq!(
+            std::fs::read(t.0.join("CURRENT.B")).unwrap(),
+            base.encode(&mut g).unwrap()
+        );
         original.release_checked().unwrap();
         guard.release_checked(&mut g).unwrap();
         journal.release_checked(&mut g).unwrap();

@@ -81,3 +81,6 @@ pub use samueldb_registry::relocation::{
     Endpoint as RelocationEndpoint, RelocationPhase, RelocationRecord, Root as RelocationRoot,
     Store as RelocationStore, Writer as RelocationWriter,
 };
+
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub use database::{PrivateStagingDrain, PrivateStagingInspection};
