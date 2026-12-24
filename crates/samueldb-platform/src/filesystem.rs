@@ -4105,6 +4105,13 @@ impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
         })
     }
     fn scan_current(&self, g: &mut RequestGrant<'a>) -> Result<AuthorityRecord<'a>> {
+        self.scan_with_witness(None, g)
+    }
+    fn scan_with_witness(
+        &self,
+        witness: Option<&LocalAuthorityWitness<'_, 'p, 'a>>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<AuthorityRecord<'a>> {
         if !self.initial.payload.same_ledger(g) {
             return Err(denied());
         }
@@ -4132,7 +4139,7 @@ impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
             return Err(denied());
         }
         let known = *self.last_seen.lock().map_err(|_| unresolved())?;
-        if max < known.0 {
+        if max < known.0 || witness.is_some_and(|w| max < w.generation) {
             return Err(denied());
         }
         let mut previous: Option<AuthorityRecord<'a>> = None;
@@ -4150,6 +4157,12 @@ impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
                 {
                     record.release_checked()?;
                     return Err(denied());
+                }
+                if let Some(w) = witness.filter(|w| generation == w.generation) {
+                    if let Err(e) = w.matches_record(&record, g) {
+                        record.release_checked()?;
+                        return Err(e);
+                    }
                 }
                 if let Some(old) = previous.take() {
                     if let Err(e) = old.release_checked() {
@@ -4182,18 +4195,7 @@ impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
         expected: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<LocalAuthorityGuard<'v, 'p, 'a>> {
-        if !self.initial.payload.same_ledger(g) {
-            return Err(denied());
-        }
-        self.recheck_namespace(g)?;
-        let lock_file = path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
-            let (file, id) = checked_file(p, true)?;
-            if id != self.anchor_id {
-                return Err(denied());
-            }
-            lock(&file)?;
-            Ok(file)
-        })?;
+        let lock_file = self.lock_current(g)?;
         let record = self.scan_current(g)?;
         if record.generation != expected_generation || record.payload.as_slice() != expected {
             record.release_checked()?;
@@ -4206,6 +4208,58 @@ impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
             record,
             failed: AtomicBool::new(false),
         })
+    }
+    fn lock_current(&self, g: &mut RequestGrant<'a>) -> Result<File> {
+        if !self.initial.payload.same_ledger(g) {
+            return Err(denied());
+        }
+        self.recheck_namespace(g)?;
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (file, id) = checked_file(p, true)?;
+            if id != self.anchor_id {
+                return Err(denied());
+            }
+            lock(&file)?;
+            Ok(file)
+        })
+    }
+    /// Historical exact-record observation, even after later complete records.
+    /// Returns no current guard, no inferred semantic outcome, and no writer.
+    /// Only a witness retained by this original live journal can qualify.
+    pub fn resolve_historical(
+        &self,
+        witness: &LocalAuthorityWitness<'_, 'p, 'a>,
+        expected_generation: u64,
+        expected: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !core::ptr::eq(self, witness.journal)
+            || !witness.envelope.same_ledger(g)
+            || witness.failed.load(Ordering::Acquire)
+            || expected_generation != witness.generation
+            || expected != witness.payload()
+        {
+            return Err(denied());
+        }
+        // A contender refusal before obtaining the actual lock is not evidence
+        // of changed historical state; do not invalidate the retained witness.
+        let lock_file = self.lock_current(g)?;
+        let result = (|| {
+            let record = self.scan_with_witness(Some(witness), g)?;
+            let update = self
+                .last_seen
+                .lock()
+                .map(|mut seen| *seen = (record.generation, record.id))
+                .map_err(|_| unresolved());
+            let settlement = record.release_checked();
+            update.and(settlement)?;
+            self.recheck_namespace(g)?;
+            lock_file.unlock().map_err(io)
+        })();
+        if result.is_err() {
+            witness.failed.store(true, Ordering::Release);
+        }
+        result
     }
     /// Inert local same-operation resolution: not semantic success, only a
     /// matching complete current exact record under the original process lock.
@@ -4240,9 +4294,77 @@ pub struct LocalAuthorityGuard<'v, 'p, 'a> {
     failed: AtomicBool,
 }
 #[cfg(feature = "relocation-authority-fixture")]
-impl<'a> LocalAuthorityGuard<'_, '_, 'a> {
+impl<'v, 'p, 'a> LocalAuthorityGuard<'v, 'p, 'a> {
     pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
         self.record.payload.same_ledger(g)
+    }
+    /// Retain independent original descriptor identity and the exact entire
+    /// immutable envelope, including predecessor identity and payload.
+    pub fn retain_witness(
+        &self,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthorityWitness<'v, 'p, 'a>> {
+        self.recheck(g)?;
+        let original = &self.record;
+        let file = original.file.try_clone().map_err(io)?;
+        let meta = file.metadata().map_err(io)?;
+        if FileId::from(&meta) != original.id || meta.mode() & 0o777 != 0o400 || meta.nlink() != 1 {
+            return Err(denied());
+        }
+        let length = meta.len();
+        let payload_len = original.payload.as_slice().len();
+        let payload_offset = usize::try_from(length)
+            .map_err(|_| overflow())?
+            .checked_sub(payload_len)
+            .ok_or_else(denied)?;
+        if payload_offset < 48 {
+            return Err(denied());
+        }
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        let mut envelope = ByteBuffer::allocate(g, length, false)?;
+        let storage = (|| {
+            for _ in 0..length {
+                envelope.try_push(0)?;
+            }
+            file.read_exact_at(envelope.as_mut_slice(), 0).map_err(io)?;
+            if envelope.as_slice()[payload_offset..] != *original.payload.as_slice() {
+                return Err(denied());
+            }
+            Ok(())
+        })();
+        if let Err(e) = storage {
+            envelope.into_charged().release_checked()?;
+            return Err(e);
+        }
+        let witness = LocalAuthorityWitness {
+            journal: self.journal,
+            generation: original.generation,
+            id: original.id,
+            file,
+            envelope,
+            payload_offset,
+            failed: AtomicBool::new(false),
+        };
+        let result = self
+            .journal
+            .scan_with_witness(Some(&witness), g)
+            .and_then(|current| {
+                let valid = current.id == original.id
+                    && current.generation == original.generation
+                    && current.payload.as_slice() == original.payload.as_slice();
+                current.release_checked()?;
+                if valid {
+                    Ok(())
+                } else {
+                    Err(denied())
+                }
+            });
+        if let Err(e) = result {
+            witness.release_checked(g)?;
+            return Err(e);
+        }
+        Ok(witness)
     }
     pub fn generation(&self) -> u64 {
         self.record.generation
@@ -4393,6 +4515,76 @@ impl<'a> LocalAuthorityGuard<'_, '_, 'a> {
         result.and(settlement).and(unlock)
     }
 }
+/// Move-only original local journal observation. It is not a current guard
+/// and may outlive a single guard but never the original journal. No adoption,
+/// authorization, durable receipt, or semantic transition follows.
+///
+/// ```compile_fail
+/// use samueldb_platform::{LocalAuthorityWitness, LocalAuthorityGuard};
+/// fn cannot_write<'v,'p,'a>(w: LocalAuthorityWitness<'v,'p,'a>) -> LocalAuthorityGuard<'v,'p,'a> {
+///     w
+/// }
+/// ```
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthorityWitness<'v, 'p, 'a> {
+    journal: &'v LocalAuthorityJournal<'p, 'a>,
+    generation: u64,
+    id: FileId,
+    file: File,
+    envelope: ByteBuffer<'a>,
+    payload_offset: usize,
+    failed: AtomicBool,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'a> LocalAuthorityWitness<'_, '_, 'a> {
+    fn payload(&self) -> &[u8] {
+        &self.envelope.as_slice()[self.payload_offset..]
+    }
+    fn matches_record(&self, record: &AuthorityRecord<'a>, g: &mut RequestGrant<'a>) -> Result<()> {
+        if self.generation != record.generation
+            || self.id != record.id
+            || self.payload() != record.payload.as_slice()
+        {
+            return Err(denied());
+        }
+        let length = units(self.envelope.as_slice().len())?;
+        for file in [&self.file, &record.file] {
+            let meta = file.metadata().map_err(io)?;
+            if FileId::from(&meta) != self.id
+                || meta.nlink() != 1
+                || meta.mode() & 0o777 != 0o400
+                || meta.len() != length
+            {
+                return Err(denied());
+            }
+            g.consume_work(length)?;
+            let mut scratch = [0u8; 4096];
+            let mut offset = 0u64;
+            for part in self.envelope.as_slice().chunks(scratch.len()) {
+                g.consume_work(1)?;
+                file.read_exact_at(&mut scratch[..part.len()], offset)
+                    .map_err(io)?;
+                if &scratch[..part.len()] != part {
+                    return Err(denied());
+                }
+                offset = offset
+                    .checked_add(units(part.len())?)
+                    .ok_or_else(overflow)?;
+            }
+        }
+        Ok(())
+    }
+    pub fn release_checked(self, g: &RequestGrant<'a>) -> Result<()> {
+        if !self.envelope.same_ledger(g) {
+            let mut bytes = self.envelope.into_charged();
+            bytes.retain_unresolved();
+            return Err(denied());
+        }
+        drop(self.file);
+        self.envelope.into_charged().release_checked()
+    }
+}
+
 #[cfg(feature = "relocation-authority-fixture")]
 #[cfg_attr(
     all(test, feature = "d1c-process-crash-verify"),
@@ -6899,6 +7091,95 @@ mod tests {
 
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
+    fn actual_authority_historical_witness_survives_successors_not_rewritten_chain() {
+        for tamper in [false, true] {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let foreign_ledger = ResourceLedger::new(bound);
+            let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"initial",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            let mut guard = journal.acquire(1, b"initial", &mut g).unwrap();
+            guard
+                .compare_append(1, b"initial", 2, b"first", &mut g)
+                .unwrap();
+            let witness = guard.retain_witness(&mut g).unwrap();
+            assert!(journal
+                .resolve_historical(&witness, 2, b"first", &mut g)
+                .is_err());
+            guard
+                .compare_append(2, b"first", 3, b"later", &mut g)
+                .unwrap();
+            guard.release_checked(&mut g).unwrap();
+            assert!(journal.resolve(2, b"first", &mut g).is_err());
+            assert!(journal
+                .resolve_historical(&witness, 2, b"other", &mut g)
+                .is_err());
+            assert!(journal
+                .resolve_historical(&witness, 3, b"first", &mut g)
+                .is_err());
+            assert!(journal
+                .resolve_historical(&witness, 2, b"first", &mut foreign)
+                .is_err());
+            journal
+                .resolve_historical(&witness, 2, b"first", &mut g)
+                .unwrap();
+            if tamper {
+                // Coordinated replacement repairs the next record's predecessor
+                // identity. An ordinary complete-chain scan sees a valid local
+                // chain, but retained independent original identity still refuses.
+                let first = authority.0.join("authority-00000000000000000002");
+                let later = authority.0.join("authority-00000000000000000003");
+                let exact = fs::read(&first).unwrap();
+                fs::remove_file(&first).unwrap();
+                fs::write(&first, exact).unwrap();
+                fs::set_permissions(&first, fs::Permissions::from_mode(0o400)).unwrap();
+                let id = FileId::from(&fs::metadata(&first).unwrap());
+                assert_ne!(id, witness.id);
+                let old_later = fs::read(&later).unwrap();
+                let mut rewritten = old_later.clone();
+                rewritten[32..40].copy_from_slice(&id.dev.to_le_bytes());
+                rewritten[40..48].copy_from_slice(&id.ino.to_le_bytes());
+                fs::set_permissions(&later, fs::Permissions::from_mode(0o600)).unwrap();
+                fs::write(&later, rewritten).unwrap();
+                fs::set_permissions(&later, fs::Permissions::from_mode(0o400)).unwrap();
+                journal
+                    .acquire(3, b"later", &mut g)
+                    .unwrap()
+                    .release_checked(&mut g)
+                    .unwrap();
+                assert!(journal
+                    .resolve_historical(&witness, 2, b"first", &mut g)
+                    .is_err());
+                assert!(witness.failed.load(Ordering::Acquire));
+            }
+            witness.release_checked(&g).unwrap();
+            journal.release_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
     fn actual_authority_journal_refuses_alias_foreign_torn_record_and_replacement() {
         for mode in 0..8 {
             let src = TestPath::new();
@@ -7116,6 +7397,18 @@ mod tests {
             assert!(journal.acquire(1, b"initial", &mut g).is_err());
             std::process::exit(79);
         }
+        if cut == 6 {
+            let mut guard = journal.acquire(2, b"next", &mut g).unwrap();
+            guard
+                .compare_append(2, b"next", 3, b"later", &mut g)
+                .unwrap();
+            // Actual lost reply after complete verified successor.
+            std::process::exit(78);
+        }
+        if cut == 7 {
+            assert!(journal.acquire(2, b"next", &mut g).is_err());
+            std::process::exit(79);
+        }
         let mut guard = journal.acquire(1, b"initial", &mut g).unwrap();
         guard
             .compare_append_inner(1, b"initial", 2, b"next", &mut g, Some(cut))
@@ -7202,8 +7495,23 @@ mod tests {
                 assert!(journal.resolve(2, b"wrong", &mut g).is_err());
                 let guard = journal.resolve(2, b"next", &mut g).unwrap();
                 assert_eq!(guard.bytes(), b"next");
+                let witness = guard.retain_witness(&mut g).unwrap();
+                assert_eq!(child(7), Some(79));
                 guard.release_checked(&mut g).unwrap();
                 assert!(journal.acquire(1, b"initial", &mut g).is_err());
+                assert_eq!(child(6), Some(78));
+                // Original parent retains the earlier witnessed operation while
+                // an independent process completes a later original successor.
+                assert!(journal.resolve(2, b"next", &mut g).is_err());
+                journal
+                    .resolve_historical(&witness, 2, b"next", &mut g)
+                    .unwrap();
+                assert!(journal
+                    .resolve_historical(&witness, 2, b"wrong", &mut g)
+                    .is_err());
+                let current = journal.resolve(3, b"later", &mut g).unwrap();
+                current.release_checked(&mut g).unwrap();
+                witness.release_checked(&g).unwrap();
             }
             journal.release_checked(&mut g).unwrap();
             g.release_checked().unwrap();

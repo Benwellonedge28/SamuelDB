@@ -344,6 +344,89 @@ impl<'a> RecoveredStateCandidate<'a> {
         }
         Ok(Self(state))
     }
+    /// Reconstruct a private, fresh-store create-only boundary from an exact
+    /// independently retained active prefix and the original planned create
+    /// operation bindings. This is an inert recovery candidate, not a new
+    /// writer, receipt, admission permit, or authorization to reuse a gate.
+    pub fn from_private_import_prefix(
+        scan: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_context: samueldb_wal::WalContext,
+        expected_digest: [u8; 32],
+        planned: &[crate::ReplayBinding<'_>],
+        grant: &mut samueldb_resource::RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<Self> {
+        use core::sync::atomic::Ordering;
+        let count = u64::try_from(planned.len()).map_err(|_| crate::replay_exhausted())?;
+        let expected_end = u128::from(count)
+            .checked_add(1)
+            .ok_or_else(crate::replay_exhausted)?;
+        if cancel.load(Ordering::Acquire) {
+            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+        }
+        if count == 0
+            || expected_context.previous_commit != 0
+            || expected_context.preceding_sealed_digest != [0; 32]
+            || scan.context() != expected_context
+            || !scan.same_ledger(grant)
+            || !scan.complete()
+            || scan.sealed()
+            || scan.has_open_batch()
+            || scan.observed_digest() != expected_digest
+            || scan.last_commit() != count
+        {
+            return Err(crate::replay_denied());
+        }
+        let mut replay =
+            crate::ReplayState::from_seed(expected_context.store, 0, 0, 1, None, count, grant)?;
+        let checked = (|| {
+            replay.finish_seed()?;
+            for index in 0..scan.records().len() {
+                grant.consume_work(1)?;
+                replay.observe_scanned_create_record(scan, index, grant, cancel)?;
+            }
+            if !replay.complete_candidate()
+                || replay.frontier() != count
+                || replay.catalog_epoch() != count
+                || replay.high_water() != expected_end
+                || replay.entries().len() != planned.len()
+            {
+                return Err(crate::replay_denied());
+            }
+            for (index, (entry, expected)) in replay.entries().iter().zip(planned).enumerate() {
+                if cancel.load(Ordering::Acquire) {
+                    return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+                }
+                let actual = entry.binding();
+                let work =
+                    u64::try_from(expected.key.key.len()).map_err(|_| crate::replay_exhausted())?;
+                grant.consume_work(work.checked_add(1).ok_or_else(crate::replay_exhausted)?)?;
+                let position = u64::try_from(index)
+                    .map_err(|_| crate::replay_exhausted())?
+                    .checked_add(1)
+                    .ok_or_else(crate::replay_exhausted)?;
+                if actual.key != expected.key
+                    || actual.tx != expected.tx
+                    || actual.object != expected.object
+                    || actual.digest != expected.digest
+                    || !matches!(entry.terminal(), Some(crate::TerminalCandidate::Committed { position: p, .. }) if p == position)
+                {
+                    return Err(crate::replay_denied());
+                }
+            }
+            if cancel.load(Ordering::Acquire) {
+                return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+            }
+            Ok(())
+        })();
+        match checked {
+            Ok(()) => Self::from_replay(replay),
+            Err(e) => {
+                replay.release_checked()?;
+                Err(e)
+            }
+        }
+    }
     pub const fn replay(&self) -> &crate::retry::ReplayState<'a> {
         &self.0
     }

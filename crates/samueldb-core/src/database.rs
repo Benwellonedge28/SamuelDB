@@ -2766,7 +2766,50 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         )
     }
     pub fn close(&self) -> Result<DrainObservation> {
+        self.close_internal(
+            #[cfg(feature = "relocation-authority-fixture")]
+            None,
+        )
+    }
+
+    /// Selected local old-source retirement only. This permanently excludes
+    /// this StoreID within the original Registry root; it neither proves the
+    /// supplied inert physical cut nor grants target or external authority.
+    #[cfg(feature = "relocation-authority-fixture")]
+    pub fn close_for_relocation_fixture(
+        &self,
+        original: &DurableIdentity<'_, 'a>,
+        transition: &samueldb_registry::relocation::RelocationTransition,
+    ) -> Result<DrainObservation> {
+        use samueldb_registry::relocation::RelocationPhase;
+        let (RelocationPhase::FrozenSource(plan), RelocationPhase::NoWriter(next)) =
+            (transition.expected().phase(), transition.next().phase())
+        else {
+            return Err(denied());
+        };
+        if !self.identity.same_instance(original)
+            || plan != next
+            || plan.store.0 != self.identity.store_id().bytes()
+            || plan.source.provider != self.identity.provider()
+            || self.gate.state() == LifecycleState::Closed
+        {
+            return Err(denied());
+        }
+        self.with_port(|port| port.preflight_local_source(transition))?;
+        self.close_internal(Some(transition))
+    }
+
+    fn close_internal(
+        &self,
+        #[cfg(feature = "relocation-authority-fixture")] relocation: Option<
+            &samueldb_registry::relocation::RelocationTransition,
+        >,
+    ) -> Result<DrainObservation> {
         if self.gate.state() == LifecycleState::Closed {
+            #[cfg(feature = "relocation-authority-fixture")]
+            if relocation.is_some() {
+                return Err(denied());
+            }
             return Ok(DrainObservation::Closed);
         }
         if !self.gate.begin_close()? {
@@ -2777,10 +2820,23 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
             scope: self.context.scope,
         };
         let result = (|| {
+            #[cfg(feature = "relocation-authority-fixture")]
+            let frozen = self.with_port(|port| {
+                if let Some(transition) = relocation {
+                    port.freeze_local_source(transition)?;
+                }
+                port.local_source_frozen()
+            })?;
             let adapter = self.adapter_cleanup()?;
             if !self.gate.notified()? {
                 adapter.close_admission(&permit, &self.instance)?;
                 self.gate.set_notified()?;
+            }
+            #[cfg(feature = "relocation-authority-fixture")]
+            if frozen && self.gate.has_any_children()? {
+                // Physical retirement alone cannot resolve original unknown
+                // effects in this selected transfer; retain every obligation.
+                return Ok(false);
             }
             if self.gate.active_children()? {
                 return Ok(false);
@@ -3315,6 +3371,186 @@ mod durable_tests {
         ));
         assert!(next.read((), grant(&ledger)).is_err());
         assert_eq!(next.close().unwrap(), DrainObservation::Closed);
+    }
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn selected_old_source_retirement_keeps_counted_local_exclusion() {
+        use samueldb_registry::relocation::*;
+        for unknown in [false, true] {
+            let ledger = ResourceLedger::new(budget(1_000_000));
+            let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+            let mut authority = registry.bootstrap().unwrap();
+            let owner = Owner {
+                initialized: Cell::new(0),
+                ready: Cell::new(true),
+                drain: Cell::new(false),
+                reserve_unresolved: Cell::new(unknown),
+                resolves: Cell::new(0),
+                session_fault: Cell::new(0),
+                commits: Cell::new(0),
+                writer_active: Cell::new(true),
+            };
+            let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+            let local = LocalScope::from_reviewed_label([1; 16]);
+            let record = ReviewedD1cStaticRecord::new(
+                &owner,
+                d,
+                local,
+                D1cConformanceEvidence {
+                    provider_qualification: [4; 32],
+                    exact_identity: true,
+                    fenced_writer: true,
+                    recovery: true,
+                    durable_barrier: true,
+                    exact_cleanup: true,
+                },
+            );
+            let approved = authority
+                .prepare_d1c_static(&owner, d, local, record)
+                .unwrap();
+            let binding = authority.bind_approved_static(approved, 0).unwrap();
+            let store = StoreId::new([8; 16]).unwrap();
+            let scope = DurableScope::new([1; 16], [2; 16], 1).unwrap();
+            let request = DurableOpenRequest {
+                descriptor: d,
+                expected_store: store,
+                scope,
+                local_scope: local,
+                version: DurableVersion::mode3(),
+                ceiling: budget(10000),
+                child_capacity: 2,
+            };
+            let open = || {
+                let mut g = grant(&ledger);
+                let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g)
+                    .unwrap();
+                let p = binding
+                    .acquire(
+                        ctx.view(),
+                        ctx.offer(),
+                        Role::LocalDurableEnginePort,
+                        local,
+                        grant(&ledger),
+                    )
+                    .unwrap();
+                open_durable(ctx, p, g)
+            };
+            let mut db = open().unwrap();
+            let source = Endpoint {
+                root: Root([10; 32]),
+                writer: Writer([2; 16]),
+                provider: [4; 32],
+            };
+            let target = Endpoint {
+                root: Root([11; 32]),
+                writer: Writer([3; 16]),
+                provider: [4; 32],
+            };
+            let make = |store: Store, operation: Operation| {
+                let mut g = grant(&ledger);
+                let cut = Cut {
+                    manifest_generation: 11,
+                    manifest_digest: [7; 32],
+                    frontier: 4,
+                    catalog_epoch: 3,
+                    policy_epoch: 1,
+                    logical_state: [8; 32],
+                    outcomes: [9; 32],
+                    allocation_high_water: 63,
+                    coverage_writer: source.writer,
+                    coverage_object: 10,
+                    coverage_ordinal: 19,
+                    sealed_tail: [10; 32],
+                };
+                let plan = RelocationPlan {
+                    store,
+                    operation,
+                    request_digest: [12; 32],
+                    source,
+                    target,
+                    cut,
+                };
+                let initial = RelocationRecord::source_assigned(store, 21, source).unwrap();
+                let basis = Basis {
+                    store,
+                    operation,
+                    request_digest: plan.request_digest,
+                    predecessor_generation: 21,
+                };
+                let freeze = RelocationTransition::prepare(
+                    initial,
+                    RelocationStep::Freeze {
+                        plan,
+                        frozen: FrozenAdmission { basis, source },
+                        drain: ResolvedDrain {
+                            basis,
+                            source,
+                            exact_outcomes: cut.outcomes,
+                        },
+                        recapture: Recapture { basis, source, cut },
+                    },
+                    &mut g,
+                )
+                .unwrap();
+                let exclude = RelocationTransition::prepare(
+                    *freeze.next(),
+                    RelocationStep::Exclude(Exclusion {
+                        basis: Basis {
+                            predecessor_generation: 22,
+                            ..basis
+                        },
+                        excluded: source,
+                        frozen_cut: cut,
+                    }),
+                    &mut g,
+                )
+                .unwrap();
+                g.release_checked().unwrap();
+                exclude
+            };
+            let exact = make(Store([8; 16]), Operation([11; 16]));
+            let wrong_store = make(Store([7; 16]), Operation([11; 16]));
+            let wrong_op = make(Store([8; 16]), Operation([12; 16]));
+            assert!(db
+                .close_for_relocation_fixture(db.identity(), &wrong_store)
+                .is_err());
+            assert_eq!(db.lifecycle(), LifecycleState::Ready);
+            if unknown {
+                let operation =
+                    OriginalOperation::new(store, scope, 1, "d1c.create", b"exact", [3; 32])
+                        .unwrap();
+                assert!(matches!(
+                    db.reserve((), operation, grant(&ledger)).unwrap(),
+                    DurableDisposition::Unresolved
+                ));
+            }
+            assert_eq!(
+                db.close_for_relocation_fixture(db.identity(), &exact)
+                    .unwrap(),
+                DrainObservation::DrainIncomplete
+            );
+            assert!(db
+                .close_for_relocation_fixture(db.identity(), &wrong_op)
+                .is_err());
+            assert!(db.read((), grant(&ledger)).is_err());
+            assert!(open().is_err());
+            assert_eq!(owner.initialized.get(), 1);
+            owner.drain.set(true);
+            // Ordinary cleanup cannot bypass the already selected exclusion.
+            let terminal = db.close().unwrap();
+            assert_eq!(
+                terminal,
+                if unknown {
+                    DrainObservation::DrainIncomplete
+                } else {
+                    DrainObservation::Closed
+                }
+            );
+            assert_eq!(authority.usage().unwrap().adopted, u64::from(unknown));
+            assert_eq!(owner.writer_active.get(), unknown);
+            assert!(open().is_err());
+            assert_eq!(owner.initialized.get(), 1);
+        }
     }
     // Actual Core owner and adopted Registry lease; the adapter is the
     // existing synthetic D1C owner, not a qualified historical provider.

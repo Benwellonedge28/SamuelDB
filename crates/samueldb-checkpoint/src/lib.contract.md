@@ -288,3 +288,7 @@ TEST-A901820808E33B9666AB-R240-01 (NotRun documentary obligation): Actual indepe
 ## Rev251 — detached selected archive entry export
 
 Existing d1c-id1 coordinator export `verify_selected_archive_readonly` admits the independently supplied complete archived selected manifest, outcome and physical history to the existing read-only mixed semantic validation. It is distinct from prepared checkpoint or live materialized proof and creates neither a root nor a writer. No new crate edge, feature or stable public archive activation; Backup independently verifies exact archive identity and expected cut/digest, and concrete provider custody stays outside this owner.
+
+## Rev253 — Feature-gated active prefix comparison export
+
+Expose only the existing validation owner's inert complete genesis-prefix verification under archive-typed-fixture. No additional dependency or default feature. This export is not a checkpoint or target authorization, and does not authorize row release, write admission, or publication. Validation and resource requirements are inherited from validation.contract.md.

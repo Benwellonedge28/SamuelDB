@@ -1792,3 +1792,29 @@ pub fn verify_sealed_genesis_fixture<'b, 'a>(
     }
     Ok(SealedGenesisFixtureHistory { semantic })
 }
+
+/// Inert selected complete genesis active WAL prefix only. No checkpoint,
+/// provider, recovery installation or durable publication authority.
+#[cfg(feature = "archive-typed-fixture")]
+pub fn verify_genesis_active_fixture<'b, 'a>(
+    scan: &SegmentScan<'b, 'a>,
+    expected: samueldb_wal::WalContext,
+    digest: [u8; 32],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<SelectedMixedHistory<'b, 'a>> {
+    step(g, c, 1)?;
+    if !scan.same_ledger(g)
+        || expected.store == [0; 16]
+        || expected.previous_commit != 0
+        || expected.preceding_sealed_digest != [0; 32]
+        || scan.context() != expected
+        || scan.observed_digest() != digest
+        || !scan.complete()
+        || scan.sealed()
+        || scan.has_open_batch()
+    {
+        return Err(invalid());
+    }
+    selected_mixed_history(expected.store, core::iter::once(scan), g, c)
+}

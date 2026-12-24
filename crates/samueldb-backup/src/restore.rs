@@ -2387,3 +2387,219 @@ impl<'q, 'v, 'b, 'r, 'p, 'a> DetachedB1HistorySourceLease<'q, 'v, 'b, 'r, 'p, 'a
         self.slot.invalidate()
     }
 }
+
+/// Independent expected target operation identity and committed position,
+/// supplied by the target owner, not copied from the source receipt ledger.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct CopyTargetOperation<'e> {
+    pub tx: [u8; 16],
+    pub key: samueldb_wal::OperationKey<'e>,
+    pub window: u64,
+    pub digest: [u8; 32],
+    pub origin: samueldb_checkpoint::WalCoordinate,
+    pub terminal: samueldb_checkpoint::WalCoordinate,
+    pub object: Option<[u8; 16]>,
+    pub position: u64,
+}
+#[cfg(feature = "archive-typed-fixture")]
+pub struct CopyTargetRow<'e> {
+    pub key: &'e [u8],
+    pub value: &'e [u8],
+    pub target_version: u64,
+}
+/// Explicit mapping in original selected-source order. Exact target
+/// descriptors and mapped row bytes come from independently checked
+/// Catalog/Encoding expectations; Backup does not derive mapping semantics.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct CopyTargetObject<'e> {
+    pub source_object: [u8; 16],
+    pub target_object: [u8; 16],
+    pub created_at: u64,
+    pub epoch: u64,
+    pub descriptor: &'e [u8],
+    pub rows: &'e [CopyTargetRow<'e>],
+}
+/// The two private comparison states are deliberately distinct; an empty
+/// target row inventory does not prove a complete import.
+#[cfg(feature = "archive-typed-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CopyTargetStage {
+    CatalogOnly,
+    LiveRowsCompared,
+}
+#[cfg(feature = "archive-typed-fixture")]
+#[derive(Clone, Copy)]
+pub struct CopyTargetExpectation<'e> {
+    pub context: samueldb_wal::WalContext,
+    pub digest: [u8; 32],
+    pub high_water: u128,
+    pub frontier: u64,
+    pub epoch: u64,
+    pub coverage: Option<samueldb_checkpoint::WalCoordinate>,
+    pub stage: CopyTargetStage,
+    pub objects: &'e [CopyTargetObject<'e>],
+    pub operations: &'e [CopyTargetOperation<'e>],
+}
+/// No write/disclosure capability; only the matched independent scoped
+/// observation. Host retains original physical source and target identities.
+#[cfg(feature = "archive-typed-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CopyTargetComparison {
+    stage: CopyTargetStage,
+    frontier: u64,
+    objects: u64,
+    rows: u64,
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl CopyTargetComparison {
+    pub fn stage(&self) -> CopyTargetStage {
+        self.stage
+    }
+    pub fn frontier(&self) -> u64 {
+        self.frontier
+    }
+    pub fn object_count(&self) -> u64 {
+        self.objects
+    }
+    pub fn row_count(&self) -> u64 {
+        self.rows
+    }
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
+    /// Compare complete target history from a fresh independent active
+    /// genesis prefix. All objects, rows and terminal operations must match.
+    /// This never promotes a target or resolves an unknown write.
+    pub fn compare_private_copy_target(
+        &self,
+        actual: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected: &CopyTargetExpectation<'_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyTargetComparison> {
+        if !self.lineage.matches_grant(g)
+            || expected.context.store == self.source_cut().store
+            || expected.objects.len() != self.objects.len()
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        let history = samueldb_checkpoint::verify_genesis_active_fixture(
+            actual,
+            expected.context,
+            expected.digest,
+            g,
+            c,
+        )?;
+        let result = self.compare_target_history(&history, expected, g, c);
+        history.release_checked()?;
+        let matched = result?;
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(matched)
+    }
+
+    fn compare_target_history(
+        &self,
+        history: &samueldb_checkpoint::SelectedMixedHistory<'_, 'a>,
+        e: &CopyTargetExpectation<'_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyTargetComparison> {
+        use samueldb_checkpoint::MixedOutcome;
+        if history.high_water() != e.high_water
+            || history.frontier() != e.frontier
+            || history.catalog_epoch() != e.epoch
+            || history.physical() != e.coverage
+            || history.operations().len() != e.operations.len()
+            || u128::from(e.epoch).checked_add(1) != Some(e.high_water)
+            || n(e.objects.len())? != e.epoch
+        {
+            return Err(invalid());
+        }
+        for (op, want) in history.operations().iter().zip(e.operations) {
+            step(g, c, 1)?;
+            let key = op.original_key();
+            if op.tx() != want.tx
+                || op.window() != want.window
+                || op.original_digest() != want.digest
+                || op.origin() != want.origin
+                || op.terminal() != Some(want.terminal)
+                || op.object() != want.object
+                || key.tenant != want.key.tenant
+                || key.client != want.key.client
+            {
+                return Err(invalid());
+            }
+            compare_import_bytes(key.kind.as_bytes(), want.key.kind.as_bytes(), g, c)?;
+            compare_import_bytes(key.key, want.key.key, g, c)?;
+            match op.outcome() {
+                MixedOutcome::Created { position, .. }
+                    if want.object.is_some() && position == want.position => {}
+                MixedOutcome::Written { position }
+                    if want.object.is_none()
+                        && position == want.position
+                        && e.stage == CopyTargetStage::LiveRowsCompared => {}
+                _ => return Err(invalid()),
+            }
+        }
+        let mut rows = 0u64;
+        for (index, (source, target)) in self.objects.iter().zip(e.objects).enumerate() {
+            step(g, c, 1)?;
+            if source.source_object != target.source_object
+                || (match e.stage {
+                    CopyTargetStage::CatalogOnly => !target.rows.is_empty(),
+                    CopyTargetStage::LiveRowsCompared => source.rows.len() != target.rows.len(),
+                })
+            {
+                return Err(invalid());
+            }
+            for prior in &e.objects[..index] {
+                step(g, c, 1)?;
+                if prior.target_object == target.target_object {
+                    return Err(invalid());
+                }
+            }
+            let inventory = history
+                .live_inventory_at(target.target_object, e.frontier, g, c)?
+                .ok_or_else(invalid)?;
+            let check = (|| {
+                let desc = inventory.descriptor();
+                if desc.created_at != target.created_at
+                    || desc.epoch != target.epoch
+                    || desc.object != target.target_object
+                    || inventory.members().len() != target.rows.len()
+                {
+                    return Err(invalid());
+                }
+                compare_import_bytes(desc.bytes, target.descriptor, g, c)?;
+                for (row, want) in inventory.members().iter().zip(target.rows) {
+                    step(g, c, 1)?;
+                    if row.position != want.target_version || row.object != target.target_object {
+                        return Err(invalid());
+                    }
+                    compare_import_bytes(row.key, want.key, g, c)?;
+                    compare_import_bytes(row.value.ok_or_else(invalid)?, want.value, g, c)?;
+                }
+                Ok(())
+            })();
+            inventory.release_checked()?;
+            check?;
+            rows = rows
+                .checked_add(n(target.rows.len())?)
+                .ok_or_else(shortage)?;
+        }
+        // Reject unselected earlier writes, overwritten duplicates and
+        // tombstones: every effect is one of the final live members.
+        if n(history.rows().len())? != rows {
+            return Err(invalid());
+        }
+        step(g, c, 0)?;
+        Ok(CopyTargetComparison {
+            stage: e.stage,
+            frontier: e.frontier,
+            objects: e.epoch,
+            rows,
+        })
+    }
+}

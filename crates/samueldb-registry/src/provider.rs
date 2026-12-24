@@ -73,6 +73,28 @@ impl<'h, 'a, P> QualifiedPort<'h, 'a, P> {
     ) -> Result<()> {
         self.root.claim_durable_store(self, view, store, grant)
     }
+    /// Read-only comparison before Core takes close admission; the mutation
+    /// path independently repeats this same comparison under its gate.
+    #[cfg(feature = "relocation-fixture")]
+    pub fn preflight_local_source(
+        &self,
+        transition: &crate::relocation::RelocationTransition,
+    ) -> Result<()> {
+        self.root.preflight_local_source(self, transition)
+    }
+    /// Irreversibly block this exact local source claim. The typed structural
+    /// transition is not a physical fence or a persisted authority record.
+    #[cfg(feature = "relocation-fixture")]
+    pub fn freeze_local_source(
+        &self,
+        transition: &crate::relocation::RelocationTransition,
+    ) -> Result<()> {
+        self.root.freeze_local_source(self, transition)
+    }
+    #[cfg(feature = "relocation-fixture")]
+    pub fn local_source_frozen(&self) -> Result<bool> {
+        self.root.local_source_frozen(self)
+    }
     pub fn adopt_pending(&mut self, view: &RegistryView<'_, 'a>) -> Result<()> {
         self.root.adopt_pending(self, view)
     }

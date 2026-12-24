@@ -200,3 +200,6 @@ fn output_allowed(n: u64, grant: &RequestGrant<'_>) -> Result<()> {
 
 #[cfg(feature = "archive-typed-fixture")]
 pub use validation::{verify_sealed_genesis_fixture, SealedGenesisFixtureHistory};
+
+#[cfg(feature = "archive-typed-fixture")]
+pub use validation::verify_genesis_active_fixture;

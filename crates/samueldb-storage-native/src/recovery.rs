@@ -1329,6 +1329,63 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         )?;
         self.recheck(g)
     }
+    /// Independently check the physical portion of a frozen local source
+    /// cut against its actual retained owner and exact current journal.
+    /// This is not exclusion, semantic recovery, a drain or a live seal.
+    #[cfg(feature = "relocation-authority-fixture")]
+    pub fn verify_relocation_closed_source_fixture(
+        &self,
+        authority: &samueldb_platform::LocalAuthorityGuard<'_, '_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        use samueldb_storage_api::{RelocationPhase, RelocationRecord};
+        authority.recheck_effect_root(&self.platform, g)?;
+        self.recheck(g)?;
+        let record = RelocationRecord::decode(authority.bytes(), g)?;
+        let plan = match record.phase() {
+            RelocationPhase::FrozenSource(plan)
+            | RelocationPhase::NoWriter(plan)
+            | RelocationPhase::TargetPrepared(plan, _) => plan,
+            _ => return Err(crate::refused()),
+        };
+        let cut = plan.cut;
+        let old = crate::verify_manifest(self.selected, self.manifest_bytes(), g)?;
+        let PhysicalScan::Complete { frames, .. } = self.active_scan else {
+            return Err(crate::indeterminate());
+        };
+        if record.generation() != authority.generation()
+            || record.store().0 != self.media.store
+            || !authority.matches_source(self.platform.root_witness())
+            || plan.source.root.0 != self.platform.relocation_root_identity()
+            || plan.target.root.0 != authority.target_identity()
+            || plan.source.provider != self.media.provider
+            || plan.source.writer.0 != self.active_pair.writer
+            || cut.manifest_generation != self.selected.generation
+            || cut.manifest_digest != self.selected.digest
+            || cut.frontier < old.checkpoint_position()
+            || cut.catalog_epoch != old.catalog_epoch()
+            || cut.policy_epoch != old.policy_epoch()
+            || cut.coverage_writer.0 != self.active_pair.writer
+            || cut.coverage_object != self.active_pair.object
+            || cut.coverage_ordinal.checked_add(1) != Some(frames)
+            || crate::checksum::digest(
+                samueldb_encoding::DigestPurpose::WalObject,
+                self.active_bytes(),
+                g,
+            )? != cut.sealed_tail
+        {
+            return Err(crate::refused());
+        }
+        check_seal_shape(
+            self.active_bytes(),
+            frames,
+            cut.frontier,
+            old.active_previous(),
+            g,
+        )?;
+        self.recheck(g)?;
+        authority.recheck_effect_root(&self.platform, g)
+    }
     /// Create exactly one fixed private fixture archive member under the
     /// retained original cooperative fence, never adopting an existing
     /// path. Actual bytes and read handle become part of this inspection.
@@ -2008,7 +2065,107 @@ impl samueldb_storage_api::ReopenedMaterialization for ReopenInspection<'_, '_, 
     }
 }
 
-impl StagedRotation<'_, '_, '_> {
+impl<'a> StagedRotation<'_, '_, 'a> {
+    /// A physical target-preparation check, not authority to publish CURRENT.
+    /// Both original source and copied target base remain independently
+    /// retained under cooperative local fences, with no writer admitted.
+    #[cfg(feature = "relocation-authority-fixture")]
+    pub fn verify_relocation_prepared_fixture(
+        &self,
+        source: &ReopenInspection<'_, '_, 'a>,
+        authority: &samueldb_platform::LocalAuthorityGuard<'_, '_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        use samueldb_storage_api::{RelocationPhase, RelocationRecord};
+        source.verify_relocation_closed_source_fixture(authority, g)?;
+        authority.recheck_effect_root(&self.original.platform, g)?;
+        self.original.recheck(g)?;
+        let record = RelocationRecord::decode(authority.bytes(), g)?;
+        let RelocationPhase::TargetPrepared(plan, layout) = record.phase() else {
+            return Err(crate::refused());
+        };
+        if !authority.matches_target(self.original.platform.root_witness())
+            || plan.target.root.0 != self.original.platform.relocation_root_identity()
+            || record.store().0 != self.original.media.store
+            || plan.target.provider != self.original.media.provider
+            || source.selected != self.original.selected
+            || source.meta != self.original.meta
+            || source.required_count() != self.original.required_count()
+            || layout.successor_generation != self.descriptor.generation
+            || layout.successor_digest != self.descriptor.digest
+            || layout.active_ordinal != 0
+        {
+            return Err(crate::refused());
+        }
+        // Compare full retained physical base, not only claimed digest/cut.
+        let mut equal = |left: &[u8], right: &[u8]| -> Result<()> {
+            g.consume_work(u64::try_from(left.len()).map_err(|_| crate::overflow())?)?;
+            if left != right {
+                return Err(crate::refused());
+            }
+            Ok(())
+        };
+        equal(source.manifest_bytes(), self.original.manifest_bytes())?;
+        equal(source.active_bytes(), self.original.active_bytes())?;
+        equal(
+            source.meta_member.bytes(),
+            self.original.meta_member.bytes(),
+        )?;
+        for (left, right) in source
+            .slots
+            .iter()
+            .zip(&self.original.slots)
+            .chain(core::iter::once((
+                &source.older_manifest,
+                &self.original.older_manifest,
+            )))
+        {
+            match (left, right) {
+                (Some(l), Some(r)) => equal(l.bytes(), r.bytes())?,
+                (None, None) => {}
+                _ => return Err(crate::refused()),
+            }
+        }
+        for (left, right) in source
+            .required
+            .as_slice()
+            .iter()
+            .zip(self.original.required.as_slice())
+        {
+            equal(left.bytes(), right.bytes())?;
+        }
+        let candidate = crate::verify_manifest(self.descriptor, self.new_manifest.bytes(), g)?;
+        let active = candidate.active();
+        if candidate.parent_digest() != layout.parent_digest
+            || candidate.active_previous() != layout.active_predecessor
+            || active.writer != layout.active_writer.0
+            || active.object != layout.active_object
+            || self.new_active.bytes().len() != 64
+        {
+            return Err(crate::refused());
+        }
+        let header = samueldb_encoding::verify_f1_header(
+            FileKind::Wal,
+            self.new_active.bytes(),
+            g,
+            &AtomicBool::new(false),
+        )?;
+        if header.writer != active.writer || header.object != active.object {
+            return Err(crate::refused());
+        }
+        self.original
+            .platform
+            .recheck_existing(&self.new_manifest, g)?;
+        self.original
+            .platform
+            .recheck_existing(&self.new_active, g)?;
+        for member in self.inventory.as_slice() {
+            self.original.platform.recheck_existing(member, g)?;
+        }
+        self.original.recheck(g)?;
+        source.verify_relocation_closed_source_fixture(authority, g)?;
+        authority.recheck_effect_root(&self.original.platform, g)
+    }
     pub const fn candidate(&self) -> crate::CurrentDescriptor {
         self.descriptor
     }
@@ -4025,5 +4182,226 @@ mod reopen_tests {
         assert_eq!(inspected.selected(), descriptor);
         inspected.release_checked().unwrap();
         g.release_checked().unwrap();
+    }
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn actual_relocation_sealed_source_and_staged_target_match_physical_cut_without_publication() {
+        use samueldb_platform::LocalAuthorityJournal;
+        let p = Temp::new();
+        let t = Temp::new();
+        let j = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut owner = ledger.admit(Estimate::known(q())).unwrap();
+        let (old, old_manifest) = genesis(pair(3, 1), &mut owner);
+        let (base, base_manifest, active, outcome, outcome_bytes) =
+            rotation_candidate(old, &mut owner);
+        let cancel = AtomicBool::new(false);
+        let mut sealed = f1(
+            FileKind::Wal,
+            active,
+            0x0016,
+            b"physical-only reservation",
+            &mut owner,
+        );
+        let prefix =
+            crate::checksum::digest(DigestPurpose::WalPrefix, &sealed, &mut owner).unwrap();
+        let mut end = [0_u8; 80];
+        end[48..].copy_from_slice(&prefix);
+        let frame = encode_f1_frame(FileKind::Wal, 0x0014, 1, &end, &mut owner, &cancel).unwrap();
+        sealed.extend_from_slice(frame.as_slice());
+        frame.release_checked().unwrap();
+        let sealed_digest =
+            crate::checksum::digest(DigestPurpose::WalObject, &sealed, &mut owner).unwrap();
+        let mut source = FixtureRoot::provision(&p.0, scope(), &mut owner).unwrap();
+        let mut target = FixtureRoot::provision(&t.0, scope(), &mut owner).unwrap();
+        for root in [&mut source, &mut target] {
+            let mut fence = root.acquire(&mut owner).unwrap();
+            for (name, data) in [
+                (
+                    Name::store_meta(),
+                    meta().encode(&mut owner).unwrap().as_slice(),
+                ),
+                (
+                    PhysicalName::manifest(0).name().unwrap(),
+                    old_manifest.as_slice(),
+                ),
+                (
+                    PhysicalName::manifest(1).name().unwrap(),
+                    base_manifest.as_slice(),
+                ),
+                (
+                    PhysicalName::object(outcome).unwrap().name().unwrap(),
+                    outcome_bytes.as_slice(),
+                ),
+                (
+                    PhysicalName::wal(active).unwrap().name().unwrap(),
+                    sealed.as_slice(),
+                ),
+            ] {
+                let created = fence.create_immutable(name, data, &mut owner).unwrap();
+                fence.observe(&created, &mut owner).unwrap();
+            }
+            for (desc, stage) in [(old, "stage-a"), (base, "stage-b")] {
+                let encoded = desc.encode(&mut owner).unwrap();
+                let prepared = fence
+                    .prepare_replace(
+                        Name::immutable(Parent::Root, stage).unwrap(),
+                        desc.slot(),
+                        &encoded,
+                        &mut owner,
+                    )
+                    .unwrap();
+                let installed = fence.execute_replace(prepared, &mut owner).unwrap();
+                fence.observe(&installed, &mut owner).unwrap();
+            }
+            let witness = fence.root_witness();
+            fence.release_read_checked(witness, &mut owner).unwrap();
+        }
+        let next_active = pair(10, 1);
+        let outcome_digest =
+            crate::checksum::digest(DigestPurpose::OutcomeObject, &outcome_bytes, &mut owner)
+                .unwrap();
+        let descriptor_bytes = |pair: FilePair, kind: u16, len: usize, digest: [u8; 32]| {
+            let mut b = Vec::new();
+            b.extend_from_slice(&pair.writer);
+            b.extend_from_slice(&pair.object.to_le_bytes());
+            b.extend_from_slice(&kind.to_le_bytes());
+            b.extend_from_slice(&(len as u64).to_le_bytes());
+            b.extend_from_slice(&digest);
+            b
+        };
+        let outcome_desc = descriptor_bytes(outcome, 4, outcome_bytes.len(), outcome_digest);
+        let sealed_desc = descriptor_bytes(active, 5, sealed.len(), sealed_digest);
+        let mut payload = Vec::new();
+        payload.extend_from_slice(&[1; 16]);
+        payload.extend_from_slice(&2_u64.to_le_bytes());
+        payload.extend_from_slice(&base.digest);
+        payload.extend_from_slice(&[0; 24]);
+        payload.push(1);
+        payload.extend_from_slice(&outcome.writer);
+        payload.extend_from_slice(&outcome.object.to_le_bytes());
+        payload.extend_from_slice(&2_u32.to_le_bytes());
+        payload.extend_from_slice(&outcome_desc);
+        payload.extend_from_slice(&sealed_desc);
+        payload.extend_from_slice(&1_u32.to_le_bytes());
+        payload.extend_from_slice(&sealed_desc);
+        payload.extend_from_slice(&[0; 48]);
+        payload.extend_from_slice(&next_active.writer);
+        payload.extend_from_slice(&next_active.object.to_le_bytes());
+        payload.extend_from_slice(&0_u64.to_le_bytes());
+        payload.extend_from_slice(&sealed_digest);
+        let (candidate, candidate_bytes) = manifest(&payload, 2, pair(6, 4), &mut owner);
+        let src_endpoint = source.authority_endpoint(&mut owner).unwrap();
+        let dst_endpoint = target.authority_endpoint(&mut owner).unwrap();
+        let mut cut = Vec::new();
+        cut.extend_from_slice(&1_u64.to_le_bytes());
+        cut.extend_from_slice(&base.digest);
+        cut.extend_from_slice(&[0; 24]);
+        cut.extend_from_slice(&[11; 32]);
+        cut.extend_from_slice(&[12; 32]);
+        cut.extend_from_slice(&2_u128.to_be_bytes());
+        cut.extend_from_slice(&active.writer);
+        cut.extend_from_slice(&active.object.to_le_bytes());
+        cut.extend_from_slice(&1_u64.to_le_bytes());
+        cut.extend_from_slice(&sealed_digest);
+        let make_record = |tag: u8, generation: u64| {
+            let mut bytes = b"SDBRLR01".to_vec();
+            bytes.push(tag);
+            bytes.extend_from_slice(&[1; 16]);
+            bytes.extend_from_slice(&generation.to_le_bytes());
+            bytes.extend_from_slice(&[1; 16]);
+            bytes.extend_from_slice(&[2; 16]);
+            bytes.extend_from_slice(&[3; 32]);
+            bytes.extend_from_slice(&src_endpoint.root_identity());
+            bytes.extend_from_slice(&active.writer);
+            bytes.extend_from_slice(&media(2).provider);
+            bytes.extend_from_slice(&dst_endpoint.root_identity());
+            bytes.extend_from_slice(&next_active.writer);
+            bytes.extend_from_slice(&media(2).provider);
+            bytes.extend_from_slice(&cut);
+            if tag == 4 {
+                bytes.extend_from_slice(&cut);
+                bytes.extend_from_slice(&2_u64.to_le_bytes());
+                bytes.extend_from_slice(&base.digest);
+                bytes.extend_from_slice(&candidate.digest);
+                bytes.extend_from_slice(&next_active.writer);
+                bytes.extend_from_slice(&next_active.object.to_le_bytes());
+                bytes.extend_from_slice(&sealed_digest);
+                bytes.extend_from_slice(&0_u64.to_le_bytes());
+            }
+            bytes
+        };
+        let frozen = make_record(2, 9);
+        let no_writer = make_record(3, 10);
+        let prepared = make_record(4, 11);
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let journal = LocalAuthorityJournal::provision(
+            &j.0,
+            src_endpoint,
+            dst_endpoint,
+            9,
+            &frozen,
+            lineage,
+            &mut g,
+        )
+        .unwrap();
+        let guard = journal.acquire(9, &frozen, &mut g).unwrap();
+        let original =
+            ReopenInspection::inspect(source.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let copied =
+            ReopenInspection::inspect(target.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        original
+            .verify_relocation_closed_source_fixture(&guard, &mut g)
+            .unwrap();
+        assert!(copied
+            .verify_relocation_closed_source_fixture(&guard, &mut g)
+            .is_err());
+        // Use a fresh guard: refusal of foreign endpoints does not grant authority.
+        guard.release_checked(&mut g).unwrap();
+        let mut guard = journal.acquire(9, &frozen, &mut g).unwrap();
+        guard
+            .compare_append(9, &frozen, 10, &no_writer, &mut g)
+            .unwrap();
+        guard.release_checked(&mut g).unwrap();
+        assert!(journal.acquire(9, &frozen, &mut g).is_err());
+        let mut guard = journal.acquire(10, &no_writer, &mut g).unwrap();
+        original
+            .verify_relocation_closed_source_fixture(&guard, &mut g)
+            .unwrap();
+        let staged = copied
+            .stage_rotation(candidate, &candidate_bytes, &[], &mut g)
+            .unwrap();
+        assert!(staged
+            .verify_relocation_prepared_fixture(&original, &guard, &mut g)
+            .is_err());
+        guard
+            .compare_append(10, &no_writer, 11, &prepared, &mut g)
+            .unwrap();
+        staged
+            .verify_relocation_prepared_fixture(&original, &guard, &mut g)
+            .unwrap();
+        assert!(!staged.successor_published());
+        assert_eq!(
+            std::fs::read(t.0.join("CURRENT.B")).unwrap(),
+            base.encode(&mut g).unwrap()
+        );
+        let path =
+            t.0.join("wal")
+                .join(PhysicalName::wal(next_active).unwrap().text());
+        let mut changed = std::fs::read(&path).unwrap();
+        changed[0] ^= 1;
+        std::fs::write(&path, &changed).unwrap();
+        assert!(staged
+            .verify_relocation_prepared_fixture(&original, &guard, &mut g)
+            .is_err());
+        staged.release_checked().unwrap();
+        original.release_checked().unwrap();
+        guard.release_checked(&mut g).unwrap();
+        journal.release_checked(&mut g).unwrap();
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

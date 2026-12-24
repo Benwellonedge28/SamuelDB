@@ -317,6 +317,10 @@ impl<'a> Gate<'a> {
             c.state != ChildState::Unresolved
         }))
     }
+    #[cfg(feature = "relocation-authority-fixture")]
+    pub(crate) fn has_any_children(&self) -> Result<bool> {
+        Ok(self.lock()?.book.as_slice().iter().any(Option::is_some))
+    }
     pub(crate) fn release_resolved_children(&self) -> Result<()> {
         // Invoked only after actual original adapter retirement confirms drain.
         loop {

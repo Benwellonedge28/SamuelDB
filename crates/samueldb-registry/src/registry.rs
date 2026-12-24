@@ -38,6 +38,8 @@ fn exhausted() -> G1vError {
 enum LeaseState {
     Pending,
     Adopted,
+    #[cfg(feature = "relocation-fixture")]
+    Excluded,
 }
 struct LeaseRecord<'a> {
     id: u64,
@@ -45,6 +47,11 @@ struct LeaseRecord<'a> {
     phase: LeaseState,
     #[cfg(feature = "d1c-id1")]
     store: Option<[u8; 16]>,
+    #[cfg(feature = "relocation-fixture")]
+    exclusion: Option<relocation::RelocationRecord>,
+    #[cfg(feature = "relocation-fixture")]
+    grant: Option<RequestGrant<'a>>,
+    #[cfg(not(feature = "relocation-fixture"))]
     grant: RequestGrant<'a>,
 }
 struct State<'a> {
@@ -239,6 +246,11 @@ impl<'a> Registry<'a> {
                 phase: LeaseState::Pending,
                 #[cfg(feature = "d1c-id1")]
                 store: None,
+                #[cfg(feature = "relocation-fixture")]
+                exclusion: None,
+                #[cfg(feature = "relocation-fixture")]
+                grant: Some(grant),
+                #[cfg(not(feature = "relocation-fixture"))]
                 grant,
             });
             s.next_lease = next;
@@ -402,41 +414,122 @@ impl<'a> Registry<'a> {
         if record.phase == LeaseState::Pending && s.active != Some(token.key) {
             return Err(refusal(ErrorCode::Unavailable));
         }
+        #[cfg(feature = "relocation-fixture")]
+        if record.exclusion.is_some() || record.phase == LeaseState::Excluded {
+            return Err(unavailable());
+        }
         // Adopted generation remains pinned to this exact adapter after retirement.
         Ok(())
+    }
+
+    /// The original adopted local claim is fenced irreversibly in this root.
+    /// This record is inert; physical exclusion and journal authority are separate.
+    #[cfg(feature = "relocation-fixture")]
+    fn validate_local_source<P>(
+        &self,
+        state: &State<'a>,
+        token: &QualifiedPort<'_, 'a, P>,
+        transition: &relocation::RelocationTransition,
+    ) -> Result<relocation::RelocationRecord> {
+        use relocation::RelocationPhase;
+        let expected = *transition.expected();
+        let (RelocationPhase::FrozenSource(plan), RelocationPhase::NoWriter(next)) =
+            (expected.phase(), transition.next().phase())
+        else {
+            return Err(refusal(ErrorCode::Denied));
+        };
+        if plan != next || plan.source.provider != token.descriptor().provider_qualification() {
+            return Err(refusal(ErrorCode::Denied));
+        }
+        let record = self.matching_record(state, token)?;
+        if record.phase != LeaseState::Adopted
+            || record.store != Some(plan.store.0)
+            || record
+                .exclusion
+                .is_some_and(|existing| existing != expected)
+        {
+            return Err(refusal(ErrorCode::Denied));
+        }
+        Ok(expected)
+    }
+
+    #[cfg(feature = "relocation-fixture")]
+    pub(crate) fn preflight_local_source<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+        transition: &relocation::RelocationTransition,
+    ) -> Result<()> {
+        let s = self.lock()?;
+        self.validate_local_source(&s, token, transition)
+            .map(|_| ())
+    }
+
+    #[cfg(feature = "relocation-fixture")]
+    pub(crate) fn freeze_local_source<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+        transition: &relocation::RelocationTransition,
+    ) -> Result<()> {
+        let mut s = self.lock()?;
+        let expected = self.validate_local_source(&s, token, transition)?;
+        s.book.as_mut_slice()[token.slot]
+            .as_mut()
+            .ok_or_else(unavailable)?
+            .exclusion = Some(expected);
+        Ok(())
+    }
+
+    #[cfg(feature = "relocation-fixture")]
+    pub(crate) fn local_source_frozen<P>(&self, token: &QualifiedPort<'_, 'a, P>) -> Result<bool> {
+        let s = self.lock()?;
+        Ok(self.matching_record(&s, token)?.exclusion.is_some())
     }
 
     pub(crate) fn release<P>(
         &self,
         token: &mut QualifiedPort<'_, 'a, P>,
     ) -> Result<ReleasedLease<'a>> {
-        let record = {
+        let grant = {
             let mut s = self.lock()?;
-            let phase = self.matching_record(&s, token)?.phase;
-            let (pending, adopted) = match phase {
+            let record = self.matching_record(&s, token)?;
+            let (pending, adopted) = match record.phase {
                 LeaseState::Pending => {
                     (s.pending.checked_sub(1).ok_or_else(unavailable)?, s.adopted)
                 }
                 LeaseState::Adopted => {
                     (s.pending, s.adopted.checked_sub(1).ok_or_else(unavailable)?)
                 }
+                #[cfg(feature = "relocation-fixture")]
+                LeaseState::Excluded => return Err(unavailable()),
             };
-            let record = s
+            #[cfg(feature = "relocation-fixture")]
+            let excluded = record.exclusion.is_some();
+            let slot = s
                 .book
                 .as_mut_slice()
                 .get_mut(token.slot)
-                .and_then(Option::take)
                 .ok_or_else(unavailable)?;
+            #[cfg(feature = "relocation-fixture")]
+            let grant = {
+                let record = slot.as_mut().ok_or_else(unavailable)?;
+                let grant = record.grant.take().ok_or_else(unavailable)?;
+                if excluded {
+                    record.phase = LeaseState::Excluded;
+                } else {
+                    *slot = None;
+                }
+                grant
+            };
+            #[cfg(not(feature = "relocation-fixture"))]
+            let grant = slot.take().ok_or_else(unavailable)?.grant;
             s.pending = pending;
             s.adopted = adopted;
-            record
+            grant
         };
         token.released = true;
-        // Move exact original ticket outside gate. Only its owner can settle it;
-        // no successful accounting release is inferred from removal of record.
-        Ok(ReleasedLease {
-            grant: record.grant,
-        })
+        // Move exact original ticket outside gate. A selected excluded slot
+        // retains its already charged book capacity but no unsettled grant.
+        Ok(ReleasedLease { grant })
     }
 }
 
@@ -450,6 +543,11 @@ impl Drop for Registry<'_> {
             .get_mut()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         for record in state.book.as_mut_slice().iter_mut().flatten() {
+            #[cfg(feature = "relocation-fixture")]
+            if let Some(grant) = record.grant.as_mut() {
+                grant.retain_unresolved();
+            }
+            #[cfg(not(feature = "relocation-fixture"))]
             record.grant.retain_unresolved();
         }
     }
