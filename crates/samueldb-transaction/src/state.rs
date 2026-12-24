@@ -2815,7 +2815,26 @@ impl<'a> PrivateStageReplayCandidate<'a> {
                 else {
                     return Err(crate::replay_corrupt());
                 };
-                if m.tx != b.tx || m.object != b.object {
+                // A create mutation writes the reserved Catalog object; the
+                // allocated object is its canonical key, not its target.
+                // Reuse the complete owner range verifier, including exact
+                // descriptor-derived create request digest and allocated key.
+                let prior = position.checked_sub(1).ok_or_else(crate::replay_corrupt)?;
+                let checked = crate::commit::check_create_range(
+                    b,
+                    prior,
+                    prior,
+                    current,
+                    commit.first,
+                    idx,
+                    Some(m.value),
+                    g,
+                    c,
+                )?;
+                if checked.terminal != (crate::TerminalCandidate::Committed { position, location })
+                    || checked.next_frontier != position
+                    || checked.next_epoch != position
+                {
                     return Err(crate::replay_corrupt());
                 }
                 let d = samueldb_storage_api::decode_d1c_descriptor(m.value, g, c)?;
