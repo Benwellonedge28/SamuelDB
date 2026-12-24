@@ -323,3 +323,6 @@ SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the 
 
 ## R263 — fresh private next-owner intent
 **REQ-DC702A958671CB70FB58-R263-01.** Default-off private-staging-next-owner-fixture forwards existing plan disposition and the same named selector on the existing Core edge only. No new package dependency, lockfile change, ordinary writer, provider activation, or subsequent append API.
+
+## R264 — separate selected second private dispatch
+**REQ-DC702A958671CB70FB58-R264-01.** Default-off private-staging-next-dispatch-fixture forwards only existing next-owner selection and same-name existing Core edge. No direct dependency, lock change, ordinary writer/receipt or production activation.

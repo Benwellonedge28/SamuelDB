@@ -420,3 +420,6 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 
 ## R263 — retargeted immutable whole-plan intent
 **REQ-089B5A02FD931DE60462-R263-01.** Export selected RetargetedPrivateImportIntent only. It owns the same move-only original complete retained roster, actual prior postimage, charged exact next Core owner record and inert next-only prospective extent, with checked fresh identity/cut. Getters are inert borrowed diagnostics, not a permit, physical write, actual terminal, public Model state or receipt. Original normal and selected prefix encoders retain existing byte format.
+
+## R264 — exact second prospective/actual typed evidence
+**REQ-089B5A02FD931DE60462-R264-01.** Export selected PrivateFollowingDispatchExtent (borrows immutable next extent under exact Prepared permit) and PrivateFollowingStageReplayCandidate (retained strict actual complete typed replay evidence under genuine Pending). Neither owns physical submission, file barrier, current Security policy, public Model installation, normal result, receipt, retirement or any third operation.

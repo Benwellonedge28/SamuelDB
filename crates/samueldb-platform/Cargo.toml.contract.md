@@ -277,3 +277,9 @@ The default-off d1c-process-crash-verify selector inherits only the exact alread
 **REQ-085C3F70C6928651452C-R263-NEXT-OWNER-01.** Explicit default-off private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture"] selects only move-only exact physical nonserving next-owner binding over prior held exclusive read-only postimage. Native forwards via its existing first-party owner edge. No dependency/lock change, previous twelve scopes retain old ownership and no ordinary provider activation or new effect.
 
 **TEST-085C3F70C6928651452C-R263-NEXT-OWNER-01 (NotRun in contract; actual evidence separately).** Previous selected profiles and two new next-owner profiles including explicit authority intersection, strict Clippy, actual transferred lock contender and physical mutation/replacement controls, no ordinary writer conversion.
+
+## Revision 264 — separately selected next private dispatch fixture
+
+**REQ-085C3F70C6928651452C-R264-NEXT-APPEND-01.** Explicit default-off private-staging-next-dispatch-fixture = ["private-staging-next-owner-fixture"] selects provider-only exact next same-inode physical append after prior qualified nonserving custody. Native forwards only via existing first-party selected Platform edge. No new dependency, Cargo.lock change, ordinary activation or writer authority; previous next-owner remains read-only and earlier selected profiles preserve checks.
+
+**TEST-085C3F70C6928651452C-R264-NEXT-APPEND-01 (NotRun in contract; actual evidence separately).** Prior fourteen selected profiles and two new exact next-dispatch profiles including authority intersection, strict Clippy, genuine actual second stage process interruption boundaries and no general writer.

@@ -403,3 +403,7 @@ Complete review and remaining-operation review are distinct current purposes, ne
 ## Rev263 next-owner qualification purpose
 
 The new private selected qualification right independently authorizes only the exact reviewed first remaining stage's fresh current nonserving owner. Earlier plan review, retirement, execution/dispatch and ordinary rights cannot convert to this right, and it is not an actual effect or future dispatch right.
+
+## Rev264 independent second private dispatch right
+
+The selected right is independently provisioned for actual current dispatch of the exact next roster operation, not derived from qualification, review, first dispatch or ordinary rights. A current denied or revoked right must not generate dispatch authorization. No conversion, writer or receipt authority.

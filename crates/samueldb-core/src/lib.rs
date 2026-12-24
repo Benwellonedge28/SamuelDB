@@ -128,3 +128,9 @@ pub use database::{
     PrivateNextOwnerObservation, PrivateNextOwnerPermit, PrivateNextOwnerPort,
     PrivateNextOwnerResult, QualifiedNextPrivateOwner,
 };
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use database::{
+    PrivateNextDispatchObservation, PrivateNextDispatchPermit, PrivateNextDispatchPhase,
+    PrivateNextDispatchPort, PrivateNextDispatchResult,
+};

@@ -1086,3 +1086,225 @@ impl<'h, 'a, 's> BoundPrivateNextOwnerPolicy<'h, 'a, 's> {
         self.policy.current()
     }
 }
+
+/// Opaque independently current second private dispatch binding. Exact
+/// same-root original create, retired prior row and genuinely fresh runtime
+/// owner identities are required; no ordinary/qualification conversion.
+/// ```compile_fail
+/// fn forge<'h,'a,'s>()->samueldb_security::BoundPrivateNextDispatchPolicy<'h,'a,'s>{
+///   samueldb_security::BoundPrivateNextDispatchPolicy{current:todo!(),predecessor:todo!(),original:todo!(),policy:todo!(),lineage:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct BoundPrivateNextDispatchPolicy<'h, 'a, 's> {
+    current: InstanceIdentity<'h, 'a>,
+    predecessor: InstanceIdentity<'h, 'a>,
+    original: InstanceIdentity<'h, 'a>,
+    policy: &'s crate::PrivateNextDispatchPolicy<'s>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'h, 'a, 's> BoundPrivateNextDispatchPolicy<'h, 'a, 's> {
+    /// Bind the independently provisioned policy once to genuine separately
+    /// qualified fresh nonserving owner, new attempt and independent evidence.
+    pub fn bind(
+        policy: &'s crate::PrivateNextDispatchPolicy<'s>,
+        permit: &samueldb_core::PrivateNextDispatchPermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivateNextDispatchScope<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        policy.current()?;
+        permit.validate_current()?;
+        if !permit.same_ledger(g) {
+            return Err(denied());
+        }
+        let current = permit.identity().instance().project_to_host(host)?;
+        let predecessor = permit
+            .predecessor_identity()
+            .instance()
+            .project_to_host(host)?;
+        let original = permit
+            .original_identity()
+            .instance()
+            .project_to_host(host)?;
+        if current.same_instance(&predecessor)
+            || current.same_instance(&original)
+            || predecessor.same_instance(&original)
+        {
+            return Err(denied());
+        }
+        let b = Self {
+            current,
+            predecessor,
+            original,
+            policy,
+            lineage: permit.lineage(),
+        };
+        b.check(
+            permit,
+            observed,
+            samueldb_core::PrivateNextDispatchPhase::Prepared,
+            g,
+        )?;
+        policy.bind_once()?;
+        permit.validate_current()?;
+        policy.current()?;
+        Ok(b)
+    }
+    /// Recheck independently current exact owner, whole mapped plan and
+    /// retained physical proof before dispatch and positive terminal observation.
+    /// Physical and typed owner evidence remain separately authoritative.
+    fn check(
+        &self,
+        permit: &samueldb_core::PrivateNextDispatchPermit<'_, 'a>,
+        observed: crate::PrivateNextDispatchScope<'_>,
+        expected: samueldb_core::PrivateNextDispatchPhase,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current()?;
+        permit.validate_current()?;
+        let fresh = permit.identity();
+        let previous = permit.predecessor_identity();
+        let original = permit.original_identity();
+        let owner = observed.owner;
+        let stage = owner.prior.prior.stage;
+        let h = stage.handoff;
+        let c = owner.prior.prior.committed;
+        let prior = permit.prior_terminal();
+        let next = owner.prior.next.ok_or_else(denied)?;
+        if permit.phase() != expected
+            || !permit.same_ledger(g)
+            || !self.lineage.matches_root_grant(g)
+            || !self.current.same_instance(fresh.instance())
+            || !self.predecessor.same_instance(previous.instance())
+            || !self.original.same_instance(original.instance())
+            || self.current.same_instance(&self.predecessor)
+            || self.current.same_instance(&self.original)
+            || self.predecessor.same_instance(&self.original)
+            || fresh.store_id() != h.original.store_id()
+            || fresh.store_id() != previous.store_id()
+            || fresh.store_id() != original.store_id()
+            || original.incarnation() >= previous.incarnation()
+            || previous.incarnation() != stage.successor_incarnation
+            || previous.incarnation() >= fresh.incarnation()
+            || fresh.incarnation() != owner.owner_incarnation
+            || original.provider() != stage.original_provider
+            || original.generation() != stage.original_generation
+            || previous.provider() != h.successor_owner
+            || previous.generation() != h.successor_generation
+            || fresh.provider() != owner.owner_provider
+            || fresh.generation() != owner.owner_generation
+            || permit.original() != h.original
+            || permit.previous() != h.successor
+            || permit.next() != next.operation
+            || permit.settlement_id() != h.settlement_id
+            || permit.terminal() != c
+            || permit.committed_count() != owner.prior.committed
+            || permit.total_count() != owner.prior.total
+            || c.transaction == prior.transaction
+            || c.wal_writer != prior.wal_writer
+            || c.wal_object != prior.wal_object
+            || prior.position.checked_add(1) != Some(c.position)
+            || prior
+                .wal_ordinal
+                .checked_add(c.effect_count)
+                .and_then(|v| v.checked_add(2))
+                != Some(c.wal_ordinal)
+            || next.transaction == prior.transaction
+            || permit.child_sequence() != 1
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .and_then(|v| v.checked_add(u64::try_from(permit.next_record().len()).ok()?))
+            .ok_or_else(denied)?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)?;
+        if permit.basis() != h.plan
+            || permit.record() != stage.record
+            || permit.next_record() != owner.next_record
+        {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, g)?;
+        permit.validate_current()?;
+        if permit.phase() != expected {
+            return Err(denied());
+        }
+        self.policy.current()
+    }
+
+    /// Authenticate exactly one selected new physical submission after selection.
+    pub fn authorize_dispatch<'x, 'p>(
+        &'x self,
+        permit: &'x samueldb_core::PrivateNextDispatchPermit<'p, 'a>,
+        observed: crate::PrivateNextDispatchScope<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextDispatchAuthorization<'x, 'p, 'h, 'a, 's>> {
+        self.check(
+            permit,
+            observed,
+            samueldb_core::PrivateNextDispatchPhase::DispatchPending,
+            g,
+        )?;
+        self.policy.dispatch_once()?;
+        permit.validate_current()?;
+        self.policy.current()?;
+        Ok(PrivateNextDispatchAuthorization {
+            owner: self,
+            permit,
+            phase: DispatchAuthorizationPhase::Ready,
+        })
+    }
+}
+/// Opaque current authorization for the second exact selected physical attempt.
+/// A refusing outcome check is sticky and cannot establish no-submission.
+/// ```compile_fail
+/// use samueldb_security::PrivateNextDispatchAuthorization;
+/// fn forge<'x,'p,'h,'a,'s>()->PrivateNextDispatchAuthorization<'x,'p,'h,'a,'s>{
+/// PrivateNextDispatchAuthorization{owner:todo!(),permit:todo!(),phase:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[must_use]
+pub struct PrivateNextDispatchAuthorization<'x, 'p, 'h, 'a, 's> {
+    owner: &'x BoundPrivateNextDispatchPolicy<'h, 'a, 's>,
+    permit: &'x samueldb_core::PrivateNextDispatchPermit<'p, 'a>,
+    phase: DispatchAuthorizationPhase,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'a> PrivateNextDispatchAuthorization<'_, '_, '_, 'a, '_> {
+    /// Arm once immediately before physical submission.
+    pub fn recheck_before_effect(&mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if self.phase != DispatchAuthorizationPhase::Ready {
+            return Err(denied());
+        }
+        self.phase = DispatchAuthorizationPhase::Refused;
+        self.owner.check(
+            self.permit,
+            self.owner.policy.exact_scope(),
+            samueldb_core::PrivateNextDispatchPhase::DispatchPending,
+            g,
+        )?;
+        self.phase = DispatchAuthorizationPhase::Armed;
+        Ok(())
+    }
+    /// Authenticate current rights after independent actual physical/typed proof.
+    /// No positive terminal, retry or abort may be inferred on refusal.
+    pub fn recheck_outcome(&mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if self.phase != DispatchAuthorizationPhase::Armed {
+            return Err(denied());
+        }
+        self.phase = DispatchAuthorizationPhase::Refused;
+        self.owner.check(
+            self.permit,
+            self.owner.policy.exact_scope(),
+            samueldb_core::PrivateNextDispatchPhase::DispatchPending,
+            g,
+        )?;
+        self.phase = DispatchAuthorizationPhase::Observed;
+        Ok(())
+    }
+}

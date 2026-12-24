@@ -321,3 +321,7 @@ Defaults unchanged. `private-staging-plan-disposition-fixture` selects the exist
 ## Rev263 separately selected nonserving next owner
 
 Defaults unchanged; `private-staging-next-owner-fixture` selects the prior plan-disposition scope and forwards only matching Platform and StorageAPI selectors along the existing approved edges. Ordinary, process/read-only, relocation, history, private dispatch, row recovery and plan review scopes do not gain this capability. No new dependency, write or publication interface.
+
+## Rev264 separately selected physical second same-WAL continuation
+
+Defaults unchanged. Explicit `private-staging-next-dispatch-fixture` implies prior next-owner fixture and forwards only matching Platform and StorageAPI selectors along existing edges. Existing ordinary, process, relocation, historical, first private dispatch, row recovery, plan disposition and next-owner nonserving selectors do not gain this provider-only append API. No new dependency or production activation.

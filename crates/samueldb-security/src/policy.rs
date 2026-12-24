@@ -2295,6 +2295,151 @@ mod private_execution_policy_tests {
         g.release_checked().unwrap();
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[test]
+    fn exact_independent_second_dispatch_scope_and_revocation() {
+        let l = ResourceLedger::new(budget(200000));
+        let mut g = l.admit(Estimate::known(budget(200000))).unwrap();
+        let stage = scope();
+        let prior = PrivatePostterminalScope {
+            stage,
+            committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                transaction: [21; 16],
+                position: 2,
+                wal_writer: [23; 16],
+                wal_object: 1,
+                wal_ordinal: 6,
+                effect_count: 1,
+            },
+            recovered_basis: b"exact previous physically observed full postimage",
+            recovery_principal: [24; 16],
+            recovery_policy_revision: 4,
+        };
+        let next = PrivatePlannedReview {
+            operation: OriginalOperation::new(
+                stage.handoff.successor.store_id(),
+                stage.handoff.successor.scope(),
+                3,
+                "d1c.write",
+                b"later exact op",
+                [26; 32],
+            )
+            .unwrap(),
+            transaction: [27; 16],
+            request: b"canonical retained next request",
+            position: 3,
+            first_ordinal: 7,
+            terminal_ordinal: 9,
+        };
+        let reviewed = PrivatePlanReviewScope {
+            prior,
+            committed: 1,
+            total: 2,
+            next: Some(next),
+            review_principal: [25; 16],
+            review_policy_revision: 5,
+        };
+        let owner = PrivateNextOwnerScope {
+            prior: reviewed,
+            next_record: b"exact previously reviewed Core next record",
+            owner_provider: stage.handoff.successor_owner,
+            owner_generation: stage.handoff.successor_generation + 1,
+            owner_incarnation: stage.successor_incarnation + 1,
+            admission_principal: [28; 16],
+            admission_policy_revision: 6,
+        };
+        let s = PrivateNextDispatchScope {
+            owner,
+            dispatch_principal: [30; 16],
+            dispatch_policy_revision: 7,
+        };
+        for allowed in [false, true] {
+            let policy = PrivateNextDispatchPolicy::new(
+                s,
+                crate::PrivateNextDispatchRights::new(allowed),
+                &mut g,
+            )
+            .unwrap();
+            assert_eq!(policy.check_scope(s, &mut g).is_ok(), allowed);
+            assert_eq!(policy.bind_once().is_ok(), allowed);
+            assert!(policy.bind_once().is_err());
+            assert_eq!(policy.dispatch_once().is_ok(), allowed);
+            assert!(policy.dispatch_once().is_err());
+            policy.revoke();
+            assert!(policy.check_scope(s, &mut g).is_err());
+        }
+        let p =
+            PrivateNextDispatchPolicy::new(s, crate::PrivateNextDispatchRights::new(true), &mut g)
+                .unwrap();
+        for changed in [
+            PrivateNextDispatchScope {
+                dispatch_principal: [31; 16],
+                ..s
+            },
+            PrivateNextDispatchScope {
+                dispatch_policy_revision: 8,
+                ..s
+            },
+            PrivateNextDispatchScope {
+                owner: PrivateNextOwnerScope {
+                    owner_incarnation: owner.owner_incarnation + 1,
+                    ..owner
+                },
+                ..s
+            },
+            PrivateNextDispatchScope {
+                owner: PrivateNextOwnerScope {
+                    next_record: b"changed exact record",
+                    ..owner
+                },
+                ..s
+            },
+            PrivateNextDispatchScope {
+                owner: PrivateNextOwnerScope {
+                    prior: PrivatePlanReviewScope {
+                        next: Some(PrivatePlannedReview {
+                            request: b"different exact request",
+                            ..next
+                        }),
+                        ..reviewed
+                    },
+                    ..owner
+                },
+                ..s
+            },
+            PrivateNextDispatchScope {
+                owner: PrivateNextOwnerScope {
+                    prior: PrivatePlanReviewScope {
+                        prior: PrivatePostterminalScope {
+                            recovered_basis: b"different physical prefix",
+                            ..prior
+                        },
+                        ..reviewed
+                    },
+                    ..owner
+                },
+                ..s
+            },
+        ] {
+            assert!(p.check_scope(changed, &mut g).is_err());
+        }
+        assert!(PrivateNextDispatchPolicy::new(
+            PrivateNextDispatchScope {
+                dispatch_principal: [0; 16],
+                ..s
+            },
+            crate::PrivateNextDispatchRights::new(true),
+            &mut g
+        )
+        .is_err());
+        let small = ResourceLedger::new(budget(1));
+        let mut sg = small.admit(Estimate::known(budget(1))).unwrap();
+        assert!(p.check_scope(s, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
 }
 
 /// Independently reviewed postterminal target scope. Prior execution metadata
@@ -2663,6 +2808,109 @@ impl<'s> PrivateNextOwnerPolicy<'s> {
         if self.scope != observed {
             return Err(denied());
         }
+        self.current()
+    }
+}
+
+/// Exact independently reviewed current dispatch actor and revision; prior owner
+/// qualification remains inert provenance, never an authority for this action.
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivateNextDispatchScope<'s> {
+    pub owner: PrivateNextOwnerScope<'s>,
+    pub dispatch_principal: [u8; 16],
+    pub dispatch_policy_revision: u64,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl PrivateNextDispatchScope<'_> {
+    fn validate(&self, g: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        self.owner.validate(g)?;
+        g.consume_work(1)?;
+        if self.dispatch_principal == [0; 16] {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+/// Current independent selected next-stage physical dispatch policy. Even an
+/// exact policy is inert before the genuine separate current attempt.
+/// Authorization is not a receipt or publication.
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct PrivateNextDispatchPolicy<'s> {
+    scope: PrivateNextDispatchScope<'s>,
+    rights: crate::PrivateNextDispatchRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+    dispatched: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'s> PrivateNextDispatchPolicy<'s> {
+    pub fn new(
+        scope: PrivateNextDispatchScope<'s>,
+        rights: crate::PrivateNextDispatchRights,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(g)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+            dispatched: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
+    pub(crate) fn current(&self) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire) || !self.rights.permits() {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current()?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current()
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivateNextDispatchScope<'_>,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current()?;
+        // Full comparison costs are charged for both exact immutable
+        // expectation and independently observed physical and typed basis.
+        self.scope.validate(g)?;
+        observed.validate(g)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current()
+    }
+
+    pub(crate) fn exact_scope(&self) -> PrivateNextDispatchScope<'s> {
+        self.scope
+    }
+    pub(crate) fn dispatch_once(&self) -> Result<()> {
+        self.current()?;
+        self.dispatched
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
         self.current()
     }
 }

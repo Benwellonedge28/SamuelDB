@@ -324,3 +324,7 @@ The default-off `private-staging-plan-disposition-fixture` forwards only the cor
 ## Rev263 selected fresh next private owner qualification
 
 The default-off `private-staging-next-owner-fixture` enables the existing plan-disposition selector and forwards only the corresponding Core selector on the existing dependency. No previous selected feature, default, ordinary action, provider, writer or dependency changes.
+
+## Rev264 selected second private dispatch
+
+The default-off `private-staging-next-dispatch-fixture` enables only the existing next-owner selector and forwards the corresponding Core selector on the existing edge. No previous selected feature, default, ordinary action, dependency or production provider changes.

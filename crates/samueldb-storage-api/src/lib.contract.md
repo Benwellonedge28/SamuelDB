@@ -347,3 +347,7 @@ Under `private-staging-plan-disposition-fixture` only, forward actual opaque `Pr
 ## Rev263 actual new owner permit identity reexport
 
 Under the distinct selected next-owner fixture only, forward the actual opaque Core `PrivateNextOwnerPermit`. It binds new independently qualified runtime lease and exact unsubmitted typed operation against the original create and preceding committed row; raw identity/ordinal or record alone conveys no authority. StorageAPI neither invents the new permit nor transfers prior rights.
+
+## Rev264 exact fresh next dispatch permit reexports
+
+Forward opaque `PrivateNextDispatchPermit` and its distinct Prepared/DispatchPending phase only under the new selected next-dispatch fixture. The previous selected owner permit is not effect authorization. Current exact new independent dispatch lineage and original reviewed immutable operation/claim are retained by Core; StorageAPI does not mint them or infer semantic completion.

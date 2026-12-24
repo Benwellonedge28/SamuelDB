@@ -415,3 +415,9 @@ Only d1c-process-crash-verify exports DisposableReadParent, CapturedFixtureRead,
 **TEST-327FCE96BFB73EF300DF-R263-NEXT-OWNER-01 (NotRun in contract; actual evidence separately).** Actual next-owner transfer with same lock/nonoverlap, old/foreign/overlap coordinates refusal, physical changes sticky, real independent process contender after transfer, checked disposal, prior profiles and compile-negative writer conversion.
 
 **REQ-327FCE96BFB73EF300DF-R263-NEXT-OWNER-02.** Explicit selected unresolved physical disposal after dependent typed-owner failure cannot qualify successful retirement even when all physical resources and lock dispose successfully. No resubmission or new ordinary authority.
+
+## Revision 264 — selected next private physical append scope
+
+**REQ-327FCE96BFB73EF300DF-R264-NEXT-APPEND-01.** Export move-only FixturePrivateNextWalAppend only under separate default-off private-staging-next-dispatch-fixture. Consume exact held next custody into exact same original WAL inode private writable descriptor, one selected immutable nonoverlapping suffix, actual separate same-FD sync and independent actual returned backing recheck. Explicit checked/unresolved disposition without semantic authority, no ordinary writer/raw FD or subsequent generic effect.
+
+**TEST-327FCE96BFB73EF300DF-R264-NEXT-APPEND-01 (NotRun in contract; actual evidence separately).** Actual exact second suffix, checked no-submit and unknown failure controls, independent same-FD barrier/readback and exact backing, four actual child exits and independent lock contender, prior scopes and strict Clippy, compile-negative ordinary writer.

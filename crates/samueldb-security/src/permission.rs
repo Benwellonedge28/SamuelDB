@@ -2088,3 +2088,22 @@ impl PrivateNextOwnerRights {
         self.0
     }
 }
+
+/// Independently provisioned selected second private dispatch right. No
+/// conversion from review, retirement, prior execution or ordinary rights.
+/// ```compile_fail
+/// use samueldb_security::{PrivateNextOwnerRights,PrivateNextDispatchRights};
+/// let right:PrivateNextDispatchRights=PrivateNextOwnerRights::new(true).into();
+/// ```
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivateNextDispatchRights(bool);
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl PrivateNextDispatchRights {
+    pub const fn new(dispatch: bool) -> Self {
+        Self(dispatch)
+    }
+    pub(crate) const fn permits(self) -> bool {
+        self.0
+    }
+}

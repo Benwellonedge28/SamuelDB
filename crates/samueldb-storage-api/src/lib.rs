@@ -125,3 +125,6 @@ pub use samueldb_core::PrivatePlanDispositionPermit;
 
 #[cfg(feature = "private-staging-next-owner-fixture")]
 pub use samueldb_core::PrivateNextOwnerPermit;
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use samueldb_core::{PrivateNextDispatchPermit, PrivateNextDispatchPhase};

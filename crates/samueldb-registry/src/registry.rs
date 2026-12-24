@@ -1912,6 +1912,16 @@ enum NextPrivateOwnerState {
     Pending,
     Qualified,
     Unresolved,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    DispatchPrepared,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    DispatchPending,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    PrivateCommitted,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    PrivateNoSubmission,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    PrivateDispatchUnresolved,
 }
 #[cfg(feature = "private-staging-next-owner-fixture")]
 struct NextPrivateOwnerRecord<'a> {
@@ -1921,6 +1931,8 @@ struct NextPrivateOwnerRecord<'a> {
     lease: PrivateDisposalIdentity<'a>,
     lineage: samueldb_resource::AttemptLineage<'a>,
     state: NextPrivateOwnerState,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    dispatch_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
 }
 #[cfg(feature = "private-staging-next-owner-fixture")]
 #[must_use]
@@ -2046,6 +2058,8 @@ impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
             lease: lease_id,
             lineage,
             state: NextPrivateOwnerState::Pending,
+            #[cfg(feature = "private-staging-next-dispatch-fixture")]
+            dispatch_lineage: None,
         });
         r.id = new_id;
         r.key = fresh.key;
@@ -2137,6 +2151,185 @@ impl<'r, 'a> PrivateNextOwnerClaim<'r, 'a> {
             return Err(unavailable());
         }
         n.state = NextPrivateOwnerState::Unresolved;
+        Ok(())
+    }
+}
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'r, 'a> PrivateNextOwnerClaim<'r, 'a> {
+    pub const fn matches_predecessor_ordinal(&self, ordinal: u64) -> bool {
+        self.prior_id == ordinal
+    }
+
+    // Exact retained first-row and newly qualified next operation record. No
+    // caller supplied identity/hash or old binding may substitute.
+    #[allow(clippy::too_many_arguments)]
+    pub fn preflight_next_dispatch<P, Q>(
+        &self,
+        prior: &ActiveBinding<'r, 'a, P>,
+        fresh: &ActiveBinding<'r, 'a, Q>,
+        exact: &[u8],
+        previous: &[u8],
+        next: &[u8],
+        child: &RequestGrant<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<(&'r Q, u64, u64)> {
+        if !core::ptr::eq(self.root, prior.root)
+            || !core::ptr::eq(self.root, fresh.root)
+            || prior.key != self.prior_key
+            || fresh.key != self.key
+            || !self.child.matches_grant(child)
+        {
+            return Err(unavailable());
+        }
+        let len = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(previous.len()).map_err(|_| overflow())?)
+            .and_then(|v| v.checked_add(u64::try_from(next.len()).ok()?))
+            .ok_or_else(overflow)?;
+        g.check_input_bytes(len)?;
+        g.consume_work(len)?;
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !s.book.same_ledger(g) || !s.book.same_ledger(child) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::Qualified || n.dispatch_lineage.is_some() {
+            return Err(unavailable());
+        }
+        let r = s
+            .book
+            .as_slice()
+            .get(self.slot)
+            .and_then(Option::as_ref)
+            .ok_or_else(unavailable)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        let PrivateHandoffState::PlanRemainingHeld(committed, total) = h.state else {
+            return Err(unavailable());
+        };
+        if committed != 1
+            || total <= committed
+            || h.basis.as_slice() != exact
+            || h.qualified_operation
+                .as_ref()
+                .is_none_or(|v| v.as_slice() != previous)
+            || h.next_operation
+                .as_ref()
+                .is_none_or(|v| v.as_slice() != next)
+        {
+            return Err(unavailable());
+        }
+        Ok((fresh.adapter, committed, total))
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn select_next_dispatch<P, Q>(
+        &self,
+        prior: &ActiveBinding<'r, 'a, P>,
+        fresh: &ActiveBinding<'r, 'a, Q>,
+        exact: &[u8],
+        previous: &[u8],
+        next: &[u8],
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.preflight_next_dispatch(prior, fresh, exact, previous, next, child, g)?;
+        if !lineage.matches_root_grant(g) || lineage.matches_grant(child) {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::Qualified
+            || n.dispatch_lineage.is_some()
+            || n.lineage.matches_grant(g)
+        {
+            return Err(unavailable());
+        }
+        n.dispatch_lineage = Some(lineage);
+        n.state = NextPrivateOwnerState::DispatchPrepared;
+        Ok(())
+    }
+    pub fn validate_next_dispatch(&self, pending: bool) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        let stage = if pending {
+            NextPrivateOwnerState::DispatchPending
+        } else {
+            NextPrivateOwnerState::DispatchPrepared
+        };
+        if n.state != stage || n.dispatch_lineage.is_none() {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn matches_next_dispatch_attempt(
+        &self,
+        pending: bool,
+        g: &RequestGrant<'a>,
+    ) -> Result<bool> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        let stage = if pending {
+            NextPrivateOwnerState::DispatchPending
+        } else {
+            NextPrivateOwnerState::DispatchPrepared
+        };
+        Ok(n.state == stage && n.dispatch_lineage.is_some_and(|v| v.matches_root_grant(g)))
+    }
+    pub fn begin_next_effect(&self, g: &RequestGrant<'a>) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::DispatchPrepared
+            || n.dispatch_lineage.is_none_or(|v| !v.matches_root_grant(g))
+        {
+            return Err(unavailable());
+        }
+        n.state = NextPrivateOwnerState::DispatchPending;
+        Ok(())
+    }
+    pub fn finish_next_dispatch(&self, disposition: PrivateClaimDisposition) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let active = s.active;
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::DispatchPending {
+            return Err(unavailable());
+        }
+        n.state = match disposition {
+            PrivateClaimDisposition::Committed if active == Some(self.key) => {
+                NextPrivateOwnerState::PrivateCommitted
+            }
+            PrivateClaimDisposition::NoSubmission if active == Some(self.key) => {
+                NextPrivateOwnerState::PrivateNoSubmission
+            }
+            _ => NextPrivateOwnerState::PrivateDispatchUnresolved,
+        };
+        if disposition != PrivateClaimDisposition::Unresolved && active != Some(self.key) {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn fence_next_dispatch(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let n = self.record(&mut s)?;
+        if !matches!(
+            n.state,
+            NextPrivateOwnerState::DispatchPrepared | NextPrivateOwnerState::DispatchPending
+        ) {
+            return Err(unavailable());
+        }
+        n.state = NextPrivateOwnerState::PrivateDispatchUnresolved;
         Ok(())
     }
 }

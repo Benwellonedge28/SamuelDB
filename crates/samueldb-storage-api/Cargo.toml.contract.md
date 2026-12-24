@@ -254,3 +254,7 @@ The separately selected `private-staging-row-recovery-fixture` forwards the exis
 ## Rev263 selected fresh private next-owner forwarding
 
 `private-staging-next-owner-fixture` selects existing private plan disposition and forwards only the same selected Core feature on the existing dependency. No new edge/default or effect permission. Ordinary and previous selected scopes unchanged.
+
+## Rev264 separately selected exact next dispatch
+
+`private-staging-next-dispatch-fixture` implies the prior next-owner scope and forwards only the same new selected Core feature on its existing dependency. Defaults and old profile closures unchanged; no new dependency or ordinary writer/public authority.

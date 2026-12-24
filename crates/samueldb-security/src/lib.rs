@@ -263,3 +263,10 @@ pub use principal::BoundPrivatePlanReviewPolicy;
 pub use principal::BoundPrivatePostterminalPolicy;
 #[cfg(feature = "private-staging-dispatch-fixture")]
 pub use principal::PrivateDispatchAuthorization;
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use permission::PrivateNextDispatchRights;
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use policy::{PrivateNextDispatchPolicy, PrivateNextDispatchScope};
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use principal::{BoundPrivateNextDispatchPolicy, PrivateNextDispatchAuthorization};

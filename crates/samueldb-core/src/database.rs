@@ -5017,6 +5017,8 @@ pub struct QualifiedNextPrivateOwner<'h, 'a, C> {
     custody: Option<C>,
     child: PrivateSuccessorChild<'a>,
     qualified: bool,
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    dispatch: core::cell::Cell<PrivateNextDispatchState>,
 }
 #[cfg(feature = "private-staging-next-owner-fixture")]
 impl<'h, 'a, C> QualifiedNextPrivateOwner<'h, 'a, C> {
@@ -5203,6 +5205,8 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
             custody: None,
             child: PrivateSuccessorChild { grant: Some(child) },
             qualified: false,
+            #[cfg(feature = "private-staging-next-dispatch-fixture")]
+            dispatch: core::cell::Cell::new(PrivateNextDispatchState::Ready),
         });
         let fresh_owner = output.as_mut().ok_or_else(unavailable)?;
         let p = PrivateNextOwnerPermit {
@@ -5262,6 +5266,421 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         }
         fresh_owner.qualified = true;
         Ok(PrivateNextOwnerResult { ordinal })
+    }
+}
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum PrivateNextDispatchState {
+    Ready,
+    Prepared,
+    Pending,
+    Committed(PrivateDispatchCommitCoordinates),
+    NoSubmission,
+    Unresolved,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrivateNextDispatchPhase {
+    Prepared,
+    DispatchPending,
+}
+/// Distinct one-use selected dispatch for the actual qualified fresh next
+/// owner. Prior original create and first row terminal remain exact. This is
+/// not an ordinary DurableAttempt or public authorization.
+/// ```compile_fail
+/// fn forge<'p,'a>() -> samueldb_core::PrivateNextDispatchPermit<'p,'a>{
+/// samueldb_core::PrivateNextDispatchPermit{identity:todo!(),predecessor_identity:todo!(),original_identity:todo!(),original:todo!(),previous:todo!(),next:todo!(),terminal:todo!(),prior_terminal:todo!(),settlement:todo!(),basis:todo!(),record:todo!(),next_record:todo!(),committed:1,total:2,lineage:todo!(),claim:todo!(),state:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct PrivateNextDispatchPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    predecessor_identity: DurableIdentity<'p, 'a>,
+    original_identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    previous: OriginalOperation<'p>,
+    next: OriginalOperation<'p>,
+    terminal: PrivateDispatchCommitCoordinates,
+    prior_terminal: PrivateStageCommitCoordinates,
+    settlement: [u8; 16],
+    basis: &'p [u8],
+    record: &'p [u8],
+    next_record: &'p [u8],
+    committed: u64,
+    total: u64,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    claim: &'p samueldb_registry::PrivateNextOwnerClaim<'p, 'a>,
+    state: &'p core::cell::Cell<PrivateNextDispatchState>,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'p, 'a> PrivateNextDispatchPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn predecessor_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.predecessor_identity
+    }
+    pub const fn original_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.original_identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn previous(&self) -> OriginalOperation<'p> {
+        self.previous
+    }
+    pub const fn next(&self) -> OriginalOperation<'p> {
+        self.next
+    }
+    pub const fn terminal(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn prior_terminal(&self) -> PrivateStageCommitCoordinates {
+        self.prior_terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub const fn record(&self) -> &[u8] {
+        self.record
+    }
+    pub const fn next_record(&self) -> &[u8] {
+        self.next_record
+    }
+    pub const fn committed_count(&self) -> u64 {
+        self.committed
+    }
+    pub const fn total_count(&self) -> u64 {
+        self.total
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+    pub const fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
+        self.lineage
+    }
+    pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(g)
+    }
+    pub fn phase(&self) -> PrivateNextDispatchPhase {
+        if self.state.get() == PrivateNextDispatchState::Prepared {
+            PrivateNextDispatchPhase::Prepared
+        } else {
+            PrivateNextDispatchPhase::DispatchPending
+        }
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        match self.state.get() {
+            PrivateNextDispatchState::Prepared => self.claim.validate_next_dispatch(false),
+            PrivateNextDispatchState::Pending => self.claim.validate_next_dispatch(true),
+            _ => Err(denied()),
+        }
+    }
+}
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl PrivateDispatchCommitCoordinates {
+    fn follows_previous_row(self, previous: Self, create: PrivateStageCommitCoordinates) -> bool {
+        previous.follows(create)
+            && self.transaction != [0; 16]
+            && self.transaction != previous.transaction
+            && self.transaction != create.transaction
+            && self.effect_count > 0
+            && previous.position.checked_add(1) == Some(self.position)
+            && self.wal_writer == previous.wal_writer
+            && self.wal_object == previous.wal_object
+            && previous
+                .wal_ordinal
+                .checked_add(self.effect_count)
+                .and_then(|v| v.checked_add(2))
+                == Some(self.wal_ordinal)
+    }
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct PrivateNextDispatchObservation<'p, 'a> {
+    permit: &'p PrivateNextDispatchPermit<'p, 'a>,
+    outcome: PrivateDispatchDisposition,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'p, 'a> PrivateNextDispatchObservation<'p, 'a> {
+    pub fn from_owner_commit(
+        p: &'p PrivateNextDispatchPermit<'p, 'a>,
+        observed: OriginalOperation<'_>,
+        coords: PrivateDispatchCommitCoordinates,
+    ) -> Result<Self> {
+        if p.phase() != PrivateNextDispatchPhase::DispatchPending
+            || observed != p.next
+            || !coords.follows_previous_row(p.terminal, p.prior_terminal)
+        {
+            return Err(denied());
+        }
+        p.validate_current()?;
+        Ok(Self {
+            permit: p,
+            outcome: PrivateDispatchDisposition::Committed(coords),
+        })
+    }
+    pub fn from_owner_no_submission(
+        p: &'p PrivateNextDispatchPermit<'p, 'a>,
+        observed: OriginalOperation<'_>,
+    ) -> Result<Self> {
+        if p.phase() != PrivateNextDispatchPhase::DispatchPending || observed != p.next {
+            return Err(denied());
+        }
+        p.validate_current()?;
+        Ok(Self {
+            permit: p,
+            outcome: PrivateDispatchDisposition::NoSubmission,
+        })
+    }
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub trait PrivateNextDispatchPort<'a, C, E> {
+    fn prepare_next_dispatch(
+        &self,
+        p: &PrivateNextDispatchPermit<'_, 'a>,
+        custody: &mut C,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+    fn submit_next_dispatch<'p>(
+        &self,
+        p: &'p PrivateNextDispatchPermit<'p, 'a>,
+        custody: &mut C,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextDispatchObservation<'p, 'a>>;
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[must_use]
+pub struct PrivateNextDispatchResult {
+    outcome: PrivateDispatchDisposition,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl PrivateNextDispatchResult {
+    pub const fn private_commit_coordinates(&self) -> Option<PrivateDispatchCommitCoordinates> {
+        match self.outcome {
+            PrivateDispatchDisposition::Committed(c) => Some(c),
+            PrivateDispatchDisposition::NoSubmission => None,
+        }
+    }
+    pub const fn known_no_submission(&self) -> bool {
+        matches!(self.outcome, PrivateDispatchDisposition::NoSubmission)
+    }
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    /// Exact second private row dispatch on the genuine newly qualified owner.
+    /// A newly selected attempt and separate current rights are required.
+    /// Known private commit is not logical Model ownership/public receipt.
+    /// Any possible effect or unknown preserves actual fresh custody and debt.
+    #[allow(clippy::too_many_arguments)]
+    pub fn dispatch_next_private_owner<C, R, D, E, Q, B>(
+        &self,
+        qualified: &mut QualifiedNextPrivateOwner<'h, 'a, D>,
+        retired: &RecoveredPrivateSuccessor<'h, 'a, C, R>,
+        prior: &samueldb_registry::ActiveBinding<'h, 'a, B>,
+        fresh: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        prior_terminal: PrivateStageCommitCoordinates,
+        previous: OriginalOperation<'_>,
+        next: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextDispatchResult>
+    where
+        Q: PrivateNextDispatchPort<'a, D, E>,
+    {
+        use samueldb_registry::PrivateClaimDisposition;
+        let db = self.database;
+        let PrivateDispatchState::NextOwnerSelected(terminal) = retired.state.get() else {
+            return Err(denied());
+        };
+        if !qualified.qualified
+            || qualified.dispatch.get() != PrivateNextDispatchState::Ready
+            || qualified.custody.is_none()
+            || !terminal.follows(prior_terminal)
+            || previous.store_id() != self.original.store_id()
+            || previous.scope() != self.original.scope()
+            || next.store_id() != previous.store_id()
+            || next.scope() != previous.scope()
+            || [previous, self.original].iter().any(|old| {
+                next.window() == old.window()
+                    && next.kind() == old.kind()
+                    && next.key() == old.key()
+            })
+            || !grant.held().fits(db.context.ceiling)
+            || retired
+                .identity
+                .instance()
+                .project_for_host(&db.context.view)
+                .is_err()
+            || qualified
+                .identity
+                .instance()
+                .project_for_host(&db.context.view)
+                .is_err()
+            || retired.identity.store_id() != self.original.store_id()
+            || qualified.identity.store_id() != self.original.store_id()
+            || retired.identity.generation() != prior.generation()
+            || retired.identity.provider() != prior.descriptor().provider_qualification()
+            || qualified.identity.generation() != fresh.generation()
+            || qualified.identity.provider() != fresh.descriptor().provider_qualification()
+            || qualified.identity.incarnation() <= retired.identity.incarnation()
+            || !qualified
+                .claim
+                .matches_predecessor_ordinal(retired.identity.incarnation())
+            || qualified.claim.ordinal() != qualified.identity.incarnation()
+        {
+            return Err(denied());
+        }
+        let child = qualified.child.grant()?;
+        let expected = self.private_settlement_record(prior, prior_terminal, basis, grant)?;
+        let checked = (|| {
+            if expected.as_slice() != record {
+                return Err(denied());
+            }
+            grant.consume_work(u64::try_from(record.len()).map_err(|_| denied())?)?;
+            db.gate
+                .verify_settled_record(self.child, self.private_settlement_id(), record)
+        })();
+        expected.release_checked()?;
+        checked?;
+        let previous_record = private_dispatch_operation_record(previous, grant)?;
+        let next_record = match private_dispatch_operation_record(next, grant) {
+            Ok(v) => v,
+            Err(e) => {
+                previous_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let preflight = qualified.claim.preflight_next_dispatch(
+            prior,
+            fresh,
+            record,
+            previous_record.as_slice(),
+            next_record.as_slice(),
+            child,
+            grant,
+        );
+        let (owner, committed, total) = match preflight {
+            Ok(v) => v,
+            Err(e) => {
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let (mut owned, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(v) => v,
+            Err(e) => {
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = qualified.claim.select_next_dispatch(
+            prior,
+            fresh,
+            record,
+            previous_record.as_slice(),
+            next_record.as_slice(),
+            child,
+            lineage,
+            &mut owned,
+        ) {
+            owned.release_checked()?;
+            previous_record.release_checked()?;
+            next_record.release_checked()?;
+            return Err(e);
+        }
+        qualified.dispatch.set(PrivateNextDispatchState::Prepared);
+        let p = PrivateNextDispatchPermit {
+            identity: qualified.identity.project_same_instance(),
+            predecessor_identity: retired.identity.project_same_instance(),
+            original_identity: db.identity.project_same_instance(),
+            original: self.original,
+            previous,
+            next,
+            terminal,
+            prior_terminal,
+            settlement: self.private_settlement_id(),
+            basis,
+            record,
+            next_record: next_record.as_slice(),
+            committed,
+            total,
+            lineage,
+            claim: &qualified.claim,
+            state: &qualified.dispatch,
+        };
+        let checked = (|| {
+            p.validate_current()?;
+            owner.prepare_next_dispatch(
+                &p,
+                qualified.custody.as_mut().ok_or_else(denied)?,
+                evidence,
+                &mut owned,
+            )?;
+            if !qualified
+                .claim
+                .matches_next_dispatch_attempt(false, &owned)?
+            {
+                return Err(denied());
+            }
+            p.validate_current()?;
+            qualified.claim.begin_next_effect(&owned)?;
+            qualified.dispatch.set(PrivateNextDispatchState::Pending);
+            p.validate_current()?;
+            let observed = owner.submit_next_dispatch(
+                &p,
+                qualified.custody.as_mut().ok_or_else(denied)?,
+                evidence,
+                &mut owned,
+            )?;
+            if !core::ptr::eq(observed.permit, &p)
+                || !qualified
+                    .claim
+                    .matches_next_dispatch_attempt(true, &owned)?
+            {
+                return Err(denied());
+            }
+            p.validate_current()?;
+            Ok(observed.outcome)
+        })();
+        let outcome = match checked {
+            Ok(v) => v,
+            Err(e) => {
+                owned.retain_unresolved();
+                qualified.dispatch.set(PrivateNextDispatchState::Unresolved);
+                let _ = qualified.claim.fence_next_dispatch();
+                return Err(e);
+            }
+        };
+        let disposition = match outcome {
+            PrivateDispatchDisposition::Committed(_) => PrivateClaimDisposition::Committed,
+            PrivateDispatchDisposition::NoSubmission => PrivateClaimDisposition::NoSubmission,
+        };
+        let finalized = owned
+            .release_checked()
+            .and_then(|()| previous_record.release_checked())
+            .and_then(|()| next_record.release_checked())
+            .and_then(|()| qualified.claim.finish_next_dispatch(disposition));
+        if let Err(e) = finalized {
+            qualified.dispatch.set(PrivateNextDispatchState::Unresolved);
+            let _ = qualified.claim.fence_next_dispatch();
+            return Err(e);
+        }
+        qualified.dispatch.set(match outcome {
+            PrivateDispatchDisposition::Committed(c) => PrivateNextDispatchState::Committed(c),
+            PrivateDispatchDisposition::NoSubmission => PrivateNextDispatchState::NoSubmission,
+        });
+        Ok(PrivateNextDispatchResult { outcome })
     }
 }
 
@@ -5865,6 +6284,68 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
 
 #[cfg(all(test, feature = "d1c-id1"))]
 mod durable_tests {
+
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[test]
+    fn selected_second_row_terminal_is_distinct_and_exact() {
+        let create = PrivateStageCommitCoordinates {
+            transaction: [1; 16],
+            object: 2u128.to_be_bytes(),
+            position: 1,
+            wal_writer: [8; 16],
+            wal_object: 17,
+            wal_ordinal: 3,
+        };
+        let prior = PrivateDispatchCommitCoordinates {
+            transaction: [2; 16],
+            position: 2,
+            wal_writer: [8; 16],
+            wal_object: 17,
+            wal_ordinal: 6,
+            effect_count: 1,
+        };
+        let next = PrivateDispatchCommitCoordinates {
+            transaction: [3; 16],
+            position: 3,
+            wal_writer: [8; 16],
+            wal_object: 17,
+            wal_ordinal: 9,
+            effect_count: 1,
+        };
+        assert!(next.follows_previous_row(prior, create));
+        for invalid in [
+            PrivateDispatchCommitCoordinates {
+                transaction: create.transaction,
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                transaction: prior.transaction,
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                position: 2,
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                wal_writer: [9; 16],
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                wal_object: 18,
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                wal_ordinal: 8,
+                ..next
+            },
+            PrivateDispatchCommitCoordinates {
+                effect_count: 0,
+                ..next
+            },
+        ] {
+            assert!(!invalid.follows_previous_row(prior, create));
+        }
+    }
     #[cfg(feature = "private-staging-dispatch-fixture")]
     #[test]
     fn selected_private_row_terminal_requires_exact_checked_position_pair_and_effect_count() {

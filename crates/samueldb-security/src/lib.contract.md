@@ -458,3 +458,7 @@ Selected `PrivatePlanReviewRights`, `PrivatePlanReviewScope`, `PrivatePlannedRev
 ## Rev263 independent next-owner qualification
 
 Selected `PrivateNextOwnerRights`, `PrivateNextOwnerScope`, `PrivateNextOwnerPolicy` and opaque `BoundPrivateNextOwnerPolicy` verify separately current exact nonserving successor qualification of the first remaining immutable original plan stage. Prior complete/remaining review, settlement, recovery, retirement and dispatch rights cannot convert. Full actual current physical observation and typed Transaction plan are independently required. No actual dispatch, ordinary writer, receipt, release, publication or production admission.
+
+## Rev264 second private dispatch boundary
+
+Expose only the selected independent dispatch right, exact current dispatch scope and policy, opaque rooted binding, and one-use dispatch authorization. Previous qualification cannot grant dispatch. No ordinary access, public receipt, publication or production activation.

@@ -1707,20 +1707,32 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
         self.prior
     }
     fn check_file(&self, file: &File, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.check_file_image(file, &[], g)
+    }
+    fn check_file_image(&self, file: &File, suffix: &[u8], g: &mut RequestGrant<'a>) -> Result<()> {
+        let extent = self
+            .extent
+            .checked_add(units(suffix.len())?)
+            .ok_or_else(overflow)?;
         let meta = file.metadata().map_err(io)?;
         if FileId::from(&meta) != self.prior.file
-            || meta.len() != self.extent
+            || meta.len() != extent
             || meta.nlink() != 1
             || meta.uid() != self.captured.parent.uid
             || meta.mode() & 0o777 != 0o600
         {
             return Err(denied());
         }
-        g.check_input_bytes(self.extent)?;
-        g.consume_work(self.extent)?;
+        g.check_input_bytes(extent)?;
+        g.consume_work(extent)?;
         let mut scratch = [0u8; 4096];
         let mut offset = 0u64;
-        for part in self.postimage.as_slice().chunks(scratch.len()) {
+        for part in self
+            .postimage
+            .as_slice()
+            .chunks(scratch.len())
+            .chain(suffix.chunks(scratch.len()))
+        {
             g.consume_work(1)?;
             file.read_exact_at(&mut scratch[..part.len()], offset)
                 .map_err(io)?;
@@ -1732,10 +1744,7 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
                 .ok_or_else(overflow)?;
         }
         let after = file.metadata().map_err(io)?;
-        if FileId::from(&after) != self.prior.file
-            || after.len() != self.extent
-            || after.nlink() != 1
-        {
+        if FileId::from(&after) != self.prior.file || after.len() != extent || after.nlink() != 1 {
             return Err(denied());
         }
         Ok(())
@@ -1743,6 +1752,14 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
     fn check_under(
         &self,
         inspection: &FixtureReadInspection<'c, 'r, 'p>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_under_image(inspection, &[], g)
+    }
+    fn check_under_image(
+        &self,
+        inspection: &FixtureReadInspection<'c, 'r, 'p>,
+        suffix: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
         if !self.entries.same_ledger(g)
@@ -1754,6 +1771,10 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
             return Err(denied());
         }
         let result = (|| {
+            let extent = self
+                .extent
+                .checked_add(units(suffix.len())?)
+                .ok_or_else(overflow)?;
             let mut targets = g.try_retained_vector(units(self.entries.as_slice().len())?)?;
             for entry in self.entries.as_slice() {
                 if targets.try_push_owned(&entry.target).is_err() {
@@ -1777,15 +1798,15 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
                 }
             }
             let (held, _) = wal.original.as_ref().ok_or_else(denied)?;
-            self.check_file(held, g)?;
+            self.check_file_image(held, suffix, g)?;
             inspection.member_path(wal.name()?, g, |path, g| {
                 let (current, id) = inspection.member_file(path)?;
                 if id != self.prior.file {
                     return Err(denied());
                 }
-                self.check_file(&current, g)?;
+                self.check_file_image(&current, suffix, g)?;
                 let (again, id) = inspection.member_file(path)?;
-                if id != self.prior.file || again.metadata().map_err(io)?.len() != self.extent {
+                if id != self.prior.file || again.metadata().map_err(io)?.len() != extent {
                     return Err(denied());
                 }
                 Ok(())
@@ -2050,7 +2071,7 @@ pub struct FixturePrivateNextCustody<'c, 'r, 'p, 'a> {
 }
 
 #[cfg(feature = "private-staging-next-owner-fixture")]
-impl<'a> FixturePrivateNextCustody<'_, '_, '_, 'a> {
+impl<'c, 'r, 'p, 'a> FixturePrivateNextCustody<'c, 'r, 'p, 'a> {
     pub fn bytes(&self) -> &[u8] {
         self.observation.bytes()
     }
@@ -2076,6 +2097,74 @@ impl<'a> FixturePrivateNextCustody<'_, '_, '_, 'a> {
         }
         self.observation.recheck(g)
     }
+    /// Adopt only the exact same prior WAL under the unchanged held lock and
+    /// precharge one nonempty selected suffix. No write until append_once.
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[allow(clippy::result_large_err)] // exact original owner returned without hidden allocation
+    pub fn prepare_next_append(
+        self,
+        selection: FixturePrivateAppendSelection,
+        suffix: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<FixturePrivateNextWalAppend<'c, 'r, 'p, 'a>, (Self, G1vError)> {
+        if selection != self.next
+            || suffix.is_empty()
+            || !self.observation.actual.bytes.same_ledger(g)
+        {
+            return Err((self, denied()));
+        }
+        let prepared = (|| {
+            let length = units(suffix.len())?;
+            let end = self.extent().checked_add(length).ok_or_else(overflow)?;
+            g.check_input_bytes(length)?;
+            self.recheck(selection, g)?;
+            let witness = &self.observation.witness;
+            let inspection = &self.observation.inspection;
+            let target = &witness
+                .entries
+                .as_slice()
+                .get(witness.wal_index)
+                .ok_or_else(denied)?
+                .target;
+            let file = inspection.member_path(target.name()?, g, |path, _| {
+                let (file, id) = checked_file(path, true)?;
+                if id != witness.prior.file {
+                    return Err(denied());
+                }
+                Ok(file)
+            })?;
+            witness.check_file(&file, g)?;
+            let mut retained = ByteBuffer::allocate(g, length, false)?;
+            let checked = (|| {
+                g.consume_work(length)?;
+                retained.try_extend_from_slice(suffix)?;
+                self.recheck(selection, g)?;
+                witness.check_file(&file, g)
+            })();
+            if let Err(e) = checked {
+                retained.into_charged().release_checked()?;
+                return Err(e);
+            }
+            Ok((file, retained, end))
+        })();
+        match prepared {
+            Ok((file, suffix, end)) => Ok(FixturePrivateNextWalAppend {
+                custody: self,
+                file,
+                suffix,
+                end,
+                state: FixturePrivateAppendState::Prepared,
+                postimage_custody: None,
+            }),
+            Err(e) => {
+                self.observation
+                    .witness
+                    .failed
+                    .store(true, Ordering::Release);
+                Err((self, e))
+            }
+        }
+    }
     /// Owner-local exact physical settlement and unlock, only after its own
     /// typed dependent obligations were disposed. No effect or terminal row.
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
@@ -2090,6 +2179,302 @@ impl<'a> FixturePrivateNextCustody<'_, '_, '_, 'a> {
             .failed
             .store(true, Ordering::Release);
         self.observation.dispose_checked(g, Err(unresolved()))
+    }
+}
+
+/// One exact next private physical suffix under the unchanged original
+/// exclusive lock. No raw writable descriptor, ordinary Fence or new effect.
+///
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivateNextWalAppend, Fence};
+/// fn no_writer<'c,'r,'p,'a>(s: FixturePrivateNextWalAppend<'c,'r,'p,'a>) -> Fence<'r,'p> { s }
+/// ```
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct FixturePrivateNextWalAppend<'c, 'r, 'p, 'a> {
+    file: File,
+    suffix: ByteBuffer<'a>,
+    custody: FixturePrivateNextCustody<'c, 'r, 'p, 'a>,
+    end: u64,
+    state: FixturePrivateAppendState,
+    postimage_custody: Option<samueldb_resource::BufferCustody<'a>>,
+}
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'a> FixturePrivateNextWalAppend<'_, '_, '_, 'a> {
+    pub fn selection(&self) -> FixturePrivateAppendSelection {
+        self.custody.selection()
+    }
+    pub fn possible_submission(&self) -> bool {
+        !matches!(
+            self.state,
+            FixturePrivateAppendState::Prepared | FixturePrivateAppendState::Refused
+        )
+    }
+    fn binding(
+        &self,
+        selection: FixturePrivateAppendSelection,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if selection != self.selection()
+            || !self.suffix.same_ledger(g)
+            || self
+                .custody
+                .observation
+                .witness
+                .failed
+                .load(Ordering::Acquire)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    fn latch_unknown(&mut self) {
+        self.state = FixturePrivateAppendState::Unknown;
+        self.custody
+            .observation
+            .witness
+            .failed
+            .store(true, Ordering::Release);
+    }
+    fn check_image(&self, suffix: &[u8], g: &mut RequestGrant<'a>) -> Result<()> {
+        let observation = &self.custody.observation;
+        let witness = &observation.witness;
+        if !witness.retired.load(Ordering::Acquire) || !observation.actual.bytes.same_ledger(g) {
+            return Err(denied());
+        }
+        g.consume_work(witness.extent)?;
+        if observation.actual.bytes() != witness.bytes() {
+            return Err(denied());
+        }
+        witness.check_under_image(&observation.inspection, suffix, g)?;
+        witness.check_file_image(&observation.actual.file, suffix, g)?;
+        witness.check_file_image(&self.file, suffix, g)
+    }
+    pub fn append_once(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.append_inner(
+            selection,
+            g,
+            #[cfg(test)]
+            None,
+        )
+    }
+    fn append_inner(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+        #[cfg(test)] interrupt: Option<usize>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Prepared {
+            return Err(denied());
+        }
+        let length = units(self.suffix.len())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        if let Err(e) = self.check_image(&[], g) {
+            self.state = FixturePrivateAppendState::Refused;
+            self.custody
+                .observation
+                .witness
+                .failed
+                .store(true, Ordering::Release);
+            return Err(e);
+        }
+        #[cfg(test)]
+        if interrupt.is_some_and(|at| at == 0 || at >= self.suffix.len()) {
+            return Err(denied());
+        }
+        self.state = FixturePrivateAppendState::Possible;
+        let result = (|| {
+            let mut at = 0usize;
+            while at < self.suffix.len() {
+                g.consume_work(1)?;
+                let offset = self
+                    .custody
+                    .extent()
+                    .checked_add(units(at)?)
+                    .ok_or_else(overflow)?;
+                #[cfg(test)]
+                let limit = interrupt.unwrap_or(self.suffix.len());
+                #[cfg(not(test))]
+                let limit = self.suffix.len();
+                #[cfg(test)]
+                if at >= limit {
+                    return Err(unresolved());
+                }
+                let n = self
+                    .file
+                    .write_at(&self.suffix.as_slice()[at..limit], offset)
+                    .map_err(io)?;
+                if n == 0 {
+                    return Err(unresolved());
+                }
+                at = at.checked_add(n).ok_or_else(overflow)?;
+            }
+            self.check_image(self.suffix.as_slice(), g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            return Err(unresolved());
+        }
+        self.state = FixturePrivateAppendState::Written;
+        Ok(())
+    }
+    pub fn barrier(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Written {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.check_image(self.suffix.as_slice(), g)?;
+            self.file.sync_all().map_err(io)?;
+            self.check_image(self.suffix.as_slice(), g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            return Err(unresolved());
+        }
+        self.state = FixturePrivateAppendState::Barriered;
+        Ok(())
+    }
+    pub fn readback(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ByteBuffer<'a>> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::Barriered {
+            return Err(denied());
+        }
+        if let Err(e) = g.check_input_bytes(self.end) {
+            self.latch_unknown();
+            return Err(e);
+        }
+        let mut output = match ByteBuffer::allocate(g, self.end, false) {
+            Ok(v) => v,
+            Err(e) => {
+                self.latch_unknown();
+                return Err(e);
+            }
+        };
+        let result = (|| {
+            self.check_image(self.suffix.as_slice(), g)?;
+            for _ in 0..self.end {
+                output.try_push(0)?;
+            }
+            g.consume_work(self.end)?;
+            let observation = &self.custody.observation;
+            let witness = &observation.witness;
+            let target = &witness
+                .entries
+                .as_slice()
+                .get(witness.wal_index)
+                .ok_or_else(denied)?
+                .target;
+            observation
+                .inspection
+                .member_path(target.name()?, g, |path, _| {
+                    let (reader, id) = observation.inspection.member_file(path)?;
+                    if id != witness.prior.file || reader.metadata().map_err(io)?.len() != self.end
+                    {
+                        return Err(denied());
+                    }
+                    reader.read_exact_at(output.as_mut_slice(), 0).map_err(io)
+                })?;
+            let prefix = self.custody.bytes();
+            if output.as_slice().get(..prefix.len()) != Some(prefix)
+                || output.as_slice().get(prefix.len()..) != Some(self.suffix.as_slice())
+            {
+                return Err(denied());
+            }
+            self.check_image(self.suffix.as_slice(), g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            output.into_charged().release_checked()?;
+            return Err(unresolved());
+        }
+        self.postimage_custody = Some(output.original_custody());
+        self.state = FixturePrivateAppendState::ReadbackVerified;
+        Ok(output)
+    }
+    pub fn recheck_confirmed_image(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        actual: &ByteBuffer<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::ReadbackVerified {
+            return Err(denied());
+        }
+        let result = (|| {
+            let custody = self.postimage_custody.ok_or_else(denied)?;
+            if !actual.matches_original_custody(custody) || units(actual.len())? != self.end {
+                return Err(denied());
+            }
+            g.consume_work(self.end)?;
+            let prefix = self.custody.bytes();
+            if actual.as_slice().get(..prefix.len()) != Some(prefix)
+                || actual.as_slice().get(prefix.len()..) != Some(self.suffix.as_slice())
+            {
+                return Err(denied());
+            }
+            self.check_image(self.suffix.as_slice(), g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+        }
+        result
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let status = if self.binding(self.selection(), g).is_err() {
+            Err(unresolved())
+        } else {
+            match self.state {
+                FixturePrivateAppendState::Prepared => self.check_image(&[], g),
+                FixturePrivateAppendState::ReadbackVerified => {
+                    self.check_image(self.suffix.as_slice(), g)
+                }
+                _ => Err(unresolved()),
+            }
+        };
+        self.dispose(g, status)
+    }
+    pub fn release_unresolved_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.custody
+            .observation
+            .witness
+            .failed
+            .store(true, Ordering::Release);
+        self.dispose(g, Err(unresolved()))
+    }
+    fn dispose(self, g: &mut RequestGrant<'a>, status: Result<()>) -> Result<()> {
+        let Self {
+            file,
+            suffix,
+            custody,
+            ..
+        } = self;
+        drop(file);
+        let matching = suffix.same_ledger(g);
+        let mut backing = suffix.into_charged();
+        let settlement = if matching {
+            backing.release_checked()
+        } else {
+            backing.retain_unresolved();
+            Err(denied())
+        };
+        let checked = status.and(settlement);
+        custody.observation.dispose_checked(g, checked)
     }
 }
 
@@ -9350,7 +9735,11 @@ mod tests {
 
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     fn actual_retired_witness_case(mode: u8) {
-        let parent = TestPath::new();
+        actual_retired_witness_case_at(mode, TestPath::new());
+    }
+
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    fn actual_retired_witness_case_at(mode: u8, parent: TestPath) {
         let bound = bounds()
             .with(Dimension::MemoryBytes, 1_000_000)
             .with(Dimension::RetainedBytes, 1_000_000)
@@ -9555,6 +9944,127 @@ mod tests {
                         .code();
                     assert_eq!(code, Some(79));
                 }
+                #[cfg(feature = "private-staging-next-dispatch-fixture")]
+                if mode >= 13 {
+                    let custody = match custody.prepare_next_append(wrong, b" next", &mut g) {
+                        Err((owner, _)) => owner,
+                        Ok(_) => panic!("wrong selection accepted for next append"),
+                    };
+                    let custody = match custody.prepare_next_append(next, b"", &mut g) {
+                        Err((owner, _)) => owner,
+                        Ok(_) => panic!("empty suffix accepted"),
+                    };
+                    let mut next_stage = match custody.prepare_next_append(next, b" next", &mut g) {
+                        Ok(stage) => stage,
+                        Err(_) => panic!("exact next append preparation"),
+                    };
+                    assert!(!next_stage.possible_submission());
+                    assert_eq!(next_stage.selection(), next);
+                    assert_eq!(
+                        fs::read(path.join("wal/wal0")).unwrap(),
+                        b"prior wal suffix"
+                    );
+                    assert!(captured.acquire_read(&mut g).is_err());
+                    assert!(captured.acquire_exclusive_observation(&mut g).is_err());
+                    assert!(root.acquire(&mut g).is_err());
+                    assert!(next_stage.append_once(wrong, &mut g).is_err());
+                    assert!(next_stage.barrier(next, &mut g).is_err());
+                    assert!(!next_stage.possible_submission());
+                    if mode == 18 {
+                        let code = std::process::Command::new(std::env::current_exe().unwrap())
+                            .args([
+                                "--ignored",
+                                "--exact",
+                                "filesystem::tests::selected_read_only_exclusive_child",
+                            ])
+                            .env("SDB_EXCLUSIVE_TEST_ROOT", &path)
+                            .env("SDB_EXCLUSIVE_TEST_MODE", "busy")
+                            .status()
+                            .unwrap()
+                            .code();
+                        assert_eq!(code, Some(79));
+                        std::process::exit(78);
+                    }
+                    let expected: &[u8];
+                    if mode == 14 || mode == 19 {
+                        assert!(next_stage.append_inner(next, &mut g, Some(2)).is_err());
+                        assert!(next_stage.possible_submission());
+                        if mode == 19 {
+                            std::process::exit(78);
+                        }
+                        assert!(next_stage.append_once(next, &mut g).is_err());
+                        assert!(next_stage.barrier(next, &mut g).is_err());
+                        assert!(next_stage.release_checked(&mut g).is_err());
+                        expected = b"prior wal suffix n";
+                    } else if mode == 17 {
+                        fs::write(path.join("Store.meta"), b"evil").unwrap();
+                        assert!(next_stage.append_once(next, &mut g).is_err());
+                        assert!(!next_stage.possible_submission());
+                        fs::write(path.join("Store.meta"), b"meta").unwrap();
+                        assert!(next_stage.append_once(next, &mut g).is_err());
+                        assert!(next_stage.release_checked(&mut g).is_err());
+                        expected = b"prior wal suffix";
+                    } else {
+                        next_stage.append_once(next, &mut g).unwrap();
+                        assert!(next_stage.possible_submission());
+                        assert!(next_stage.append_once(next, &mut g).is_err());
+                        if mode == 20 {
+                            std::process::exit(78);
+                        }
+                        if mode == 15 {
+                            fs::write(path.join("wal/wal0"), b"prior wal suffix evil").unwrap();
+                            assert!(next_stage.barrier(next, &mut g).is_err());
+                            fs::write(path.join("wal/wal0"), b"prior wal suffix next").unwrap();
+                            assert!(next_stage.barrier(next, &mut g).is_err());
+                            assert!(next_stage.release_unresolved_checked(&mut g).is_err());
+                        } else {
+                            next_stage.barrier(next, &mut g).unwrap();
+                            assert!(next_stage.barrier(next, &mut g).is_err());
+                            let actual = next_stage.readback(next, &mut g).unwrap();
+                            assert_eq!(actual.as_slice(), b"prior wal suffix next");
+                            assert!(next_stage.readback(next, &mut g).is_err());
+                            next_stage
+                                .recheck_confirmed_image(next, &actual, &mut g)
+                                .unwrap();
+                            if mode == 21 {
+                                std::process::exit(78);
+                            }
+                            if mode == 16 {
+                                let mut sibling = ByteBuffer::allocate(
+                                    &mut g,
+                                    units(actual.len()).unwrap(),
+                                    false,
+                                )
+                                .unwrap();
+                                sibling.try_extend_from_slice(actual.as_slice()).unwrap();
+                                assert!(next_stage
+                                    .recheck_confirmed_image(next, &sibling, &mut g)
+                                    .is_err());
+                                assert!(next_stage
+                                    .recheck_confirmed_image(next, &actual, &mut g)
+                                    .is_err());
+                                sibling.into_charged().release_checked().unwrap();
+                            }
+                            actual.into_charged().release_checked().unwrap();
+                            if mode == 16 {
+                                assert!(next_stage.release_checked(&mut g).is_err());
+                            } else {
+                                next_stage.release_checked(&mut g).unwrap();
+                            }
+                        }
+                        expected = b"prior wal suffix next";
+                    }
+                    assert_eq!(fs::read(path.join("wal/wal0")).unwrap(), expected);
+                    assert_eq!(fs::read(path.join("Store.meta")).unwrap(), b"meta");
+                    captured
+                        .acquire_read(&mut g)
+                        .unwrap()
+                        .release_read_checked(&mut g)
+                        .unwrap();
+                    g.release_checked().unwrap();
+                    assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+                    return;
+                }
                 if mode == 10 {
                     fs::write(path.join("Store.meta"), b"evil").unwrap();
                     assert!(custody.recheck(next, &mut g).is_err());
@@ -9679,6 +10189,62 @@ mod tests {
             actual_retired_witness_case(mode);
         }
     }
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[test]
+    fn selected_next_private_actual_append_once_barrier_and_readback() {
+        for mode in 13..=17 {
+            actual_retired_witness_case(mode);
+        }
+    }
+
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[test]
+    #[ignore = "private actual second-stage subprocess entry"]
+    fn selected_next_private_append_process_child() {
+        let root = std::env::var_os("SDB_NEXT_APPEND_ROOT").unwrap();
+        let mode: u8 = std::env::var("SDB_NEXT_APPEND_MODE")
+            .unwrap()
+            .parse()
+            .unwrap();
+        assert!((18..=21).contains(&mode));
+        actual_retired_witness_case_at(mode, TestPath(PathBuf::from(root)));
+        panic!("expected actual abrupt child exit");
+    }
+
+    #[cfg(feature = "private-staging-next-dispatch-fixture")]
+    #[test]
+    #[ignore = "actual serial next private positional suffix child process interruption"]
+    fn selected_next_private_append_real_process_boundaries() {
+        for (mode, expected) in [
+            (18, &b"prior wal suffix"[..]),
+            (19, &b"prior wal suffix n"[..]),
+            (20, &b"prior wal suffix next"[..]),
+            (21, &b"prior wal suffix next"[..]),
+        ] {
+            let parent = TestPath::new();
+            let code = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::selected_next_private_append_process_child",
+                ])
+                .env("SDB_NEXT_APPEND_ROOT", &parent.0)
+                .env("SDB_NEXT_APPEND_MODE", mode.to_string())
+                .status()
+                .unwrap()
+                .code();
+            assert_eq!(code, Some(78));
+            let root = parent.0.join("store");
+            assert_eq!(fs::read(root.join("wal/wal0")).unwrap(), expected);
+            assert_eq!(fs::read(root.join("Store.meta")).unwrap(), b"meta");
+            assert_eq!(fs::read_dir(root.join("wal")).unwrap().count(), 1);
+            assert_eq!(fs::read_dir(&root).unwrap().count(), 5);
+            let (anchor, _) = checked_file(&root.join("lock"), false).unwrap();
+            lock(&anchor).unwrap();
+            anchor.unlock().unwrap();
+        }
+    }
+
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     #[test]
     #[ignore = "actual independent process exit/replacement after checked physical retirement"]

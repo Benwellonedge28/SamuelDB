@@ -82,6 +82,9 @@ pub use filesystem::FixturePrivateSuccessorObservation;
 #[cfg(feature = "private-staging-next-owner-fixture")]
 pub use filesystem::FixturePrivateNextCustody;
 
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use filesystem::FixturePrivateNextWalAppend;
+
 #[cfg(feature = "d1c-id1")]
 pub use capabilities::Mode3Requirements;
 

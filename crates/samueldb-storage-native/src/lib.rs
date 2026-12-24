@@ -129,3 +129,6 @@ pub use recovery::NativePrivateNextRead;
 
 #[cfg(feature = "private-staging-next-owner-fixture")]
 pub use recovery::NativePrivateNextCustody;
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use recovery::NativePrivateNextWalAppend;

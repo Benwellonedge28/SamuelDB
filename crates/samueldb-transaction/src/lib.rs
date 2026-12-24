@@ -524,3 +524,6 @@ pub use state::{PrivateImportDisposition, RetainedPrivateImportPlan};
 
 #[cfg(feature = "private-staging-next-owner-fixture")]
 pub use state::RetargetedPrivateImportIntent;
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub use state::{PrivateFollowingDispatchExtent, PrivateFollowingStageReplayCandidate};

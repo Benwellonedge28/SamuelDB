@@ -406,3 +406,7 @@ Export `NativePrivateNextRead` only within the separately selected plan-disposit
 ## Rev263 selected actual retained nonserving next custody
 
 Export `NativePrivateNextCustody` solely under the new selected next-owner fixture. Construct only by consuming the existing exact actual fresh physical read owner under the distinct current new Core owner permit; retain unchanged original physical pair, same actual exclusive lock, new independent runtime qualification, and exact next operation. Raw construction and conversion to writable owner refuse; no ordinary dispatch or second append.
+
+## Rev264 exact one-use selected second append owner export
+
+Export `NativePrivateNextWalAppend` only under the separately selected next-dispatch fixture. Construct only from actual retained nonserving next custody and exact genuine Prepared permit with separately validated fresh dispatch lineage. Existing same original physical WAL inode and held exclusive lock persists through provider-only adoption, append/barrier/readback. Raw construction or conversion to general Native writable custody refused; no third operation or ordinary writer/public receipt.

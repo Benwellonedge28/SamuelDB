@@ -3372,6 +3372,20 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &core::sync::atomic::AtomicBool,
     ) -> samueldb_error::Result<usize> {
+        let (n, replay) = self.recover_actual_roster_prefix(current, terminal, g, c)?;
+        replay.release_checked()?;
+        Ok(n)
+    }
+
+    // Return the same strictly checked typed census to a separately qualified
+    // actual post-barrier owner, without rebuilding or discarding it.
+    fn recover_actual_roster_prefix(
+        &self,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        terminal: samueldb_core::PrivateDispatchCommitCoordinates,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<(usize, RecoveredImportStageCandidate<'a>)> {
         import_cancel(c)?;
         let base = self.base_coordinates();
         if !self.prefix.same_ledger(g)
@@ -3484,18 +3498,37 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                         }
                         import_cancel(c)
                     })();
-                    replay.release_checked()?;
-                    checked
+                    match checked {
+                        Ok(()) => Ok(replay),
+                        Err(e) => {
+                            replay.release_checked()?;
+                            Err(e)
+                        }
+                    }
                 })();
-                rows.release_checked()?;
+                if let Err(e) = rows.release_checked() {
+                    if let Ok(replay) = result {
+                        replay.release_checked()?
+                    }
+                    return Err(e);
+                }
                 result
             })();
-            creates.release_checked()?;
+            if let Err(e) = creates.release_checked() {
+                if let Ok(replay) = result {
+                    replay.release_checked()?
+                }
+                return Err(e);
+            }
             result
         })();
-        retained.release_checked()?;
-        result?;
-        Ok(committed)
+        if let Err(e) = retained.release_checked() {
+            if let Ok(replay) = result {
+                replay.release_checked()?
+            }
+            return Err(e);
+        }
+        Ok((committed, result?))
     }
 }
 
@@ -3917,6 +3950,32 @@ mod roster_disposition_tests {
             2
         );
         assert_eq!(plan.operations()[1].binding().tx, b2.tx);
+        // Pure typed census test (not a physical assertion): the same strict
+        // helper returns both exact outcome records to the selected postbarrier
+        // owner rather than reducing them to a count. Altering only the
+        // earlier operation must refuse even with unchanged final terminal.
+        #[cfg(feature = "private-staging-next-dispatch-fixture")]
+        let plan = {
+            let mut plan = plan;
+            let (count, replay) = plan
+                .recover_actual_roster_prefix(&complete, last_terminal, &mut g, &c)
+                .unwrap();
+            assert_eq!(count, 2);
+            assert_eq!(replay.coordinates(), (3, 1, 2));
+            for (b, expected_pos, expected_ordinal) in [(b1, 2, 6), (b2, 3, 9)] {
+                assert!(
+                    matches!(replay.rows().inspect_candidate(b.key,Some(b.digest),&mut g).unwrap(),crate::ReplayLookup::KnownDecision(crate::TerminalCandidate::Committed{position,location}) if position==expected_pos&&location.ordinal==expected_ordinal)
+                );
+            }
+            replay.release_checked().unwrap();
+            let old = plan.operations.as_slice()[0].tx;
+            plan.operations.as_mut_slice()[0].tx = [0x99; 16];
+            assert!(plan
+                .recover_actual_roster_prefix(&complete, last_terminal, &mut g, &c)
+                .is_err());
+            plan.operations.as_mut_slice()[0].tx = old;
+            plan
+        };
         // Pure hypothetical encoder regression: encode only the second
         // planned range onto the first image, preserving its exact prefix
         // and producing precisely the same independently checked complete
@@ -4022,13 +4081,96 @@ pub struct RetargetedPrivateImportIntent<'h, 'a> {
     unresolved: bool,
 }
 #[cfg(feature = "private-staging-next-owner-fixture")]
+trait NextRuntimePermit<'a> {
+    fn identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a>;
+    fn predecessor_identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a>;
+    fn original_identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a>;
+    fn original(&self) -> samueldb_core::context::OriginalOperation<'_>;
+    fn previous(&self) -> samueldb_core::context::OriginalOperation<'_>;
+    fn next(&self) -> samueldb_core::context::OriginalOperation<'_>;
+    fn terminal(&self) -> samueldb_core::PrivateDispatchCommitCoordinates;
+    fn prior_terminal(&self) -> samueldb_core::PrivateStageCommitCoordinates;
+    fn settlement_id(&self) -> [u8; 16];
+    fn basis(&self) -> &[u8];
+    fn record(&self) -> &[u8];
+    fn next_record(&self) -> &[u8];
+    fn committed_count(&self) -> u64;
+    fn total_count(&self) -> u64;
+    fn child_sequence(&self) -> u64;
+    fn same_ledger(&self, g: &samueldb_resource::RequestGrant<'a>) -> bool;
+    fn validate_current(&self) -> samueldb_error::Result<()>;
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+macro_rules! next_runtime_permit {
+    ($permit:ident) => {
+        impl<'p, 'a> NextRuntimePermit<'a> for samueldb_core::$permit<'p, 'a> {
+            fn identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a> {
+                self.identity()
+            }
+            fn predecessor_identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a> {
+                self.predecessor_identity()
+            }
+            fn original_identity(&self) -> &samueldb_core::database_id::DurableIdentity<'_, 'a> {
+                self.original_identity()
+            }
+            fn original(&self) -> samueldb_core::context::OriginalOperation<'_> {
+                self.original()
+            }
+            fn previous(&self) -> samueldb_core::context::OriginalOperation<'_> {
+                self.previous()
+            }
+            fn next(&self) -> samueldb_core::context::OriginalOperation<'_> {
+                self.next()
+            }
+            fn terminal(&self) -> samueldb_core::PrivateDispatchCommitCoordinates {
+                self.terminal()
+            }
+            fn prior_terminal(&self) -> samueldb_core::PrivateStageCommitCoordinates {
+                self.prior_terminal()
+            }
+            fn settlement_id(&self) -> [u8; 16] {
+                self.settlement_id()
+            }
+            fn basis(&self) -> &[u8] {
+                self.basis()
+            }
+            fn record(&self) -> &[u8] {
+                self.record()
+            }
+            fn next_record(&self) -> &[u8] {
+                self.next_record()
+            }
+            fn committed_count(&self) -> u64 {
+                self.committed_count()
+            }
+            fn total_count(&self) -> u64 {
+                self.total_count()
+            }
+            fn child_sequence(&self) -> u64 {
+                self.child_sequence()
+            }
+            fn same_ledger(&self, g: &samueldb_resource::RequestGrant<'a>) -> bool {
+                self.same_ledger(g)
+            }
+            fn validate_current(&self) -> samueldb_error::Result<()> {
+                self.validate_current()
+            }
+        }
+    };
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+next_runtime_permit!(PrivateNextOwnerPermit);
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+next_runtime_permit!(PrivateNextDispatchPermit);
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
 impl<'h, 'a> RetainedPrivateImportPlan<'h, 'a> {
     /// Independently derive the exact first remaining planned operation
     /// from the original retained immutable roster under a genuine fresh
     /// selected next-owner permit, not from caller-supplied replacement.
     fn validate_next_owner(
         &self,
-        p: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        p: &impl NextRuntimePermit<'a>,
         current: &samueldb_wal::SegmentScan<'_, 'a>,
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &core::sync::atomic::AtomicBool,
@@ -4286,6 +4428,15 @@ impl<'a> RetargetedPrivateImportIntent<'_, 'a> {
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &core::sync::atomic::AtomicBool,
     ) -> samueldb_error::Result<()> {
+        self.recheck_runtime(p, current, g, c)
+    }
+    fn recheck_runtime(
+        &self,
+        p: &impl NextRuntimePermit<'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
         p.validate_current()?;
         import_cancel(c)?;
         let retained = self.retained.as_ref().ok_or_else(crate::replay_denied)?;
@@ -4346,5 +4497,288 @@ impl Drop for RetargetedPrivateImportIntent<'_, '_> {
         if self.retained.is_some() || self.image.is_some() || self.record.is_some() {
             self.retain_unresolved()
         }
+    }
+}
+
+/// Exact borrowed previously qualified second prospective extent under the
+/// current separate dispatch Prepared permit. No physical append token,
+/// barrier, terminal result or Model installation.
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+pub struct PrivateFollowingDispatchExtent<'v, 'a> {
+    prefix: &'v [u8],
+    suffix: &'v [u8],
+    bytes: &'v [u8],
+    digest: [u8; 32],
+    coordinates: (u64, u64, u128),
+    operation: &'v PlannedPrivateImportOperation<'a>,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'v, 'a> PrivateFollowingDispatchExtent<'v, 'a> {
+    pub fn prefix(&self) -> &'v [u8] {
+        self.prefix
+    }
+    pub fn suffix(&self) -> &'v [u8] {
+        self.suffix
+    }
+    pub fn bytes(&self) -> &'v [u8] {
+        self.bytes
+    }
+    pub fn expected_digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+    pub fn operation(&self) -> &'v PlannedPrivateImportOperation<'a> {
+        self.operation
+    }
+}
+
+/// Strict actual independently read complete two-row selected replay owner
+/// evidence. Native separately proves real append and barrier; static owner
+/// separately rechecks current Security and Core exact Pending operation.
+/// No recovered serving Catalog/Model root, public receipt, third dispatch
+/// or retirement capability is carried by this value.
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+#[must_use]
+pub struct PrivateFollowingStageReplayCandidate<'a> {
+    replay: RecoveredImportStageCandidate<'a>,
+    actual: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    key: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    store: [u8; 16],
+    client: [u8; 16],
+    terminal: samueldb_core::PrivateDispatchCommitCoordinates,
+    digest: [u8; 32],
+    unresolved: bool,
+}
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'a> PrivateFollowingStageReplayCandidate<'a> {
+    pub fn binding(&self) -> crate::RowReplayBinding<'_> {
+        crate::RowReplayBinding {
+            key: crate::ReplayKey {
+                store: self.store,
+                tenant: self.store,
+                client: self.client,
+                window: 1,
+                kind: "d1c.write",
+                key: self.key.as_slice(),
+            },
+            tx: self.terminal.transaction,
+            digest: self.digest,
+        }
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.replay.coordinates()
+    }
+    pub fn committed_count(&self) -> usize {
+        self.replay.rows().len()
+    }
+    pub fn private_commit_coordinates(&self) -> samueldb_core::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub fn actual_bytes(&self) -> &[u8] {
+        self.actual.as_slice()
+    }
+    pub fn location(&self) -> crate::ReservationLocation {
+        crate::ReservationLocation {
+            writer: self.terminal.wal_writer,
+            object: self.terminal.wal_object,
+            ordinal: self.terminal.wal_ordinal,
+        }
+    }
+    pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
+        self.replay.creates.0.retain_unresolved();
+        self.replay.rows.retain_unresolved();
+        self.actual.retain_unresolved();
+        self.key.retain_unresolved();
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        if self.unresolved {
+            return Err(crate::replay_denied());
+        }
+        self.replay
+            .release_checked()
+            .and(self.actual.release_checked())
+            .and(self.key.release_checked())
+    }
+}
+
+#[cfg(feature = "private-staging-next-dispatch-fixture")]
+impl<'a> RetargetedPrivateImportIntent<'_, 'a> {
+    /// Genuine new selected Prepared attempt controls this exact second
+    /// prospective extent. The previously independent actual prior image is
+    /// rechecked strictly against the complete retained original roster and
+    /// fresh runtime identity; do not accept prospective backing as prior.
+    pub fn prepare_next_dispatch<'v>(
+        &'v self,
+        p: &'v samueldb_core::PrivateNextDispatchPermit<'_, 'a>,
+        current: &'v samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateFollowingDispatchExtent<'v, 'a>> {
+        if p.phase() != samueldb_core::PrivateNextDispatchPhase::Prepared {
+            return Err(crate::replay_denied());
+        }
+        self.recheck_runtime(p, current, g, c)?;
+        let prefix = self.prefix().ok_or_else(crate::replay_denied)?;
+        if core::ptr::eq(current.bytes(), prefix) {
+            return Err(crate::replay_denied());
+        }
+        let suffix = self.suffix().ok_or_else(crate::replay_denied)?;
+        let bytes = self.bytes().ok_or_else(crate::replay_denied)?;
+        let digest = self.expected_digest().ok_or_else(crate::replay_denied)?;
+        let coordinates = self.coordinates().ok_or_else(crate::replay_denied)?;
+        let operation = self.operation().ok_or_else(crate::replay_denied)?;
+        if suffix.is_empty()
+            || coordinates.0 != operation.proposed_position()
+            || p.terminal().position.checked_add(1) != Some(coordinates.0)
+            || p.terminal().wal_ordinal.checked_add(1) != Some(operation.first)
+            || p.committed_count() != 1
+        {
+            return Err(crate::replay_denied());
+        }
+        p.validate_current()?;
+        import_cancel(c)?;
+        Ok(PrivateFollowingDispatchExtent {
+            prefix,
+            suffix,
+            bytes,
+            digest,
+            coordinates,
+            operation,
+        })
+    }
+
+    /// Verify the real independently observed post-write scan only under
+    /// genuine Pending. Typed actual complete committed selected roster is
+    /// retained, including exact prior create and both row operation outcomes.
+    /// A projected expected extent alone cannot produce a positive result.
+    pub fn verify_written_next_dispatch(
+        &self,
+        p: &samueldb_core::PrivateNextDispatchPermit<'_, 'a>,
+        prior: &samueldb_wal::SegmentScan<'_, 'a>,
+        observed: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateFollowingStageReplayCandidate<'a>> {
+        if p.phase() != samueldb_core::PrivateNextDispatchPhase::DispatchPending {
+            return Err(crate::replay_denied());
+        }
+        self.recheck_runtime(p, prior, g, c)?;
+        let prospective = self.bytes().ok_or_else(crate::replay_denied)?;
+        let prefix = self.prefix().ok_or_else(crate::replay_denied)?;
+        let expected = self.expected_digest().ok_or_else(crate::replay_denied)?;
+        let coordinates = self.coordinates().ok_or_else(crate::replay_denied)?;
+        let op = self.operation().ok_or_else(crate::replay_denied)?;
+        let b = op.binding();
+        let previous = p.terminal();
+        if core::ptr::eq(prior.bytes(), prefix)
+            || core::ptr::eq(observed.bytes(), prospective)
+            || core::ptr::eq(observed.bytes(), prior.bytes())
+            || !observed.same_ledger(g)
+            || prior.context() != observed.context()
+            || !observed.complete()
+            || observed.sealed()
+            || observed.has_open_batch()
+            || observed.last_commit() != coordinates.0
+            || observed.observed_digest() != expected
+            || !import_bytes_equal(observed.bytes(), prospective, g, c)?
+            || p.committed_count() != 1
+            || previous.position.checked_add(1) != Some(op.position)
+            || previous.wal_ordinal.checked_add(1) != Some(op.first)
+        {
+            return Err(crate::replay_denied());
+        }
+        let last = observed
+            .records()
+            .last()
+            .ok_or_else(crate::replay_corrupt)?;
+        let samueldb_wal::Record::Commit(commit) = last.record() else {
+            return Err(crate::replay_corrupt());
+        };
+        let effect_count = u64::from(commit.count)
+            .checked_sub(1)
+            .ok_or_else(crate::replay_corrupt)?;
+        if commit.tx != b.tx
+            || commit.digest != b.digest
+            || commit.position != op.position
+            || commit.first != op.first
+            || commit.last.checked_add(1) != Some(last.ordinal())
+            || last.ordinal() != op.terminal
+            || effect_count == 0
+            || previous
+                .wal_ordinal
+                .checked_add(effect_count)
+                .and_then(|n| n.checked_add(2))
+                != Some(last.ordinal())
+            || previous.wal_writer != observed.context().writer
+            || previous.wal_object != observed.context().object
+            || previous.transaction == b.tx
+        {
+            return Err(crate::replay_denied());
+        }
+        let terminal = samueldb_core::PrivateDispatchCommitCoordinates {
+            transaction: commit.tx,
+            position: commit.position,
+            wal_writer: observed.context().writer,
+            wal_object: observed.context().object,
+            wal_ordinal: last.ordinal(),
+            effect_count,
+        };
+        let retained = self.retained.as_ref().ok_or_else(crate::replay_denied)?;
+        let plan = &retained
+            .intent
+            .as_ref()
+            .ok_or_else(crate::replay_denied)?
+            .plan;
+        // Independently digest/replay the entire original create and both
+        // exact committed row requests, not this last commit in isolation.
+        let (n, replay) = plan.recover_actual_roster_prefix(observed, terminal, g, c)?;
+        let typed = (|| {
+            if n != 2
+                || replay.coordinates() != coordinates
+                || !matches!(replay.rows().inspect_candidate(b.key,Some(b.digest),g)?,crate::ReplayLookup::KnownDecision(crate::TerminalCandidate::Committed{position,location})if position==terminal.position&&location.writer==terminal.wal_writer&&location.object==terminal.wal_object&&location.ordinal==terminal.wal_ordinal)
+            {
+                return Err(crate::replay_denied());
+            }
+            p.validate_current()?;
+            import_cancel(c)
+        })();
+        if let Err(e) = typed {
+            replay.release_checked()?;
+            return Err(e);
+        }
+        let actual = match copy_import_bytes(observed.bytes(), g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                replay.release_checked()?;
+                return Err(e);
+            }
+        };
+        let key = match copy_import_bytes(b.key.key, g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                actual.release_checked().and(replay.release_checked())?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = p.validate_current().and(import_cancel(c)) {
+            actual
+                .release_checked()
+                .and(key.release_checked())
+                .and(replay.release_checked())?;
+            return Err(e);
+        }
+        Ok(PrivateFollowingStageReplayCandidate {
+            replay,
+            actual,
+            key,
+            store: b.key.store,
+            client: b.key.client,
+            terminal,
+            digest: b.digest,
+            unresolved: false,
+        })
     }
 }
