@@ -114,3 +114,8 @@ pub use samueldb_core::{
 pub use samueldb_core::{
     PrivateDispatchPermit, PrivateDispatchPhase, PrivateStageCommitCoordinates,
 };
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use samueldb_core::{
+    PrivateDispatchCommitCoordinates, PrivatePostStagePermit, PrivatePostStagePhase,
+};

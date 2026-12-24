@@ -63,3 +63,9 @@ pub use validation::import_mapping::{
     ImportMappedObject, ImportMappedShape, ImportMappingScope, ImportObject, ImportObjectMatch,
     ImportObjectShape, ValidatedImportMapping,
 };
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use transaction::{
+    RecoveredPrivateCatalog, RecoveredPrivateDescriptor, RecoveredPrivateDescriptorInput,
+    RecoveredPrivateFieldInput, RecoveredPrivateShapeInput,
+};

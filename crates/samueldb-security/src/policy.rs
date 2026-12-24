@@ -1874,4 +1874,231 @@ mod private_execution_policy_tests {
         g.release_checked().unwrap();
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }
+
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    #[test]
+    fn independent_postterminal_recovery_and_retirement_rights_exact_one_use() {
+        let l = ResourceLedger::new(budget(100000));
+        let mut g = l.admit(Estimate::known(budget(100000))).unwrap();
+        let s = PrivatePostterminalScope {
+            stage: scope(),
+            committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                transaction: [22; 16],
+                position: 2,
+                wal_writer: [23; 16],
+                wal_object: 1,
+                wal_ordinal: 6,
+                effect_count: 1,
+            },
+            recovered_basis: b"independently reviewed actual committed postimage",
+            recovery_principal: [24; 16],
+            recovery_policy_revision: 4,
+        };
+        for (recover, retire) in [(false, false), (true, false), (false, true), (true, true)] {
+            let p = PrivatePostterminalPolicy::new(
+                s,
+                crate::PrivatePostterminalRights::new(recover, retire),
+                &mut g,
+            )
+            .unwrap();
+            assert_eq!(p.check_scope(s, false, &mut g).is_ok(), recover);
+            assert_eq!(p.check_scope(s, true, &mut g).is_ok(), recover && retire);
+            assert!(p.bind_retirement_once().is_err());
+            assert_eq!(p.bind_once().is_ok(), recover);
+            assert!(p.bind_once().is_err());
+            assert_eq!(p.bind_retirement_once().is_ok(), recover && retire);
+            assert_eq!(p.retirement_bound(), recover && retire);
+            assert!(p.bind_retirement_once().is_err());
+            p.revoke();
+            assert!(p.check_scope(s, false, &mut g).is_err());
+            assert!(p.check_scope(s, true, &mut g).is_err());
+        }
+        let p = PrivatePostterminalPolicy::new(
+            s,
+            crate::PrivatePostterminalRights::new(true, true),
+            &mut g,
+        )
+        .unwrap();
+        for changed in [
+            PrivatePostterminalScope {
+                recovery_principal: [25; 16],
+                ..s
+            },
+            PrivatePostterminalScope {
+                recovery_policy_revision: 5,
+                ..s
+            },
+            PrivatePostterminalScope {
+                recovered_basis: b"substitute bytes",
+                ..s
+            },
+            PrivatePostterminalScope {
+                committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                    position: 3,
+                    ..s.committed
+                },
+                ..s
+            },
+            PrivatePostterminalScope {
+                committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                    effect_count: 2,
+                    ..s.committed
+                },
+                ..s
+            },
+            PrivatePostterminalScope {
+                stage: PrivateExecutionScope {
+                    successor_policy_revision: 8,
+                    ..s.stage
+                },
+                ..s
+            },
+            PrivatePostterminalScope {
+                stage: PrivateExecutionScope {
+                    record: b"changed record",
+                    ..s.stage
+                },
+                ..s
+            },
+        ] {
+            assert!(p.check_scope(changed, false, &mut g).is_err());
+        }
+        let small = ResourceLedger::new(budget(1));
+        let mut sg = small.admit(Estimate::known(budget(1))).unwrap();
+        assert!(p.check_scope(s, false, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}
+
+/// Independently reviewed postterminal target scope. Prior execution metadata
+/// is retained as inert identity only: neither its one-use authorization nor
+/// its policy revocation state grants or retroactively denies a known commit.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivatePostterminalScope<'s> {
+    pub stage: PrivateExecutionScope<'s>,
+    pub committed: samueldb_core::PrivateDispatchCommitCoordinates,
+    pub recovered_basis: &'s [u8],
+    pub recovery_principal: [u8; 16],
+    pub recovery_policy_revision: u64,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl PrivatePostterminalScope<'_> {
+    fn validate(&self, grant: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        self.stage.validate(grant)?;
+        let n = crate::units(self.recovered_basis.len())?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n.checked_add(1).ok_or_else(denied)?)?;
+        let c = self.committed;
+        if c.transaction == [0; 16]
+            || c.position == 0
+            || c.wal_writer == [0; 16]
+            || c.wal_object == 0
+            || c.effect_count == 0
+            || c.effect_count
+                .checked_add(2)
+                .is_none_or(|v| c.wal_ordinal < v)
+            || self.recovered_basis.is_empty()
+            || self.recovery_principal == [0; 16]
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+
+/// Current independent selected target recovery/retirement policy. A
+/// structural scope is not authority until genuine exact current private
+/// ownership permits bind it. No general Model publication.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct PrivatePostterminalPolicy<'s> {
+    scope: PrivatePostterminalScope<'s>,
+    rights: crate::PrivatePostterminalRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+    retirement_bound: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'s> PrivatePostterminalPolicy<'s> {
+    pub fn new(
+        scope: PrivatePostterminalScope<'s>,
+        rights: crate::PrivatePostterminalRights,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(grant)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+            retirement_bound: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
+    pub(crate) fn current(&self, retiring: bool) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire)
+            || (retiring && !self.rights.permits_retirement())
+            || (!retiring && !self.rights.permits_recovery())
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current(false)?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current(false)
+    }
+    pub(crate) fn bind_retirement_once(&self) -> Result<()> {
+        self.current(true)?;
+        if !self.bound.load(std::sync::atomic::Ordering::Acquire) {
+            return Err(denied());
+        }
+        self.retirement_bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current(true)
+    }
+    pub(crate) fn retirement_bound(&self) -> bool {
+        self.retirement_bound
+            .load(std::sync::atomic::Ordering::Acquire)
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivatePostterminalScope<'_>,
+        retiring: bool,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current(retiring)?;
+        observed.validate(grant)?;
+        let n = crate::units(self.scope.recovered_basis.len())?
+            .checked_add(crate::units(self.scope.stage.handoff.plan.len())?)
+            .and_then(|v| v.checked_add(u64::try_from(self.scope.stage.record.len()).ok()?))
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current(retiring)
+    }
 }

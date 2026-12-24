@@ -394,3 +394,7 @@ Expose opaque NativePrivateSuccessorCustody only under existing selected process
 ## Rev260 selected private physical export
 
 Export inert NativePriorAppendProvenance only under existing process diagnostic scope, and NativePrivateWritableCustody / NativePrivateWalAppend only under the new separately selected private-staging-dispatch-fixture. Neither ordinary D1C nor process-only/relocation/historical observation gains writable adoption. Actual current private Core permit is forwarded solely via existing StorageAPI dependency, and actual selected Platform private provider via existing Platform edge. No general writer, raw descriptor, public effect receipt or production claim.
+
+## Rev261 exact private row retirement export
+
+Export `NativePrivateRowRetired` and distinct unresolved `NativePrivateRowRetirementHeld` only under the selected private row-recovery profile. An actual private stage must successfully pass the exact distinct postoutcome retirement permit, consume its owned checked actual Platform witness and release physical exclusive custody before this move-only inert provenance is returned. Neither its coordinates nor digest grant an ordinary or further private write. Compile-negative construction and exact linked host tests are distinct evidence.

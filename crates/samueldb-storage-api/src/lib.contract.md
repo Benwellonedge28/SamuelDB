@@ -335,3 +335,7 @@ Only under relocation-authority-fixture, reexport the existing Core projections 
 ## Rev260 opaque selected Core dispatch permit reexport
 
 Reexport exact existing Core PrivateDispatchPermit, PrivateDispatchPhase and PrivateStageCommitCoordinates only under the new private-staging-dispatch-fixture. No wrapper, caller bool, permit construction, grant/claim/ordinary writer authority or direct dependency addition. Existing D1C exports unchanged. Doc79 CONT-02/04/06.
+
+## Rev261 selected Core post-stage identity reexports
+
+Under `private-staging-row-recovery-fixture` only, forward the actual opaque Core `PrivatePostStagePermit`, its phase and inert typed row commit coordinates. The original dispatch permit is not current after its callback; this separate Recovery or Retirement permit, including its current owner/Registry state, is never reconstructed by StorageAPI. No authority or effect is inferred from raw commit coordinates.

@@ -2642,3 +2642,525 @@ impl<'h, 'a> PrivateNextStageIntent<'h, 'a> {
         })
     }
 }
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'a> PrivateStageReplayCandidate<'a> {
+    // Independently captured physical bytes, not the retained candidate's
+    // backing; the actual Native read and barrier remain the physical owner.
+    fn validate_recovery(
+        &self,
+        intent: &PrivateNextStageIntent<'_, 'a>,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        p.validate_current()?;
+        import_cancel(c)?;
+        let id = p.identity();
+        let old = p.original_identity();
+        let next = p.next();
+        let b = self.binding();
+        let planned = intent.operation().binding();
+        if p.phase() != samueldb_core::PrivatePostStagePhase::Recovery
+            || !p.same_ledger(g)
+            || !self.actual.same_ledger(g)
+            || !self.key.same_ledger(g)
+            || !intent.successor.same_instance(id.instance())
+            || !intent.original.same_instance(old.instance())
+            || id.store_id() != intent.store
+            || old.store_id() != intent.store
+            || id.provider() != intent.successor_provider
+            || id.generation() != intent.successor_generation
+            || old.provider() != intent.original_provider
+            || old.generation() != intent.original_generation
+            || p.original().scope() != intent.original_scope
+            || next.scope() != intent.next_scope
+            || p.child_sequence() != intent.child
+            || p.settlement_id() != intent.settlement
+            || p.prior_terminal() != intent.terminal
+            || p.terminal() != self.terminal
+            || !intent.basis.same_ledger(g)
+            || !intent.record.same_ledger(g)
+            || !import_bytes_equal(intent.basis.as_slice(), p.basis(), g, c)?
+            || !import_bytes_equal(intent.record.as_slice(), p.record(), g, c)?
+            || next.store_id().bytes() != b.key.store
+            || next.scope().tenant() != b.key.tenant
+            || next.scope().client() != b.key.client
+            || next.kind() != b.key.kind
+            || next.window() != b.key.window
+            || next.digest() != b.digest
+            || !import_bytes_equal(next.key(), b.key.key, g, c)?
+            || planned.tx != b.tx
+            || planned.digest != b.digest
+            || planned.key.store != b.key.store
+            || planned.key.tenant != b.key.tenant
+            || planned.key.client != b.key.client
+            || planned.key.window != b.key.window
+            || planned.key.kind != b.key.kind
+            || !import_bytes_equal(planned.key.key, b.key.key, g, c)?
+            || self.coordinates() != intent.proposed_coordinates()
+            || !current.same_ledger(g)
+            || current.context() != intent.plan.context
+            || !current.complete()
+            || current.sealed()
+            || current.has_open_batch()
+            || current.last_commit() != self.position()
+            || core::ptr::eq(current.bytes(), self.actual_bytes())
+            || !import_bytes_equal(current.bytes(), self.actual_bytes(), g, c)?
+            || !self.replay.creates().complete_candidate()
+            || self.replay.rows().is_blocked()
+            || self.replay.rows().len() != 1
+        {
+            return Err(crate::replay_denied());
+        }
+        let original = p.original();
+        let entry = self
+            .replay
+            .creates()
+            .entries()
+            .last()
+            .ok_or_else(crate::replay_corrupt)?;
+        let cb = entry.binding();
+        let prior = p.prior_terminal();
+        if original.store_id().bytes() != cb.key.store
+            || original.scope().tenant() != cb.key.tenant
+            || original.scope().client() != cb.key.client
+            || original.window() != cb.key.window
+            || original.kind() != cb.key.kind
+            || original.digest() != cb.digest
+            || !import_bytes_equal(original.key(), cb.key.key, g, c)?
+            || cb.tx != prior.transaction
+            || cb.object != prior.object
+            || !matches!(entry.terminal(),Some(crate::TerminalCandidate::Committed{position,location}) if position==prior.position&&location.writer==prior.wal_writer&&location.object==prior.wal_object&&location.ordinal==prior.wal_ordinal)
+        {
+            return Err(crate::replay_denied());
+        }
+        let last = current.records().last().ok_or_else(crate::replay_corrupt)?;
+        let samueldb_wal::Record::Commit(commit) = last.record() else {
+            return Err(crate::replay_corrupt());
+        };
+        if last.ordinal() != self.terminal.wal_ordinal
+            || commit.position != self.terminal.position
+            || commit.tx != self.terminal.transaction
+            || commit.digest != b.digest
+            || u64::from(commit.count).checked_sub(1) != Some(self.effect_count())
+        {
+            return Err(crate::replay_denied());
+        }
+        if !matches!(self.replay.rows().inspect_candidate(b.key,Some(b.digest),g)?,crate::ReplayLookup::KnownDecision(crate::TerminalCandidate::Committed{position,location}) if position==self.position()&&location==self.location())
+        {
+            return Err(crate::replay_denied());
+        }
+        p.validate_current()?;
+        import_cancel(c)
+    }
+
+    /// Recover permanent logical Catalog owner state from the actual exact
+    /// post-stage scan. Distinct from replay proposal and ordinary create.
+    pub fn recover_catalog<'h>(
+        &self,
+        intent: &PrivateNextStageIntent<'h, 'a>,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<samueldb_catalog::RecoveredPrivateCatalog<'h, 'a>> {
+        use samueldb_catalog::{
+            RecoveredPrivateCatalog, RecoveredPrivateDescriptorInput, RecoveredPrivateFieldInput,
+            RecoveredPrivateShapeInput,
+        };
+        use samueldb_storage_api::D1cDecodedShape;
+        use samueldb_wal::Record;
+        self.validate_recovery(intent, p, current, g, c)?;
+        let mut catalog =
+            RecoveredPrivateCatalog::begin_recovery(p, &intent.successor, self.coordinates(), g)?;
+        let build = (|| {
+            for entry in self.replay.creates().entries() {
+                import_cancel(c)?;
+                let b = entry.binding();
+                let Some(crate::TerminalCandidate::Committed { position, location }) =
+                    entry.terminal()
+                else {
+                    return Err(crate::replay_corrupt());
+                };
+                let idx =
+                    usize::try_from(location.ordinal).map_err(|_| crate::replay_exhausted())?;
+                let commit_record = current
+                    .records()
+                    .get(idx)
+                    .ok_or_else(crate::replay_corrupt)?;
+                let Record::Commit(commit) = commit_record.record() else {
+                    return Err(crate::replay_corrupt());
+                };
+                if commit_record.ordinal() != location.ordinal
+                    || commit.tx != b.tx
+                    || commit.digest != b.digest
+                    || commit.position != position
+                {
+                    return Err(crate::replay_corrupt());
+                }
+                let midx = usize::try_from(
+                    commit
+                        .first
+                        .checked_add(1)
+                        .ok_or_else(crate::replay_exhausted)?,
+                )
+                .map_err(|_| crate::replay_exhausted())?;
+                let Record::Mutation(m) = current
+                    .records()
+                    .get(midx)
+                    .ok_or_else(crate::replay_corrupt)?
+                    .record()
+                else {
+                    return Err(crate::replay_corrupt());
+                };
+                if m.tx != b.tx || m.object != b.object {
+                    return Err(crate::replay_corrupt());
+                }
+                let d = samueldb_storage_api::decode_d1c_descriptor(m.value, g, c)?;
+                let decode = |n: u64| {
+                    samueldb_model::DeclaredType::decode_d1c_code(
+                        u8::try_from(n).map_err(|_| crate::replay_corrupt())?,
+                    )
+                };
+                let mut fields = g.try_retained_vector::<RecoveredPrivateFieldInput<'_>>(0)?;
+                let built = (|| {
+                    let shape = match d.shape() {
+                        D1cDecodedShape::Kv {
+                            key_type,
+                            value_type,
+                        } => RecoveredPrivateShapeInput::Kv {
+                            key: decode(key_type)?,
+                            value: decode(value_type)?,
+                        },
+                        D1cDecodedShape::Relation {
+                            primary,
+                            fields: mut cursor,
+                        } => {
+                            // Exact field count pass; no uncharged growth.
+                            let mut count = 0u64;
+                            while cursor.next(g, c)?.is_some() {
+                                count = count.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+                            }
+                            cursor.finish()?;
+                            // Replace zero-length ticket only after checked release.
+                            let mut owned = g.try_retained_vector(count)?;
+                            let D1cDecodedShape::Relation {
+                                fields: mut cursor, ..
+                            } = d.shape()
+                            else {
+                                owned.release_checked()?;
+                                return Err(crate::replay_corrupt());
+                            };
+                            let parsed = (|| {
+                                while let Some(f) = cursor.next(g, c)? {
+                                    let input = RecoveredPrivateFieldInput {
+                                        name: f.name,
+                                        spec: samueldb_model::FieldSpec::projected(
+                                            f.id,
+                                            decode(f.type_code)?,
+                                            f.nullable,
+                                            f.id == primary,
+                                        )?,
+                                    };
+                                    owned
+                                        .try_push_owned(input)
+                                        .map_err(|_| crate::replay_exhausted())?;
+                                }
+                                cursor.finish()
+                            })();
+                            if let Err(e) = parsed {
+                                owned.release_checked()?;
+                                return Err(e);
+                            }
+                            core::mem::swap(&mut fields, &mut owned);
+                            owned.release_checked()?;
+                            RecoveredPrivateShapeInput::Relation(fields.as_slice())
+                        }
+                    };
+                    catalog.push_replayed(
+                        p,
+                        RecoveredPrivateDescriptorInput {
+                            object: b.object,
+                            position,
+                            epoch: d.epoch(),
+                            transaction: b.tx,
+                            digest: b.digest,
+                            key: b.key.key,
+                            name: d.name(),
+                            bytes: m.value,
+                            shape,
+                        },
+                        g,
+                    )
+                })();
+                fields.release_checked()?;
+                built?;
+            }
+            self.validate_recovery(intent, p, current, g, c)?;
+            catalog.finish_recovery(p, g)
+        })();
+        match build {
+            Ok(()) => Ok(catalog),
+            Err(e) => {
+                catalog.release_checked()?;
+                Err(e)
+            }
+        }
+    }
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+enum RecoveredRowValue<'a> {
+    Kv(samueldb_model::Value<'a>),
+    Relation(samueldb_storage_api::D1cDecodedRow<'a>),
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+struct RecoveredRowInput<'p, 'a> {
+    mutation: samueldb_wal::Mutation<'p>,
+    key: samueldb_model::Value<'a>,
+    value: RecoveredRowValue<'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl RecoveredRowInput<'_, '_> {
+    fn release_checked(self) -> samueldb_error::Result<()> {
+        self.key.release_checked().and(match self.value {
+            RecoveredRowValue::Kv(v) => v.release_checked(),
+            RecoveredRowValue::Relation(r) => r.release_checked(),
+        })
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'a> PrivateStageReplayCandidate<'a> {
+    /// Actual owner adoption: decode every independently checked row from
+    /// current physical replay, not caller row projections or prospective bytes.
+    pub fn recover_model<'h>(
+        &self,
+        intent: &PrivateNextStageIntent<'h, 'a>,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<samueldb_model::RecoveredPrivateModel<'h, 'a>> {
+        let catalog = self.recover_catalog(intent, p, current, g, c)?;
+        let terminal = current.records().last().ok_or_else(crate::replay_corrupt);
+        let checked = (|| {
+            let samueldb_wal::Record::Commit(commit) = terminal?.record() else {
+                return Err(crate::replay_corrupt());
+            };
+            let first = usize::try_from(
+                commit
+                    .first
+                    .checked_add(1)
+                    .ok_or_else(crate::replay_exhausted)?,
+            )
+            .map_err(|_| crate::replay_exhausted())?;
+            let end = usize::try_from(self.terminal.wal_ordinal)
+                .map_err(|_| crate::replay_exhausted())?;
+            let records = current
+                .records()
+                .get(first..end)
+                .ok_or_else(crate::replay_corrupt)?;
+            if u64::try_from(records.len()).map_err(|_| crate::replay_exhausted())?
+                != self.effect_count()
+            {
+                return Err(crate::replay_corrupt());
+            }
+            Ok(records)
+        })();
+        let records = match checked {
+            Ok(v) => v,
+            Err(e) => {
+                catalog.release_checked()?;
+                return Err(e);
+            }
+        };
+        let mut temp = match g.try_retained_vector(self.effect_count()) {
+            Ok(v) => v,
+            Err(e) => {
+                catalog.release_checked()?;
+                return Err(e);
+            }
+        };
+        let parsed = (|| {
+            let mut field_count = 0u64;
+            for rec in records {
+                import_cancel(c)?;
+                p.validate_current()?;
+                g.consume_work(1)?;
+                let samueldb_wal::Record::Mutation(m) = rec.record() else {
+                    return Err(crate::replay_corrupt());
+                };
+                if m.tx != self.terminal.transaction
+                    || m.old_position.is_some()
+                    || m.kind != 1
+                    || m.value_kind != 1
+                {
+                    return Err(crate::replay_corrupt());
+                }
+                // Exact selected contiguous allocation census permits an O(1)
+                // index, without uncharged binary comparisons or fallback.
+                let d = usize::try_from(
+                    u128::from_be_bytes(m.object)
+                        .checked_sub(2)
+                        .ok_or_else(crate::replay_corrupt)?,
+                )
+                .map_err(|_| crate::replay_exhausted())?;
+                let descriptor = catalog.entries().get(d).ok_or_else(crate::replay_corrupt)?;
+                g.consume_work(16)?;
+                if descriptor.object() != m.object {
+                    return Err(crate::replay_corrupt());
+                }
+                let desc = samueldb_storage_api::decode_d1c_descriptor(descriptor.bytes(), g, c)?;
+                let key = samueldb_storage_api::decode_d1c_key(&desc, m.key, g, c)?;
+                let value = match desc.shape() {
+                    samueldb_storage_api::D1cDecodedShape::Kv { .. } => {
+                        samueldb_storage_api::decode_d1c_kv_value(&desc, m.value, g, c)
+                            .map(RecoveredRowValue::Kv)
+                    }
+                    samueldb_storage_api::D1cDecodedShape::Relation { .. } => {
+                        samueldb_storage_api::decode_d1c_row(&desc, m.key, m.value, g, c)
+                            .map(RecoveredRowValue::Relation)
+                    }
+                };
+                let value = match value {
+                    Ok(v) => v,
+                    Err(e) => {
+                        key.release_checked()?;
+                        return Err(e);
+                    }
+                };
+                let row = RecoveredRowInput {
+                    mutation: m,
+                    key,
+                    value,
+                };
+                let count = match &row.value {
+                    RecoveredRowValue::Kv(_) => Ok(field_count),
+                    RecoveredRowValue::Relation(r) => u64::try_from(r.fields().len())
+                        .map_err(|_| crate::replay_exhausted())
+                        .and_then(|n| {
+                            field_count
+                                .checked_add(n)
+                                .ok_or_else(crate::replay_exhausted)
+                        }),
+                };
+                field_count = match count {
+                    Ok(v) => v,
+                    Err(e) => {
+                        row.release_checked()?;
+                        return Err(e);
+                    }
+                };
+                if let Err(row) = temp.try_push_owned(row) {
+                    row.release_checked()?;
+                    return Err(crate::replay_exhausted());
+                }
+            }
+            Ok(field_count)
+        })();
+        // Keep the Catalog in a local option so only the actual Model owner
+        // consumes it, and every pre-adoption failure can explicitly release.
+        let mut catalog = Some(catalog);
+        let adopted = (|| {
+            let mut fields = g.try_retained_vector(parsed?)?;
+            let result = (|| {
+                for row in temp.as_slice() {
+                    if let RecoveredRowValue::Relation(r) = &row.value {
+                        for f in r.fields() {
+                            import_cancel(c)?;
+                            g.consume_work(1)?;
+                            fields
+                                .try_push_owned(samueldb_model::RecoveredPrivateFieldInput {
+                                    id: f.id(),
+                                    value: f.value(),
+                                })
+                                .map_err(|_| crate::replay_exhausted())?
+                        }
+                    }
+                }
+                let mut inputs = g.try_retained_vector(self.effect_count())?;
+                let build = (|| {
+                    let mut offset = 0usize;
+                    for row in temp.as_slice() {
+                        import_cancel(c)?;
+                        let value = match &row.value {
+                            RecoveredRowValue::Kv(v) => {
+                                samueldb_model::RecoveredPrivateRowValue::Kv(v)
+                            }
+                            RecoveredRowValue::Relation(r) => {
+                                let end = offset
+                                    .checked_add(r.fields().len())
+                                    .ok_or_else(crate::replay_exhausted)?;
+                                let view = fields
+                                    .as_slice()
+                                    .get(offset..end)
+                                    .ok_or_else(crate::replay_corrupt)?;
+                                offset = end;
+                                samueldb_model::RecoveredPrivateRowValue::Relation(view)
+                            }
+                        };
+                        inputs
+                            .try_push_owned(samueldb_model::RecoveredPrivateRowInput {
+                                object: row.mutation.object,
+                                position: self.position(),
+                                old_position: row.mutation.old_position,
+                                canonical_key: row.mutation.key,
+                                canonical_row: row.mutation.value,
+                                key: &row.key,
+                                value,
+                            })
+                            .map_err(|_| crate::replay_exhausted())?;
+                    }
+                    if offset != fields.as_slice().len() {
+                        return Err(crate::replay_corrupt());
+                    }
+                    self.validate_recovery(intent, p, current, g, c)?;
+                    match samueldb_model::RecoveredPrivateModel::adopt_private(
+                        catalog.take().ok_or_else(crate::replay_corrupt)?,
+                        p,
+                        inputs.as_slice(),
+                        g,
+                        c,
+                    ) {
+                        Ok(v) => Ok(v),
+                        Err((e, v)) => {
+                            catalog = Some(v);
+                            Err(e)
+                        }
+                    }
+                })();
+                if let Err(e) = inputs.release_checked() {
+                    if let Ok(mut model) = build {
+                        model.retain_unresolved();
+                    }
+                    return Err(e);
+                }
+                build
+            })();
+            if let Err(e) = fields.release_checked() {
+                if let Ok(mut model) = result {
+                    model.retain_unresolved();
+                }
+                return Err(e);
+            }
+            result
+        })();
+        let mut cleanup = Ok(());
+        while let Some(row) = temp.swap_remove_owned(0) {
+            cleanup = cleanup.and(row.release_checked())
+        }
+        cleanup = cleanup.and(temp.release_checked());
+        if let Some(v) = catalog {
+            cleanup = cleanup.and(v.release_checked())
+        }
+        if let Err(e) = cleanup {
+            if let Ok(mut model) = adopted {
+                model.retain_unresolved();
+            }
+            return Err(e);
+        }
+        adopted
+    }
+}

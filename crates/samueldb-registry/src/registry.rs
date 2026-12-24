@@ -612,6 +612,18 @@ enum PrivateHandoffState {
     PrivateNoSubmission,
     #[cfg(feature = "private-staging-dispatch-fixture")]
     PrivateDispatchUnresolved,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRecoveryPending,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRecovered,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRetirementPending,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowLeaseDisposalPending,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRetiredClaimHeld,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowPostStageUnresolved,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -632,6 +644,14 @@ struct PrivateHandoffRecord<'a> {
     qualified_operation: Option<ChargedBuffer<'a, Vec<u8>>>,
     #[cfg(feature = "private-staging-dispatch-fixture")]
     dispatch_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    recovery_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    retirement_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    row_child_disposal: Option<PrivateDisposalExpectation<'a>>,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    row_lease_disposal: Option<PrivateDisposalExpectation<'a>>,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -655,6 +675,18 @@ impl PrivateHandoffRecord<'_> {
                 | PrivateHandoffState::PrivateNextCommitted
                 | PrivateHandoffState::PrivateNoSubmission
                 | PrivateHandoffState::PrivateDispatchUnresolved
+        ) {
+            return true;
+        }
+        #[cfg(feature = "private-staging-row-recovery-fixture")]
+        if matches!(
+            self.state,
+            PrivateHandoffState::RowRecoveryPending
+                | PrivateHandoffState::RowRecovered
+                | PrivateHandoffState::RowRetirementPending
+                | PrivateHandoffState::RowLeaseDisposalPending
+                | PrivateHandoffState::RowRetiredClaimHeld
+                | PrivateHandoffState::RowPostStageUnresolved
         ) {
             return true;
         }
@@ -848,6 +880,14 @@ impl<'a> Registry<'a> {
             qualified_operation: None,
             #[cfg(feature = "private-staging-dispatch-fixture")]
             dispatch_lineage: None,
+            #[cfg(feature = "private-staging-row-recovery-fixture")]
+            recovery_lineage: None,
+            #[cfg(feature = "private-staging-row-recovery-fixture")]
+            retirement_lineage: None,
+            #[cfg(feature = "private-staging-row-recovery-fixture")]
+            row_child_disposal: None,
+            #[cfg(feature = "private-staging-row-recovery-fixture")]
+            row_lease_disposal: None,
         });
         s.next_lease = next;
         Ok(PrivateHandoff {
@@ -1408,6 +1448,284 @@ impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
             return Err(unavailable());
         }
         h.state = PrivateHandoffState::PrivateDispatchUnresolved;
+        Ok(())
+    }
+}
+
+/// Selected local post-row phase: actual logical recovery is distinct from
+/// checked original owner retirement; neither admits a new private writer.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub enum PrivateRowPhase {
+    Recovery,
+    Retirement,
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
+    fn post_record<'s>(&self, s: &'s mut State<'a>) -> Result<&'s mut LeaseRecord<'a>> {
+        let r = s
+            .book
+            .as_mut_slice()
+            .get_mut(self.slot)
+            .and_then(Option::as_mut)
+            .ok_or_else(unavailable)?;
+        if r.id != self.successor_id
+            || r.key != self.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+        {
+            return Err(unavailable());
+        }
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if h.old_id != self.old_id
+            || h.successor_id != self.successor_id
+            || h.successor_key != self.key
+            || h.settlement != self.settlement
+            || h.qualification_child != Some(self.child)
+            || h.qualified_operation.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok(r)
+    }
+    fn post_expected(phase: PrivateRowPhase) -> PrivateHandoffState {
+        match phase {
+            PrivateRowPhase::Recovery => PrivateHandoffState::PrivateNextCommitted,
+            PrivateRowPhase::Retirement => PrivateHandoffState::RowRecovered,
+        }
+    }
+    fn post_pending(phase: PrivateRowPhase) -> PrivateHandoffState {
+        match phase {
+            PrivateRowPhase::Recovery => PrivateHandoffState::RowRecoveryPending,
+            PrivateRowPhase::Retirement => PrivateHandoffState::RowRetirementPending,
+        }
+    }
+    pub fn preflight_post_owner<Q>(
+        &self,
+        binding: &ActiveBinding<'r, 'a, Q>,
+        child: &RequestGrant<'a>,
+        phase: PrivateRowPhase,
+        grant: &RequestGrant<'a>,
+    ) -> Result<&'r Q> {
+        if !core::ptr::eq(self.root, binding.root)
+            || binding.key != self.key
+            || !self.child.matches_grant(child)
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !s.book.same_ledger(grant) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if r.grant.is_none() || h.state != Self::post_expected(phase) {
+            return Err(unavailable());
+        }
+        Ok(binding.adapter)
+    }
+    /// Original row owner and lease identity, not the earlier create owner.
+    pub fn row_lease_identity(&self) -> Result<PrivateDisposalIdentity<'a>> {
+        let mut s = self.root.lock()?;
+        let r = self.post_record(&mut s)?;
+        if r.handoff.as_ref().ok_or_else(unavailable)?.state != PrivateHandoffState::RowRecovered {
+            return Err(unavailable());
+        }
+        Ok(r.grant
+            .as_ref()
+            .ok_or_else(unavailable)?
+            .private_disposal_identity())
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn begin_post_stage(
+        &self,
+        phase: PrivateRowPhase,
+        exact: &[u8],
+        operation: &[u8],
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        disposal: Option<(
+            PrivateDisposalExpectation<'a>,
+            PrivateDisposalExpectation<'a>,
+        )>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.child.matches_grant(child)
+            || !lineage.matches_root_grant(grant)
+            || lineage.matches_grant(child)
+        {
+            return Err(unavailable());
+        }
+        if (phase == PrivateRowPhase::Recovery) != disposal.is_none() {
+            return Err(unavailable());
+        }
+        let n = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(operation.len()).map_err(|_| overflow())?)
+            .ok_or_else(overflow)?;
+        {
+            let s = self.root.lock()?;
+            if !s.book.same_ledger(grant) {
+                return Err(unavailable());
+            }
+        }
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let lease = r.grant.as_ref().ok_or_else(unavailable)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != Self::post_expected(phase)
+            || h.basis.as_slice() != exact
+            || !h
+                .qualified_operation
+                .as_ref()
+                .is_some_and(|r| r.as_slice() == operation)
+            || h.dispatch_lineage
+                .is_none_or(|prior| prior.matches_grant(grant))
+            || h.retirement_lineage.is_some()
+            || h.row_child_disposal.is_some()
+            || h.row_lease_disposal.is_some()
+        {
+            return Err(unavailable());
+        }
+        match phase {
+            PrivateRowPhase::Recovery => {
+                if h.recovery_lineage.is_some() {
+                    return Err(unavailable());
+                }
+                h.recovery_lineage = Some(lineage);
+            }
+            PrivateRowPhase::Retirement => {
+                if h.recovery_lineage
+                    .is_none_or(|prior| prior.matches_grant(grant))
+                {
+                    return Err(unavailable());
+                }
+                let (child_disposal, lease_disposal) = disposal.ok_or_else(unavailable)?;
+                if !child_disposal.matches_original(&self.child)
+                    || !lease_disposal.matches_original(&lease.private_disposal_identity())
+                {
+                    return Err(unavailable());
+                }
+                h.row_child_disposal = Some(child_disposal);
+                h.row_lease_disposal = Some(lease_disposal);
+                h.retirement_lineage = Some(lineage);
+            }
+        }
+        h.state = Self::post_pending(phase);
+        Ok(())
+    }
+    pub fn validate_post_stage(&self, phase: PrivateRowPhase) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        if r.grant.is_none()
+            || r.handoff.as_ref().ok_or_else(unavailable)?.state != Self::post_pending(phase)
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn matches_post_attempt(
+        &self,
+        phase: PrivateRowPhase,
+        grant: &RequestGrant<'a>,
+    ) -> Result<bool> {
+        let mut s = self.root.lock()?;
+        let h = self
+            .post_record(&mut s)?
+            .handoff
+            .as_ref()
+            .ok_or_else(unavailable)?;
+        if h.state != Self::post_pending(phase) {
+            return Err(unavailable());
+        }
+        let lineage = match phase {
+            PrivateRowPhase::Recovery => h.recovery_lineage,
+            PrivateRowPhase::Retirement => h.retirement_lineage,
+        };
+        Ok(lineage.is_some_and(|v| v.matches_root_grant(grant)))
+    }
+    pub fn finish_row_recovery(&self, recovered: bool) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let active = s.active;
+        let h = self
+            .post_record(&mut s)?
+            .handoff
+            .as_mut()
+            .ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::RowRecoveryPending {
+            return Err(unavailable());
+        }
+        h.state = if recovered && active == Some(self.key) {
+            PrivateHandoffState::RowRecovered
+        } else {
+            PrivateHandoffState::RowPostStageUnresolved
+        };
+        if recovered && active != Some(self.key) {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn fence_row_retirement(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let h = self
+            .post_record(&mut s)?
+            .handoff
+            .as_mut()
+            .ok_or_else(unavailable)?;
+        if !matches!(
+            h.state,
+            PrivateHandoffState::RowRetirementPending
+                | PrivateHandoffState::RowLeaseDisposalPending
+        ) {
+            return Err(unavailable());
+        }
+        h.state = PrivateHandoffState::RowPostStageUnresolved;
+        Ok(())
+    }
+    /// Exact fresh row-child checked disposal receipt before the original
+    /// row lease moves outside the gate. Never use the earlier create escrow.
+    pub fn take_retired_row_lease(
+        &self,
+        receipt: &PrivateDisposalReceipt<'a>,
+    ) -> Result<RequestGrant<'a>> {
+        let mut s = self.root.lock()?;
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::RowRetirementPending
+            || !h
+                .row_child_disposal
+                .is_some_and(|v| v.matches_receipt(receipt))
+        {
+            return Err(unavailable());
+        }
+        let grant = r.grant.take().ok_or_else(unavailable)?;
+        h.state = PrivateHandoffState::RowLeaseDisposalPending;
+        Ok(grant)
+    }
+    /// Checked row owner disposition retains the exact original StoreID
+    /// claim (nonserving quarantine) in the same precharged book slot. No
+    /// ordinary vacancy or unplanned successor can follow this boundary.
+    pub fn attest_retired_row_lease(&self, receipt: &PrivateDisposalReceipt<'a>) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::RowLeaseDisposalPending
+            || r.grant.is_some()
+            || !h
+                .row_lease_disposal
+                .is_some_and(|v| v.matches_receipt(receipt))
+        {
+            return Err(unavailable());
+        }
+        h.state = PrivateHandoffState::RowRetiredClaimHeld;
         Ok(())
     }
 }
@@ -3814,6 +4132,7 @@ mod d1c_tests {
                 .unwrap();
             let (mut attempt, lineage) =
                 attempt_parent.split_attempt(attempt_parent.held()).unwrap();
+            #[allow(unused_mut)]
             let mut successor_child = attempt
                 .split(Quantities::ZERO.with(Dimension::RetainedBytes, 64))
                 .unwrap();
@@ -3942,8 +4261,13 @@ mod d1c_tests {
                     .is_err());
                 // Structural Registry control only: no actual physical
                 // commit is claimed by this lower-level unit test.
+                #[cfg(not(feature = "private-staging-row-recovery-fixture"))]
                 qualified
                     .finish_dispatch(PrivateClaimDisposition::Unresolved)
+                    .unwrap();
+                #[cfg(feature = "private-staging-row-recovery-fixture")]
+                qualified
+                    .finish_dispatch(PrivateClaimDisposition::Committed)
                     .unwrap();
                 assert!(qualified.validate_dispatch_pending().is_err());
                 assert!(qualified
@@ -3967,38 +4291,185 @@ mod d1c_tests {
                 assert!(ordinary
                     .claim_durable_store(&v, [8; 16], &mut claim)
                     .is_err());
+                #[cfg(feature = "private-staging-row-recovery-fixture")]
+                {
+                    let bound = Quantities::ZERO
+                        .with(Dimension::InputBytes, 1000)
+                        .with(Dimension::WorkUnits, 1000)
+                        .with(Dimension::RetainedBytes, 10000)
+                        .with(Dimension::MemoryBytes, 10000);
+                    let mut recovery_parent = l.admit(Estimate::known(bound)).unwrap();
+                    let (mut recovery, recovery_lineage) = recovery_parent
+                        .split_attempt(recovery_parent.held())
+                        .unwrap();
+                    assert_eq!(
+                        *qualified
+                            .preflight_post_owner(
+                                &next,
+                                &successor_child,
+                                PrivateRowPhase::Recovery,
+                                &recovery
+                            )
+                            .unwrap(),
+                        19
+                    );
+                    assert!(qualified
+                        .begin_post_stage(
+                            PrivateRowPhase::Recovery,
+                            b"plan",
+                            b"wrong",
+                            &successor_child,
+                            recovery_lineage,
+                            None,
+                            &mut recovery
+                        )
+                        .is_err());
+                    assert!(qualified
+                        .begin_post_stage(
+                            PrivateRowPhase::Recovery,
+                            b"plan",
+                            b"next",
+                            &successor_child,
+                            dispatch_lineage,
+                            None,
+                            &mut dispatch
+                        )
+                        .is_err());
+                    qualified
+                        .begin_post_stage(
+                            PrivateRowPhase::Recovery,
+                            b"plan",
+                            b"next",
+                            &successor_child,
+                            recovery_lineage,
+                            None,
+                            &mut recovery,
+                        )
+                        .unwrap();
+                    assert!(qualified
+                        .begin_post_stage(
+                            PrivateRowPhase::Recovery,
+                            b"plan",
+                            b"next",
+                            &successor_child,
+                            recovery_lineage,
+                            None,
+                            &mut recovery
+                        )
+                        .is_err());
+                    qualified
+                        .validate_post_stage(PrivateRowPhase::Recovery)
+                        .unwrap();
+                    assert!(qualified
+                        .validate_post_stage(PrivateRowPhase::Retirement)
+                        .is_err());
+                    assert!(!qualified
+                        .matches_post_attempt(PrivateRowPhase::Recovery, &dispatch)
+                        .unwrap());
+                    assert!(qualified
+                        .matches_post_attempt(PrivateRowPhase::Recovery, &recovery)
+                        .unwrap());
+                    qualified.finish_row_recovery(true).unwrap();
+                    let mut retirement_parent = l.admit(Estimate::known(bound)).unwrap();
+                    let mut row_child_escrow = PrivateDisposalEscrow::prepare(
+                        &mut retirement_parent,
+                        successor_child.private_disposal_identity(),
+                    )
+                    .unwrap();
+                    let mut row_lease_escrow = PrivateDisposalEscrow::prepare(
+                        &mut retirement_parent,
+                        qualified.row_lease_identity().unwrap(),
+                    )
+                    .unwrap();
+                    let (mut retirement, retirement_lineage) = retirement_parent
+                        .split_attempt(retirement_parent.held())
+                        .unwrap();
+                    qualified
+                        .begin_post_stage(
+                            PrivateRowPhase::Retirement,
+                            b"plan",
+                            b"next",
+                            &successor_child,
+                            retirement_lineage,
+                            Some((
+                                row_child_escrow.expectation(),
+                                row_lease_escrow.expectation(),
+                            )),
+                            &mut retirement,
+                        )
+                        .unwrap();
+                    assert!(qualified.take_retired_row_lease(&wrong).is_err());
+                    assert!(row_child_escrow.bind(successor_child).is_ok());
+                    let row_child_receipt = row_child_escrow.settle().unwrap();
+                    let row_lease = qualified
+                        .take_retired_row_lease(&row_child_receipt)
+                        .unwrap();
+                    assert!(qualified
+                        .take_retired_row_lease(&row_child_receipt)
+                        .is_err());
+                    assert!(qualified.attest_retired_row_lease(&wrong).is_err());
+                    assert!(row_lease_escrow.bind(row_lease).is_ok());
+                    let row_lease_receipt = row_lease_escrow.settle().unwrap();
+                    qualified
+                        .attest_retired_row_lease(&row_lease_receipt)
+                        .unwrap();
+                    assert!(qualified
+                        .attest_retired_row_lease(&row_lease_receipt)
+                        .is_err());
+                    assert!(qualified
+                        .validate_post_stage(PrivateRowPhase::Retirement)
+                        .is_err());
+                    assert!(original
+                        .resolve_private_handoff(id, b"plan", &mut dispatch)
+                        .is_err());
+                    assert_eq!(
+                        (
+                            owner.usage().unwrap().pending,
+                            owner.usage().unwrap().adopted
+                        ),
+                        (2, 0)
+                    );
+                    assert!(ordinary
+                        .claim_durable_store(&v, [8; 16], &mut claim)
+                        .is_err());
+                    recovery.release_checked().unwrap();
+                    retirement.release_checked().unwrap();
+                }
                 dispatch.release_checked().unwrap();
             }
-            assert!(original
-                .select_private_successor(
-                    &handoff,
-                    &next,
-                    id,
-                    b"plan",
-                    &successor_child,
-                    lineage,
-                    &mut attempt
-                )
-                .is_err());
-            assert_eq!(
-                original
-                    .resolve_private_handoff(id, b"plan", &mut attempt)
-                    .unwrap(),
-                successor
-            );
-            assert_eq!(
-                (
-                    owner.usage().unwrap().pending,
-                    owner.usage().unwrap().adopted
-                ),
-                (2, 0)
-            );
-            assert!(ordinary
-                .claim_durable_store(&v, [8; 16], &mut claim)
-                .is_err());
-            // Losing the actual private child has no ordinary cleanup or
-            // inferred release; the selected claim remains nonserving.
-            successor_child.retain_unresolved();
+            #[cfg(not(feature = "private-staging-row-recovery-fixture"))]
+            {
+                assert!(original
+                    .select_private_successor(
+                        &handoff,
+                        &next,
+                        id,
+                        b"plan",
+                        &successor_child,
+                        lineage,
+                        &mut attempt
+                    )
+                    .is_err());
+                assert_eq!(
+                    original
+                        .resolve_private_handoff(id, b"plan", &mut attempt)
+                        .unwrap(),
+                    successor
+                );
+                assert_eq!(
+                    (
+                        owner.usage().unwrap().pending,
+                        owner.usage().unwrap().adopted
+                    ),
+                    (2, 0)
+                );
+                assert!(ordinary
+                    .claim_durable_store(&v, [8; 16], &mut claim)
+                    .is_err());
+                // Losing the actual private child has no ordinary cleanup or
+                // inferred release; the selected claim remains nonserving.
+                successor_child.retain_unresolved();
+            }
         }
         ordinary
             .release_after_owner_drain()

@@ -685,3 +685,157 @@ impl<'a> PrivateDispatchAuthorization<'_, '_, '_, 'a, '_> {
         Ok(())
     }
 }
+
+/// Exact current selected post-row recovery policy, separately provisioned
+/// and bound only to a genuine private known-commit owner. The earlier
+/// dispatch right and authorization cannot be reused. No ordinary receipt
+/// or general recovered model authority.
+/// ```compile_fail
+/// fn forge<'h,'a,'s>() -> samueldb_security::BoundPrivatePostterminalPolicy<'h,'a,'s> {
+///   samueldb_security::BoundPrivatePostterminalPolicy { current: todo!(), original: todo!(), policy: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct BoundPrivatePostterminalPolicy<'h, 'a, 's> {
+    current: InstanceIdentity<'h, 'a>,
+    original: InstanceIdentity<'h, 'a>,
+    policy: &'s crate::PrivatePostterminalPolicy<'s>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'h, 'a, 's> BoundPrivatePostterminalPolicy<'h, 'a, 's> {
+    /// Only a genuine selected Recovery phase may bind this independently
+    /// reviewed scope. Full current physical bytes must be independently
+    /// observed by the physical owner; Security checks only scope equality.
+    pub fn bind(
+        policy: &'s crate::PrivatePostterminalPolicy<'s>,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivatePostterminalScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        policy.current(false)?;
+        permit.validate_current()?;
+        if !permit.same_ledger(grant) {
+            return Err(denied());
+        }
+        let current = permit.identity().instance().project_to_host(host)?;
+        let original = permit
+            .original_identity()
+            .instance()
+            .project_to_host(host)?;
+        if current.same_instance(&original) {
+            return Err(denied());
+        }
+        let bound = Self {
+            current,
+            original,
+            policy,
+        };
+        bound.recheck_recovery(permit, observed, grant)?;
+        policy.bind_once()?;
+        permit.validate_current()?;
+        policy.current(false)?;
+        Ok(bound)
+    }
+    fn check(
+        &self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        observed: crate::PrivatePostterminalScope<'_>,
+        retiring: bool,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current(retiring)?;
+        permit.validate_current()?;
+        let phase = if retiring {
+            samueldb_core::PrivatePostStagePhase::Retirement
+        } else {
+            samueldb_core::PrivatePostStagePhase::Recovery
+        };
+        let id = permit.identity();
+        let old = permit.original_identity();
+        let stage = observed.stage;
+        let h = stage.handoff;
+        let prior = permit.prior_terminal();
+        let c = observed.committed;
+        if permit.phase() != phase
+            || !permit.same_ledger(grant)
+            || !self.current.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || self.current.same_instance(&self.original)
+            || id.store_id() != h.original.store_id()
+            || id.store_id() != old.store_id()
+            || id.incarnation() != stage.successor_incarnation
+            || old.incarnation() >= id.incarnation()
+            || old.provider() != stage.original_provider
+            || old.generation() != stage.original_generation
+            || id.provider() != h.successor_owner
+            || id.generation() != h.successor_generation
+            || permit.original() != h.original
+            || permit.next() != h.successor
+            || permit.settlement_id() != h.settlement_id
+            || permit.terminal() != c
+            || c.transaction == prior.transaction
+            || c.wal_writer != prior.wal_writer
+            || c.wal_object != prior.wal_object
+            || prior.position.checked_add(1) != Some(c.position)
+            || prior
+                .wal_ordinal
+                .checked_add(c.effect_count)
+                .and_then(|v| v.checked_add(2))
+                != Some(c.wal_ordinal)
+            || permit.child_sequence() == 0
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        if permit.basis() != h.plan || permit.record() != stage.record {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, retiring, grant)?;
+        permit.validate_current()?;
+        if permit.phase() != phase {
+            return Err(denied());
+        }
+        self.policy.current(retiring)
+    }
+    /// Current independent recovery/adoption authorization. Physical and
+    /// logical checks remain owned by the actual selected static owner.
+    pub fn recheck_recovery(
+        &self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        observed: crate::PrivatePostterminalScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check(permit, observed, false, grant)
+    }
+    /// Separately authorize one exact original dependency retirement only
+    /// during actual selected Retirement, never while merely recovering.
+    pub fn authorize_retirement(
+        &self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        observed: crate::PrivatePostterminalScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check(permit, observed, true, grant)?;
+        self.policy.bind_retirement_once()?;
+        permit.validate_current()?;
+        self.policy.current(true)
+    }
+    /// Check the same original already selected retirement before and after
+    /// owner effects. A refused recheck cannot infer cleanup or abort.
+    pub fn recheck_retirement(
+        &self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        observed: crate::PrivatePostterminalScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.policy.retirement_bound() {
+            return Err(denied());
+        }
+        self.check(permit, observed, true, grant)
+    }
+}

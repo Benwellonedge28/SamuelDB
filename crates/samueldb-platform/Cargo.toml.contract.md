@@ -259,3 +259,9 @@ The default-off d1c-process-crash-verify selector inherits only the exact alread
 **REQ-085C3F70C6928651452C-R260-PRIVATE-APPEND-01.** Add explicit private-staging-dispatch-fixture = ["d1c-process-crash-verify"] selecting only approved local exact provider-only original-WAL adoption and one physical suffix scope; no new dependency or Cargo.lock change. Previous d1c-process-crash-verify selector retains independent read-only inspection/custody and must not expose new actual writable APIs. Native forwards via its existing first-party selected Platform edge only; ordinary G1-V, D1C, defaults and production activation remain unchanged.
 
 **TEST-085C3F70C6928651452C-R260-PRIVATE-APPEND-01 (NotRun in contract; actual verification separately).** Existing six selected profiles and separate new private fixture test/strict Clippy, intersection with relocation authority only explicitly selected, actual four private process interruption boundaries and no ordinary writer conversion.
+
+## Revision 261 — separate selected physical row recovery witness
+
+**REQ-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01.** Explicit default-off private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"] gates independent actual confirmed postappend physical witness/retirement and fresh exclusive verification only. Forward via existing approved Native feature edge. Previous private dispatch and all earlier profiles retain their existing behavior. No external dependency, Cargo.lock or default activation.
+
+**TEST-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01 (NotRun in contract; execution evidence separately).** Earlier selected original profiles plus selected new row recovery and explicit authority intersection tests/strict Clippy, genuine independent process post-retirement original observation and same-byte replacement refusal, no new writer or production authority.

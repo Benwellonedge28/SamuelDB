@@ -354,3 +354,7 @@ Add exact default-off query-view1-delta-fixture using inherited g1-v graph only,
 Owner-approved minimal graph correction: explicit default-off model-fixture-verification optional direct Resource, Registry and Numeric G1-V fixture dependencies, no automatic dev-feature propagation; seven authorized semantic selectors only; branch guard refuses standalone, D1C or incompatible union. No production provider or factory.
 
 The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.
+
+## Rev261 — Isolated recovered private row Model feature
+
+Default-off `private-staging-row-recovery-fixture` extends existing D1C-ID1 and forwards the correspondingly selected existing Core and Catalog internal owner edges. It explicitly activates the already declared optional Numeric edge with Numeric's D1C-ID1 only for exact typed Integer key comparison; Numeric remains sole arithmetic/order owner. No new direct dependency declaration, no reverse edge to Transaction/StorageAPI/Checkpoint/WAL, no ordinary Model provider, no default activation or union with pure G1-V semantic profiles. Existing ordinary/default profiles unchanged.

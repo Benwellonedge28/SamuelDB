@@ -257,3 +257,6 @@ TEST-E10A3AA942722D0D8870-R225-01: Exercise selected profile and prior independe
 **REQ-E10A3AA942722D0D8870-R251-01.** Export only selected inert mapping inputs, completed validated charged object and field outputs and `validate_import_mapping` when explicitly selected. A completed map says only that independently supplied selected inventories and exact labels form a total typed bijection; it does not prove actual archive/source completeness, target fresh identity allocation, authority, current security/governance, a committed row or receipt. Opaque private result construction and explicit charge release; no ordinary import method.
 
 **TEST-E10A3AA942722D0D8870-R251-01 (NotRun; verifies REQ-E10A3AA942722D0D8870-R251-01).** Compile-fail direct construction of ValidatedImportMapping, owner-linked selected validation, canonical ordering and rejection controls. Actual selected local source evidence recorded separately.
+
+## R261 — recovered private owner surface
+**REQ-E10A3AA942722D0D8870-R261-01.** Export the selected recovered fixed Catalog and neutral descriptor/field input projections. The neutral constructor is exclusively a trusted static replay owner seam; caller metadata alone is not physical proof. No ordinary DurableAttempt, writer, public receipt, read authorization or subsequent stage.

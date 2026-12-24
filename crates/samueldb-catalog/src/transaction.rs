@@ -1098,3 +1098,380 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
 fn namespace_bytes_equal(a: &[u8], b: &[u8], g: &mut RequestGrant<'_>) -> Result<bool> {
     crate::namespace::matches(a, b, g)
 }
+
+/// Neutral owner projection of one independently replayed descriptor field.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateFieldInput<'v> {
+    pub name: &'v str,
+    pub spec: FieldSpec,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub enum RecoveredPrivateShapeInput<'v> {
+    Relation(&'v [RecoveredPrivateFieldInput<'v>]),
+    Kv {
+        key: samueldb_types::DeclaredType,
+        value: samueldb_types::DeclaredType,
+    },
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateDescriptorInput<'v> {
+    pub object: [u8; 16],
+    pub position: u64,
+    pub epoch: u64,
+    pub transaction: [u8; 16],
+    pub digest: [u8; 32],
+    pub key: &'v [u8],
+    pub name: &'v str,
+    pub bytes: &'v [u8],
+    pub shape: RecoveredPrivateShapeInput<'v>,
+}
+/// Private fixed descriptor owner. Input is a neutral projection from the
+/// trusted Transaction replay owner; it never independently proves WAL or policy.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateDescriptor<'a> {
+    object: [u8; 16],
+    position: u64,
+    epoch: u64,
+    transaction: [u8; 16],
+    digest: [u8; 32],
+    key: samueldb_core::ChargedBuffer<'a, Vec<u8>>,
+    name: CheckedText<'a>,
+    bytes: samueldb_core::ChargedBuffer<'a, Vec<u8>>,
+    shape: DurablePreparedShape<'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'a> RecoveredPrivateDescriptor<'a> {
+    pub fn object(&self) -> [u8; 16] {
+        self.object
+    }
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn epoch(&self) -> u64 {
+        self.epoch
+    }
+    pub fn transaction(&self) -> [u8; 16] {
+        self.transaction
+    }
+    pub fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub fn key(&self) -> &[u8] {
+        self.key.as_slice()
+    }
+    pub fn name_bytes(&self) -> &[u8] {
+        self.name.as_bytes()
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes.as_slice()
+    }
+    pub fn shape(&self) -> &DurablePreparedShape<'a> {
+        &self.shape
+    }
+    fn release_checked(self) -> Result<()> {
+        let mut status = self
+            .key
+            .release_checked()
+            .and(self.name.release_checked())
+            .and(self.bytes.release_checked());
+        if let DurablePreparedShape::Relation(mut fields) = self.shape {
+            while let Some(field) = fields.swap_remove_owned(0) {
+                status = status.and(field.name.release_checked());
+            }
+            status = status.and(fields.release_checked());
+        }
+        status
+    }
+}
+/// Recovery-only builder retains no ordinary create or writer capability.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateCatalog<'h, 'a> {
+    identity: InstanceIdentity<'h, 'a>,
+    provider: [u8; 32],
+    generation: u64,
+    settlement: [u8; 16],
+    child: u64,
+    terminal: samueldb_core::PrivateDispatchCommitCoordinates,
+    coordinates: (u64, u64, u128),
+    entries: samueldb_core::ChargedBuffer<'a, Vec<RecoveredPrivateDescriptor<'a>>>,
+    complete: bool,
+    unresolved: bool,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovery_bytes<'a>(
+    input: &[u8],
+    g: &mut RequestGrant<'a>,
+) -> Result<samueldb_core::ChargedBuffer<'a, Vec<u8>>> {
+    let len = crate::units(input.len())?;
+    g.check_input_bytes(len)?;
+    let mut out = g.try_retained_vector(len)?;
+    let copied = (|| {
+        for chunk in input.chunks(64) {
+            g.consume_work(crate::units(chunk.len())?)?;
+            for &b in chunk {
+                out.try_push(b)?;
+            }
+        }
+        Ok(())
+    })();
+    if let Err(e) = copied {
+        out.release_checked()?;
+        return Err(e);
+    }
+    Ok(out)
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'h, 'a> RecoveredPrivateCatalog<'h, 'a> {
+    /// Static owner must supply a complete actual typed census, not a
+    /// prospective descriptor or caller-selected list.
+    pub fn begin_recovery(
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        identity: &InstanceIdentity<'h, 'a>,
+        coordinates: (u64, u64, u128),
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        p.validate_current()?;
+        let (f, e, h) = coordinates;
+        if p.phase() != samueldb_core::PrivatePostStagePhase::Recovery
+            || !p.same_ledger(g)
+            || !identity.same_instance(p.identity().instance())
+            || f != p.terminal().position
+            || e == 0
+            || e != p.prior_terminal().position
+            || e.checked_add(1) != Some(f)
+            || u128::from(e).checked_add(1) != Some(h)
+        {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        Ok(Self {
+            identity: identity.project_same_instance(),
+            provider: p.identity().provider(),
+            generation: p.identity().generation(),
+            settlement: p.settlement_id(),
+            child: p.child_sequence(),
+            terminal: p.terminal(),
+            coordinates,
+            entries: g.try_retained_vector(e)?,
+            complete: false,
+            unresolved: false,
+        })
+    }
+    fn validate_scope(
+        &self,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        p.validate_current()?;
+        if self.unresolved
+            || !p.same_ledger(g)
+            || !self.entries.same_ledger(g)
+            || !self.identity.same_instance(p.identity().instance())
+            || self.provider != p.identity().provider()
+            || self.generation != p.identity().generation()
+            || self.settlement != p.settlement_id()
+            || self.child != p.child_sequence()
+            || self.terminal != p.terminal()
+        {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        Ok(())
+    }
+    pub fn push_replayed(
+        &mut self,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        input: RecoveredPrivateDescriptorInput<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate_scope(p, g)?;
+        let position = crate::units(self.entries.as_slice().len())?
+            .checked_add(1)
+            .ok_or_else(crate::overflow)?;
+        if self.complete
+            || p.phase() != samueldb_core::PrivatePostStagePhase::Recovery
+            || input.position != position
+            || input.epoch != position
+            || position > self.coordinates.1
+            || u128::from_be_bytes(input.object) != u128::from(position) + 1
+            || input.transaction == [0; 16]
+            || input.bytes.is_empty()
+        {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        crate::namespace::validate(input.name, g)?;
+        for old in self.entries.as_slice() {
+            if crate::namespace::matches(old.name_bytes(), input.name.as_bytes(), g)?
+                || old.transaction == input.transaction
+            {
+                return Err(crate::error(ErrorCode::Corrupt));
+            }
+        }
+        let key = recovery_bytes(input.key, g)?;
+        let name = match CheckedText::from_str(input.name, g) {
+            Ok(v) => v,
+            Err(e) => {
+                key.release_checked()?;
+                return Err(e);
+            }
+        };
+        let bytes = match recovery_bytes(input.bytes, g) {
+            Ok(v) => v,
+            Err(e) => {
+                key.release_checked().and(name.release_checked())?;
+                return Err(e);
+            }
+        };
+        let shape = (|| match input.shape {
+            RecoveredPrivateShapeInput::Kv { key, value } => {
+                if key.supports_key() {
+                    Ok(DurablePreparedShape::Kv { key, value })
+                } else {
+                    Err(crate::error(ErrorCode::Corrupt))
+                }
+            }
+            RecoveredPrivateShapeInput::Relation(fields) => {
+                let mut out =
+                    g.try_retained_vector::<DurablePreparedField<'a>>(crate::units(fields.len())?)?;
+                let build = (|| {
+                    let mut primary = 0u64;
+                    for (i, field) in fields.iter().enumerate() {
+                        g.consume_work(1)?;
+                        let id = u128::try_from(i)
+                            .map_err(|_| crate::overflow())?
+                            .checked_add(1)
+                            .ok_or_else(crate::overflow)?;
+                        if field.spec.field_id() != id.to_be_bytes() {
+                            return Err(crate::error(ErrorCode::Corrupt));
+                        }
+                        crate::namespace::validate(field.name, g)?;
+                        for f in out.as_slice() {
+                            if crate::namespace::matches(
+                                f.name.as_bytes(),
+                                field.name.as_bytes(),
+                                g,
+                            )? {
+                                return Err(crate::error(ErrorCode::Corrupt));
+                            }
+                        }
+                        if field.spec.primary() {
+                            primary = primary.checked_add(1).ok_or_else(crate::overflow)?;
+                        }
+                        let item = DurablePreparedField {
+                            name: CheckedText::from_str(field.name, g)?,
+                            spec: field.spec,
+                        };
+                        if let Err(item) = out.try_push_owned(item) {
+                            item.name.release_checked()?;
+                            return Err(crate::overflow());
+                        }
+                    }
+                    if primary != 1 {
+                        return Err(crate::error(ErrorCode::Corrupt));
+                    }
+                    Ok(())
+                })();
+                if let Err(e) = build {
+                    let mut status = Ok(());
+                    while let Some(item) = out.swap_remove_owned(0) {
+                        status = status.and(item.name.release_checked())
+                    }
+                    status.and(out.release_checked())?;
+                    return Err(e);
+                }
+                Ok(DurablePreparedShape::Relation(out))
+            }
+        })();
+        let shape = match shape {
+            Ok(v) => v,
+            Err(e) => {
+                key.release_checked()
+                    .and(name.release_checked())
+                    .and(bytes.release_checked())?;
+                return Err(e);
+            }
+        };
+        let descriptor = RecoveredPrivateDescriptor {
+            object: input.object,
+            position,
+            epoch: input.epoch,
+            transaction: input.transaction,
+            digest: input.digest,
+            key,
+            name,
+            bytes,
+            shape,
+        };
+        if let Err(e) = p.validate_current() {
+            descriptor.release_checked()?;
+            return Err(e);
+        }
+        if let Err(item) = self.entries.try_push_owned(descriptor) {
+            item.release_checked()?;
+            return Err(crate::overflow());
+        }
+        Ok(())
+    }
+    pub fn finish_recovery(
+        &mut self,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate_scope(p, g)?;
+        let last = self
+            .entries
+            .as_slice()
+            .last()
+            .ok_or_else(|| crate::error(ErrorCode::Denied))?;
+        if self.complete
+            || p.phase() != samueldb_core::PrivatePostStagePhase::Recovery
+            || crate::units(self.entries.as_slice().len())? != self.coordinates.1
+            || last.position != p.prior_terminal().position
+            || last.object != p.prior_terminal().object
+            || last.transaction != p.prior_terminal().transaction
+            || last.digest != p.original().digest()
+            || !crate::namespace::matches(last.key(), p.original().key(), g)?
+        {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        self.complete = true;
+        Ok(())
+    }
+    pub fn validate_private(
+        &self,
+        p: &samueldb_core::PrivateRowRecoveryPermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate_scope(p, g)?;
+        if !self.complete {
+            return Err(crate::error(ErrorCode::Denied));
+        }
+        Ok(())
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+    pub fn entries(&self) -> &[RecoveredPrivateDescriptor<'a>] {
+        self.entries.as_slice()
+    }
+    pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
+        self.entries.retain_unresolved();
+        for entry in self.entries.as_mut_slice() {
+            entry.key.retain_unresolved();
+            entry.bytes.retain_unresolved();
+            entry.name.retain_unresolved();
+            if let DurablePreparedShape::Relation(fields) = &mut entry.shape {
+                fields.retain_unresolved();
+                for field in fields.as_mut_slice() {
+                    field.name.retain_unresolved();
+                }
+            }
+        }
+    }
+    pub fn release_checked(mut self) -> Result<()> {
+        let mut status = Ok(());
+        while let Some(item) = self.entries.swap_remove_owned(0) {
+            status = status.and(item.release_checked());
+        }
+        status.and(self.entries.release_checked())
+    }
+}

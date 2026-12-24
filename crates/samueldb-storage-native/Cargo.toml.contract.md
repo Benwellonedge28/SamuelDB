@@ -309,3 +309,7 @@ The independent default-off relocation-authority-fixture implies d1c-id1 and for
 ## Rev260 selected exact private dispatch profile
 
 Default remains empty. New private-staging-dispatch-fixture explicitly selects existing d1c-process-crash-verify plus the separately selected private-staging-dispatch-fixture in existing StorageAPI and Platform dependencies only. No new dependency, default feature or ordinary provider expansion. Prior process-only, historical and relocation observation profiles do not enable selected writable adoption/append. Doc79 CONT-02–07; exact dependency closures and negative disabled-feature visibility verified separately.
+
+## Rev261 selected private post-row recovery and retirement profile
+
+Default remains empty. `private-staging-row-recovery-fixture` selects existing private dispatch and forwards only the separately selected row-recovery capability along the existing StorageAPI and Platform dependencies. No new dependency, ordinary writer, retry or publication interface. Prior dispatch-only mode cannot retain a new post-stage witness. Exact independent feature graph and strict Clippy evidence separate.

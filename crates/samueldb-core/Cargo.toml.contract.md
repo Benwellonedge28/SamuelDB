@@ -274,3 +274,9 @@ Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance
 Separate default-off private-staging-dispatch-fixture forwards prior successor and Registry selected dispatch over existing edges; older nonserving closures unchanged. No new dependency, ordinary writer or production admission.
 
 Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Separate default-off private-staging-row-recovery-fixture forwards existing selected dispatch and Registry row recovery over existing dependencies; no ordinary attempt, serving owner or next-stage activation.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.

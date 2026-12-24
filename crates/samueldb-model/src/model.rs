@@ -1,5 +1,7 @@
 //! Exact typed native intents/results. Transaction supplies opaque cursor C;
 //! no interpretation, comparison or cursor issuance here.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+use crate::CheckedBytes;
 use crate::{CheckedText, CreationSpec, DeclaredType, FieldDeclaration, ObjectRef, Record, Value};
 use core::cmp::Ordering;
 use samueldb_core::{ChargedBuffer, RequestGrant};
@@ -1287,6 +1289,527 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
         status
             .and(self.rows.release_checked())
             .and(self.catalog.release_checked())
+    }
+}
+
+/// Neutral projection from the independently checked current Transaction
+/// replay and StorageAPI decoder; this projection cannot authenticate bytes.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy)]
+pub struct RecoveredPrivateFieldInput<'v, 'a> {
+    pub id: [u8; 16],
+    pub value: &'v Value<'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy)]
+pub enum RecoveredPrivateRowValue<'v, 'a> {
+    Kv(&'v Value<'a>),
+    Relation(&'v [RecoveredPrivateFieldInput<'v, 'a>]),
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy)]
+pub struct RecoveredPrivateRowInput<'v, 'a> {
+    pub object: [u8; 16],
+    pub position: u64,
+    pub old_position: Option<u64>,
+    pub canonical_key: &'v [u8],
+    pub canonical_row: &'v [u8],
+    pub key: &'v Value<'a>,
+    pub value: RecoveredPrivateRowValue<'v, 'a>,
+}
+
+/// Actual selected recovered Model history member. Retains the canonical
+/// owner projection and owning typed values; never a public row or receipt.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateModelRow<'a> {
+    version: DurablePrivateVersion<'a>,
+    canonical_key: CheckedBytes<'a>,
+    canonical_row: CheckedBytes<'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'a> RecoveredPrivateModelRow<'a> {
+    pub fn object(&self) -> [u8; 16] {
+        self.version.object
+    }
+    pub fn position(&self) -> u64 {
+        self.version.position
+    }
+    pub fn key(&self) -> &Value<'a> {
+        &self.version.key
+    }
+    pub fn row(&self) -> Option<&DurablePrivateRow<'a>> {
+        self.version.row.as_ref()
+    }
+    pub fn canonical_key(&self) -> &[u8] {
+        self.canonical_key.as_bytes()
+    }
+    pub fn canonical_row(&self) -> &[u8] {
+        self.canonical_row.as_bytes()
+    }
+    fn retain_unresolved(&mut self) {
+        self.version.retain_unresolved();
+        self.canonical_key.retain_unresolved();
+        self.canonical_row.retain_unresolved();
+    }
+    fn release_checked(self) -> Result<()> {
+        self.version
+            .release_checked()
+            .and(self.canonical_key.release_checked())
+            .and(self.canonical_row.release_checked())
+    }
+}
+
+/// A new private immutable history root from the actual selected complete
+/// fixed Catalog plus first committed insert-only row batch. There is no
+/// rowless constructor, ordinary DurableAttempt or serving interface. The
+/// trusted static Transaction owner MUST independently decode the exact
+/// native post-image and supply the complete roster, in original operation
+/// order; the Model cannot authenticate neutral canonical projections.
+///
+/// ```compile_fail
+/// fn forge<'h,'a>() -> samueldb_model::RecoveredPrivateModel<'h,'a> {
+///     samueldb_model::RecoveredPrivateModel {
+///         catalog: None, rows: None, terminal: todo!(), coordinates: (0,0,0), unresolved: false
+///     }
+/// }
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct RecoveredPrivateModel<'h, 'a> {
+    catalog: Option<samueldb_catalog::RecoveredPrivateCatalog<'h, 'a>>,
+    rows: Option<ChargedBuffer<'a, Vec<RecoveredPrivateModelRow<'a>>>>,
+    terminal: samueldb_core::PrivateDispatchCommitCoordinates,
+    coordinates: (u64, u64, u128),
+    unresolved: bool,
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovered_cancel(c: &core::sync::atomic::AtomicBool) -> Result<()> {
+    DurableModelHistory::check_cancel(Some(c))
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn check_recovered_scalar<'a>(
+    value: &Value<'a>,
+    declared: DeclaredType,
+    nullable: bool,
+    permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+    g: &mut RequestGrant<'a>,
+) -> Result<()> {
+    g.consume_work(1)?;
+    if !value.matches_attempt(permit.lineage())
+        || !value.same_ledger(g)
+        || match value.declared_type() {
+            None => !nullable,
+            Some(t) => t != declared,
+        }
+    {
+        return Err(crate::invalid());
+    }
+    Ok(())
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovered_key_cmp<'a>(
+    a: &Value<'a>,
+    b: &Value<'a>,
+    g: &mut RequestGrant<'a>,
+) -> Result<Ordering> {
+    g.consume_work(1)?;
+    match (a, b) {
+        (Value::Integer(a), Value::Integer(b)) => samueldb_numeric::integer_cmp(a, b, g),
+        (Value::Text(a), Value::Text(b)) => recovered_bytes_cmp(a.as_bytes(), b.as_bytes(), g),
+        (Value::Bytes(a), Value::Bytes(b)) => recovered_bytes_cmp(a.as_bytes(), b.as_bytes(), g),
+        _ => Err(crate::invalid()),
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovered_bytes_cmp(a: &[u8], b: &[u8], g: &mut RequestGrant<'_>) -> Result<Ordering> {
+    g.consume_work(u64::try_from(a.len().min(b.len())).map_err(|_| crate::exhausted())?)?;
+    Ok(a.cmp(b))
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovered_row_compare<'a>(
+    a: &RecoveredPrivateRowInput<'_, 'a>,
+    b: &RecoveredPrivateRowInput<'_, 'a>,
+    canonical: bool,
+    g: &mut RequestGrant<'a>,
+    c: &core::sync::atomic::AtomicBool,
+) -> Result<Ordering> {
+    recovered_cancel(c)?;
+    g.consume_work(16)?;
+    let object = a.object.cmp(&b.object);
+    if object != Ordering::Equal {
+        return Ok(object);
+    }
+    if canonical {
+        recovered_bytes_cmp(a.canonical_key, b.canonical_key, g)
+    } else {
+        recovered_key_cmp(a.key, b.key, g)
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn recovered_sift<'v, 'a>(
+    rows: &mut [&'v RecoveredPrivateRowInput<'v, 'a>],
+    mut root: usize,
+    end: usize,
+    canonical: bool,
+    g: &mut RequestGrant<'a>,
+    c: &core::sync::atomic::AtomicBool,
+) -> Result<()> {
+    while root < end / 2 {
+        let left = root
+            .checked_mul(2)
+            .and_then(|v| v.checked_add(1))
+            .ok_or_else(crate::exhausted)?;
+        let right = left.checked_add(1).ok_or_else(crate::exhausted)?;
+        let greatest = if right < end
+            && recovered_row_compare(rows[left], rows[right], canonical, g, c)? == Ordering::Less
+        {
+            right
+        } else {
+            left
+        };
+        if recovered_row_compare(rows[root], rows[greatest], canonical, g, c)? != Ordering::Less {
+            break;
+        }
+        g.consume_work(1)?;
+        rows.swap(root, greatest);
+        root = greatest;
+    }
+    Ok(())
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn validate_distinct_recovered_rows<'v, 'a>(
+    input: &'v [RecoveredPrivateRowInput<'v, 'a>],
+    g: &mut RequestGrant<'a>,
+    c: &core::sync::atomic::AtomicBool,
+) -> Result<()> {
+    let mut rows =
+        g.try_retained_vector(u64::try_from(input.len()).map_err(|_| crate::exhausted())?)?;
+    let result = (|| {
+        for row in input {
+            recovered_cancel(c)?;
+            g.consume_work(1)?;
+            rows.try_push(row)?;
+        }
+        let rows = rows.as_mut_slice();
+        let n = rows.len();
+        // Preserve exact owner operation order; sort only ephemeral borrowed
+        // indices, once by canonical identity and once by exact typed keys.
+        for canonical in [true, false] {
+            for root in (0..n / 2).rev() {
+                recovered_sift(rows, root, n, canonical, g, c)?;
+            }
+            for end in (1..n).rev() {
+                g.consume_work(1)?;
+                rows.swap(0, end);
+                recovered_sift(rows, 0, end, canonical, g, c)?;
+            }
+            for adjacent in rows.windows(2) {
+                if recovered_row_compare(adjacent[0], adjacent[1], canonical, g, c)?
+                    == Ordering::Equal
+                {
+                    return Err(crate::invalid());
+                }
+            }
+        }
+        recovered_cancel(c)
+    })();
+    rows.release_checked()?;
+    result
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn release_recovered_rows(
+    mut rows: ChargedBuffer<'_, Vec<RecoveredPrivateModelRow<'_>>>,
+) -> Result<()> {
+    let mut status = Ok(());
+    while let Some(row) = rows.swap_remove_owned(0) {
+        status = status.and(row.release_checked());
+    }
+    status.and(rows.release_checked())
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'h, 'a> RecoveredPrivateModel<'h, 'a> {
+    /// Allocate and validate the complete actual selected row terminal in a
+    /// private preparation envelope. The successful ownership move is the
+    /// only logical installation boundary; errors return exact still-held
+    /// recovered Catalog and never infer abort of the committed native effect.
+    #[allow(clippy::result_large_err)]
+    pub fn adopt_private(
+        catalog: samueldb_catalog::RecoveredPrivateCatalog<'h, 'a>,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        input: &[RecoveredPrivateRowInput<'_, 'a>],
+        g: &mut RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> core::result::Result<
+        Self,
+        (
+            samueldb_error::G1vError,
+            samueldb_catalog::RecoveredPrivateCatalog<'h, 'a>,
+        ),
+    > {
+        let terminal = permit.terminal();
+        let coords = catalog.coordinates();
+        let validated = (|| {
+            recovered_cancel(c)?;
+            catalog.validate_private(permit, g)?;
+            if permit.phase() != samueldb_core::PrivatePostStagePhase::Recovery
+                || coords.0 != terminal.position
+                || terminal.effect_count == 0
+                || u64::try_from(input.len()).map_err(|_| crate::exhausted())?
+                    != terminal.effect_count
+                || permit.prior_terminal().position.checked_add(1) != Some(terminal.position)
+            {
+                return Err(crate::denied());
+            }
+            // Every row is part of exactly this post-create insert-only stage.
+            // Static replay already authenticates the full canonical operation
+            // roster, but independently reject structurally conflicting input.
+            for row in input {
+                recovered_cancel(c)?;
+                permit.validate_current()?;
+                g.consume_work(1)?;
+                if row.position != terminal.position
+                    || row.old_position.is_some()
+                    || row.canonical_key.is_empty()
+                    || row.canonical_row.is_empty()
+                {
+                    return Err(crate::invalid());
+                }
+                // Recovered fixed Catalog guarantees contiguous checked
+                // object allocation identity and creation ordering.
+                let slot = u128::from_be_bytes(row.object)
+                    .checked_sub(2)
+                    .ok_or_else(crate::denied)?;
+                let slot = usize::try_from(slot).map_err(|_| crate::denied())?;
+                g.consume_work(1)?;
+                let descriptor = catalog
+                    .entries()
+                    .get(slot)
+                    .filter(|d| d.object() == row.object)
+                    .ok_or_else(crate::denied)?;
+                if descriptor.position() >= row.position || descriptor.epoch() > coords.1 {
+                    return Err(crate::invalid());
+                }
+                use samueldb_catalog::DurablePreparedShape;
+                match (descriptor.shape(), &row.value) {
+                    (DurablePreparedShape::Kv { key, value }, RecoveredPrivateRowValue::Kv(v)) => {
+                        if !key.supports_key() {
+                            return Err(crate::invalid());
+                        }
+                        check_recovered_scalar(row.key, *key, false, permit, g)?;
+                        check_recovered_scalar(v, *value, false, permit, g)?;
+                    }
+                    (
+                        DurablePreparedShape::Relation(fields),
+                        RecoveredPrivateRowValue::Relation(values),
+                    ) => {
+                        if fields.as_slice().len() != values.len() {
+                            return Err(crate::invalid());
+                        }
+                        let mut primary = false;
+                        for (field, value) in fields.as_slice().iter().zip(*values) {
+                            recovered_cancel(c)?;
+                            let spec = field.spec();
+                            if spec.field_id() != value.id {
+                                return Err(crate::invalid());
+                            }
+                            check_recovered_scalar(
+                                value.value,
+                                spec.declared(),
+                                spec.nullable(),
+                                permit,
+                                g,
+                            )?;
+                            if spec.primary() {
+                                if primary || !spec.declared().supports_key() {
+                                    return Err(crate::invalid());
+                                }
+                                primary = true;
+                                check_recovered_scalar(row.key, spec.declared(), false, permit, g)?;
+                                if recovered_key_cmp(row.key, value.value, g)? != Ordering::Equal {
+                                    return Err(crate::invalid());
+                                }
+                            }
+                        }
+                        if !primary {
+                            return Err(crate::invalid());
+                        }
+                    }
+                    _ => return Err(crate::invalid()),
+                }
+            }
+            validate_distinct_recovered_rows(input, g, c)?;
+            permit.validate_current()?;
+            recovered_cancel(c)
+        })();
+        if let Err(e) = validated {
+            return Err((e, catalog));
+        }
+        let mut rows = match g.try_retained_vector(terminal.effect_count) {
+            Ok(rows) => rows,
+            Err(e) => return Err((e, catalog)),
+        };
+        let prepared = (|| {
+            for row in input {
+                recovered_cancel(c)?;
+                permit.validate_current()?;
+                let owned = Self::copy_recovered_row(row, g, c)?;
+                if let Err(owned) = rows.try_push_owned(owned) {
+                    owned.release_checked()?;
+                    return Err(crate::exhausted());
+                }
+            }
+            catalog.validate_private(permit, g)?;
+            recovered_cancel(c)?;
+            permit.validate_current()
+        })();
+        if let Err(e) = prepared {
+            let status = release_recovered_rows(rows);
+            return Err((status.err().unwrap_or(e), catalog));
+        }
+        Ok(Self {
+            catalog: Some(catalog),
+            rows: Some(rows),
+            terminal,
+            coordinates: coords,
+            unresolved: false,
+        })
+    }
+    fn copy_recovered_row(
+        input: &RecoveredPrivateRowInput<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> Result<RecoveredPrivateModelRow<'a>> {
+        let row = match &input.value {
+            RecoveredPrivateRowValue::Kv(v) => DurablePrivateRow::Kv(v.copy_charged(g)?),
+            RecoveredPrivateRowValue::Relation(values) => {
+                let mut cells = g.try_retained_vector(
+                    u64::try_from(values.len()).map_err(|_| crate::exhausted())?,
+                )?;
+                let checked = (|| {
+                    for v in *values {
+                        recovered_cancel(c)?;
+                        let owned = v.value.copy_charged(g)?;
+                        if let Err(owned) = cells.try_push_owned(owned) {
+                            owned.release_checked()?;
+                            return Err(crate::exhausted());
+                        }
+                    }
+                    Ok(())
+                })();
+                if let Err(e) = checked {
+                    DurablePrivateRow::Relation(cells).release_checked()?;
+                    return Err(e);
+                }
+                DurablePrivateRow::Relation(cells)
+            }
+        };
+        let key = match input.key.copy_charged(g) {
+            Ok(v) => v,
+            Err(e) => {
+                row.release_checked()?;
+                return Err(e);
+            }
+        };
+        let version = DurablePrivateVersion {
+            object: input.object,
+            position: input.position,
+            old: None,
+            key,
+            row: Some(row),
+        };
+        let canonical_key = match CheckedBytes::from_bytes(input.canonical_key, g) {
+            Ok(v) => v,
+            Err(e) => {
+                version.release_checked()?;
+                return Err(e);
+            }
+        };
+        let canonical_row = match CheckedBytes::from_bytes(input.canonical_row, g) {
+            Ok(v) => v,
+            Err(e) => {
+                version
+                    .release_checked()
+                    .and(canonical_key.release_checked())?;
+                return Err(e);
+            }
+        };
+        Ok(RecoveredPrivateModelRow {
+            version,
+            canonical_key,
+            canonical_row,
+        })
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+    /// Private static owner inspection only under the exact current permit.
+    pub fn validate_private(
+        &self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if self.unresolved || self.terminal != permit.terminal() || !permit.same_ledger(g) {
+            return Err(crate::denied());
+        }
+        let catalog = self.catalog.as_ref().ok_or_else(crate::denied)?;
+        let rows = self.rows.as_ref().ok_or_else(crate::denied)?;
+        if !rows.same_ledger(g) || self.coordinates != catalog.coordinates() {
+            return Err(crate::denied());
+        }
+        catalog.validate_private(permit, g)?;
+        permit.validate_current()
+    }
+    pub fn rows<'v>(
+        &'v self,
+        permit: &'v samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<&'v [RecoveredPrivateModelRow<'a>]> {
+        self.validate_private(permit, g)?;
+        Ok(self.rows.as_ref().ok_or_else(crate::denied)?.as_slice())
+    }
+    pub fn catalog<'v>(
+        &'v self,
+        permit: &'v samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<&'v samueldb_catalog::RecoveredPrivateCatalog<'h, 'a>> {
+        self.validate_private(permit, g)?;
+        self.catalog.as_ref().ok_or_else(crate::denied)
+    }
+    /// Exact private owner retirement only. Refusal retains the complete
+    /// original state; checked disposal cannot imply the native writer drained.
+    pub fn retire_private(
+        mut self,
+        permit: &samueldb_core::PrivatePostStagePermit<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if permit.phase() != samueldb_core::PrivatePostStagePhase::Retirement {
+            return Err(crate::denied());
+        }
+        self.validate_private(permit, g)?;
+        let rows = self.rows.take().ok_or_else(crate::denied)?;
+        let catalog = self.catalog.take().ok_or_else(crate::denied)?;
+        release_recovered_rows(rows).and(catalog.release_checked())
+    }
+    pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
+        if let Some(rows) = self.rows.as_mut() {
+            for row in rows.as_mut_slice() {
+                row.retain_unresolved();
+            }
+            rows.retain_unresolved();
+        }
+        if let Some(catalog) = self.catalog.as_mut() {
+            catalog.retain_unresolved();
+        }
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl Drop for RecoveredPrivateModel<'_, '_> {
+    fn drop(&mut self) {
+        if self.rows.is_some() || self.catalog.is_some() {
+            self.retain_unresolved();
+        }
     }
 }
 

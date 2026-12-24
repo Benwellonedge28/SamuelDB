@@ -735,8 +735,12 @@ impl<'h, 'a> NativePrivateDispatchBinding<'h, 'a> {
         {
             return Err(crate::refused());
         }
+        self.check_parts(private_basis(permit), g)?;
+        permit.validate_current()
+    }
+    fn check_parts(&self, parts: [&[u8]; 6], g: &mut RequestGrant<'a>) -> Result<()> {
         let mut offset = 0_usize;
-        for (part, length) in private_basis(permit).into_iter().zip(self.lengths) {
+        for (part, length) in parts.into_iter().zip(self.lengths) {
             let end = offset.checked_add(length).ok_or_else(crate::overflow)?;
             g.consume_work(u64::try_from(length).map_err(|_| crate::overflow())?)?;
             if self.bytes.as_slice().get(offset..end) != Some(part) {
@@ -747,6 +751,44 @@ impl<'h, 'a> NativePrivateDispatchBinding<'h, 'a> {
         if offset != self.bytes.as_slice().len() {
             return Err(crate::refused());
         }
+        Ok(())
+    }
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    fn recheck_post_stage(
+        &self,
+        permit: &samueldb_storage_api::PrivatePostStagePermit<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        permit.validate_current()?;
+        if !permit.same_ledger(g)
+            || !self.bytes.same_ledger(g)
+            || !self
+                .old
+                .same_instance(permit.original_identity().instance())
+            || !self.fresh.same_instance(permit.identity().instance())
+            || self.old_provider != permit.original_identity().provider()
+            || self.old_generation != permit.original_identity().generation()
+            || self.fresh_provider != permit.identity().provider()
+            || self.fresh_generation != permit.identity().generation()
+            || self.original != PrivateOperationCoordinates::new(permit.original())
+            || self.next != PrivateOperationCoordinates::new(permit.next())
+            || self.terminal != permit.prior_terminal()
+            || self.settlement != permit.settlement_id()
+            || self.child != permit.child_sequence()
+        {
+            return Err(crate::refused());
+        }
+        self.check_parts(
+            [
+                permit.basis(),
+                permit.record(),
+                permit.original().kind().as_bytes(),
+                permit.original().key(),
+                permit.next().kind().as_bytes(),
+                permit.next().key(),
+            ],
+            g,
+        )?;
         permit.validate_current()
     }
     fn release_checked(self) -> Result<()> {
@@ -865,6 +907,130 @@ impl<'c, 'r, 'p, 'a> NativePrivateSuccessorCustody<'c, 'r, 'p, 'a> {
         Ok(owned)
     }
 }
+/// Retained original actual postimage after an uncertain checked disposal.
+/// This is not a retired receipt. It has no fresh observation, write, or
+/// semantic settlement method. The owning Core claim must remain unresolved.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct NativePrivateRowRetirementHeld<'c, 'r, 'p, 'a> {
+    witness: samueldb_platform::FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a>,
+    terminal: samueldb_storage_api::PrivateDispatchCommitCoordinates,
+    digest: [u8; 32],
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'a> NativePrivateRowRetirementHeld<'_, '_, '_, 'a> {
+    pub fn observed_bytes(&self) -> &[u8] {
+        self.witness.bytes()
+    }
+    pub const fn original_terminal(
+        &self,
+    ) -> samueldb_storage_api::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn observed_digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    /// Accounting cleanup alone, never a completed physical retirement.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.witness.release_checked(g)
+    }
+}
+
+/// Inert exact first private row physical retirement. Construction requires
+/// the genuine post-stage permit, actual full retained image, checked
+/// dependent disposition and checked unlock of the same original stage.
+/// No new append, old owner lease, or public receipt can be reconstructed.
+/// ```compile_fail
+/// use samueldb_storage_native::NativePrivateRowRetired;
+/// fn fabricate<'a>() -> NativePrivateRowRetired<'a,'a,'a,'a> {
+///     NativePrivateRowRetired { witness: todo!(), selection: todo!(), terminal: todo!(),
+///         pair: todo!(), length: 0, digest: [0;32], failed: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct NativePrivateRowRetired<'c, 'r, 'p, 'a> {
+    witness: samueldb_platform::FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a>,
+    selection: samueldb_platform::FixturePrivateAppendSelection,
+    terminal: samueldb_storage_api::PrivateDispatchCommitCoordinates,
+    pair: crate::FilePair,
+    length: u64,
+    digest: [u8; 32],
+    failed: core::cell::Cell<bool>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'c, 'r, 'p, 'a> NativePrivateRowRetired<'c, 'r, 'p, 'a> {
+    pub const fn terminal(&self) -> samueldb_storage_api::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn selection(&self) -> samueldb_platform::FixturePrivateAppendSelection {
+        self.selection
+    }
+    pub const fn pair(&self) -> crate::FilePair {
+        self.pair
+    }
+    pub const fn length(&self) -> u64 {
+        self.length
+    }
+    pub const fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.witness.bytes()
+    }
+    /// Independently observe the exact previously retired original roster and
+    /// full actual committed prefix under a fresh exclusive read-only lock.
+    /// Retained witness checks all original physical members and no later
+    /// writer or publication is implied. A changed observation stays failed.
+    pub fn recheck_fresh_exclusive(
+        &self,
+        source: &'c samueldb_platform::CapturedFixtureRead<'r, 'p>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if self.failed.get() {
+            return Err(crate::refused());
+        }
+        let platform = source.acquire_exclusive_observation(g)?;
+        let captured = match ReadOnlyGenesisCapture::capture(source, self.pair, g) {
+            Ok(captured) => captured,
+            Err(e) => {
+                self.failed.set(true);
+                platform.release_read_checked(g)?;
+                return Err(e);
+            }
+        };
+        let targets = captured.targets.each_ref();
+        let result = (|| {
+            let bytes = self.witness.bytes();
+            g.consume_work(u64::try_from(expected_full.len()).map_err(|_| crate::overflow())?)?;
+            if bytes != expected_full
+                || u64::try_from(bytes.len()).map_err(|_| crate::overflow())? != self.length
+                || crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, bytes, g)?
+                    != self.digest
+                || !matches!(scan_physical_details(FileKind::Wal, bytes, g)?, (PhysicalScan::Complete { bytes, frames }, Some(0x0013)) if bytes == self.length && frames.checked_sub(1) == Some(self.terminal.wal_ordinal))
+            {
+                return Err(crate::refused());
+            }
+            self.witness
+                .recheck_fresh_exclusive(&platform, &targets, &captured.targets[4], g)
+        })();
+        let cleanup = captured
+            .release_checked()
+            .and(platform.release_read_checked(g));
+        let result = result.and(cleanup);
+        if result.is_err() {
+            self.failed.set(true);
+        }
+        result
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.witness.release_checked(g)?;
+        if self.failed.get() {
+            return Err(crate::indeterminate());
+        }
+        Ok(())
+    }
+}
+
 #[cfg(feature = "private-staging-dispatch-fixture")]
 fn verify_private_suffix(
     suffix: &[u8],
@@ -1032,7 +1198,7 @@ pub struct NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
     failed: bool,
 }
 #[cfg(feature = "private-staging-dispatch-fixture")]
-impl<'a> NativePrivateWalAppend<'_, '_, '_, '_, 'a> {
+impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
     pub fn possible_submission(&self) -> bool {
         self.platform.possible_submission()
     }
@@ -1209,6 +1375,158 @@ impl<'a> NativePrivateWalAppend<'_, '_, '_, '_, 'a> {
         }
         result
     }
+    /// Actual exact post-outcome physical recovery observation. The original
+    /// private append owner still holds its original exclusive lock and exact
+    /// returned readback backing. No dispatch or additional effect follows.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    pub fn recheck_post_stage(
+        &mut self,
+        permit: &samueldb_storage_api::PrivatePostStagePermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<&[u8]> {
+        let result = (|| {
+            self.binding.recheck_post_stage(permit, g)?;
+            let terminal = permit.terminal();
+            let pair = self.drained.pair();
+            let read = self.readback.as_ref().ok_or_else(crate::indeterminate)?;
+            g.consume_work(u64::try_from(expected_full.len()).map_err(|_| crate::overflow())?)?;
+            if self.failed
+                || !self.disposed.matches_drained(&self.drained)
+                || terminal.wal_writer != pair.writer
+                || terminal.wal_object != pair.object
+                || terminal.wal_ordinal != self.terminal_ordinal
+                || terminal.effect_count == 0
+                || self.binding.terminal.position.checked_add(1) != Some(terminal.position)
+                || self
+                    .binding
+                    .terminal
+                    .wal_ordinal
+                    .checked_add(terminal.effect_count)
+                    .and_then(|v| v.checked_add(2))
+                    != Some(terminal.wal_ordinal)
+                || u64::try_from(expected_full.len()).map_err(|_| crate::overflow())? != self.end
+                || read.as_slice() != expected_full
+            {
+                return Err(crate::refused());
+            }
+            let targets = self.captured.targets.each_ref();
+            let observed = self.members.each_ref();
+            let evidence = samueldb_platform::FixtureAppendEvidence {
+                targets: &targets,
+                members: &observed,
+                original: &self.captured.targets[4],
+                prior: self.drained.prior_wal,
+                actual: &self.members[3],
+                exact: self.members[3].bytes(),
+            };
+            self.platform
+                .recheck_confirmed_image(self.selection, evidence, read, g)?;
+            self.binding.recheck_post_stage(permit, g)
+        })();
+        if let Err(e) = result {
+            self.failed = true;
+            return Err(e);
+        }
+        self.actual_readback()
+    }
+
+    /// Consume the exact physically confirmed private row owner only during
+    /// the distinct current retirement phase. Preflight failures retain the
+    /// original owner slot; no ordinary lock or writer permission is issued.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    pub fn retire_confirmed(
+        slot: &mut Option<Self>,
+        held: &mut Option<NativePrivateRowRetirementHeld<'c, 'r, 'p, 'a>>,
+        permit: &samueldb_storage_api::PrivatePostStagePermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativePrivateRowRetired<'c, 'r, 'p, 'a>> {
+        if held.is_some()
+            || permit.phase() != samueldb_storage_api::PrivatePostStagePhase::Retirement
+        {
+            return Err(crate::refused());
+        }
+        let stage = slot.as_mut().ok_or_else(crate::refused)?;
+        let bytes = stage.recheck_post_stage(permit, expected_full, g)?;
+        let digest =
+            crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, bytes, g)?;
+        let targets = stage.captured.targets.each_ref();
+        let observed = stage.members.each_ref();
+        let evidence = samueldb_platform::FixtureAppendEvidence {
+            targets: &targets,
+            members: &observed,
+            original: &stage.captured.targets[4],
+            prior: stage.drained.prior_wal,
+            actual: &stage.members[3],
+            exact: stage.members[3].bytes(),
+        };
+        let read = stage.readback.take().ok_or_else(crate::indeterminate)?;
+        let witness =
+            match stage
+                .platform
+                .retain_post_append_witness(stage.selection, evidence, read, g)
+            {
+                Ok(witness) => witness,
+                Err((read, e)) => {
+                    stage.readback = Some(read);
+                    stage.failed = true;
+                    return Err(e);
+                }
+            };
+        let stage = slot.take().ok_or_else(crate::indeterminate)?;
+        let NativePrivateWalAppend {
+            platform,
+            captured,
+            members,
+            drained,
+            binding,
+            selection,
+            end,
+            ..
+        } = stage;
+        let mut cleanup = Ok(());
+        for member in members {
+            cleanup = cleanup.and(member.release_checked());
+        }
+        cleanup = cleanup
+            .and(captured.release_checked())
+            .and(binding.release_checked());
+        let terminal = permit.terminal();
+        if let Err(e) = cleanup {
+            // Do not qualify affirmative physical retirement after failed
+            // dependency settlement. Preserve exact actual W and original
+            // selected identity in caller-owned unresolved custody.
+            *held = Some(NativePrivateRowRetirementHeld {
+                witness,
+                terminal,
+                digest,
+            });
+            platform.release_unresolved_checked(g)?;
+            return Err(e);
+        }
+        if let Err(e) = platform
+            .release_retired_checked(&witness, g)
+            .and_then(|()| permit.validate_current())
+        {
+            *held = Some(NativePrivateRowRetirementHeld {
+                witness,
+                terminal,
+                digest,
+            });
+            return Err(e);
+        }
+        Ok(NativePrivateRowRetired {
+            witness,
+            selection,
+            terminal,
+            pair: drained.pair(),
+            length: end,
+            digest,
+            failed: core::cell::Cell::new(false),
+        })
+    }
+
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
         let mut cleanup = Ok(());
         if let Some(read) = self.readback {

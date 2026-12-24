@@ -312,3 +312,7 @@ The default-off `private-staging-successor-fixture` forwards only the existing s
 ## Rev260 private dispatch Security selector
 
 The default-off `private-staging-dispatch-fixture` forwards only the existing selected successor feature and Core's new exact private dispatch feature on an existing approved edge. No dependency/default/ordinary action expansion; previous 196 selected graphs unchanged. Verify separate selected profile and actual composed owner controls, not admission to production.
+
+## Rev261 selected private post-row recovery authorization
+
+The default-off `private-staging-row-recovery-fixture` selector enables only the existing dispatch fixture and forwards the exact corresponding Core feature on the existing edge. No previous selector, default, dependency, ordinary runtime right, production recovery, public receipt, or new writer is introduced.

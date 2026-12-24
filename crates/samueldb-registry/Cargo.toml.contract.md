@@ -234,3 +234,9 @@ Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance
 Selected default-off private dispatch forwards prior successor only; no new dependency or ordinary provider broadening.
 
 Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Separate selected post-row recovery fixture forwards existing dispatch only; no new dependency or ordinary access.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.

@@ -197,3 +197,6 @@ This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158
 **REQ-C1462552FE6747C12311-R251-01.** The separately scoped `new-store-mapping-fixture` forwards existing `d1c-id1` only. No new declared dependency, dev dependency, external package, default selection, root lock change, runtime mutation, target writer profile or source WAL replay. Resource admission for independent actual owner verification remains in the separate scratch host, never a new direct Catalog dependency.
 
 **TEST-C1462552FE6747C12311-R251-01 (NotRun; verifies REQ-C1462552FE6747C12311-R251-01).** Selected build and compile-negative private constructor; independent external host uses exact Catalog selected source and actual Resource owner. Prior D1C and G1-V graph unchanged. Actual selected local source evidence recorded separately.
+
+## R261 — selected recovered private Catalog owner
+**REQ-C1462552FE6747C12311-R261-01.** Default-off private-staging-row-recovery-fixture forwards existing d1c-id1 and the same Core selector on the existing normal edge only. No new dependency, ordinary create, writer admission or serving activation.

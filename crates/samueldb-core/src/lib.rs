@@ -108,3 +108,11 @@ pub use database::{
     PrivateDispatchCommitCoordinates, PrivateDispatchObservation, PrivateDispatchPermit,
     PrivateDispatchPhase, PrivateDispatchPort, PrivateDispatchResult,
 };
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use database::{
+    PrivatePostStagePermit, PrivatePostStagePhase, PrivateRowRecoveryObservation,
+    PrivateRowRecoveryPermit, PrivateRowRecoveryPort, PrivateRowRecoveryResult,
+    PrivateRowRetirementObservation, PrivateRowRetirementPermit, PrivateRowRetirementPort,
+    PrivateRowRetirementResult, RecoveredPrivateSuccessor,
+};

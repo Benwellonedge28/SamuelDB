@@ -3401,12 +3401,24 @@ pub trait PrivateSuccessorPort<'a, E> {
 
 #[cfg(feature = "private-staging-successor-fixture")]
 struct PrivateSuccessorChild<'a> {
-    grant: RequestGrant<'a>,
+    grant: Option<RequestGrant<'a>>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'a> PrivateSuccessorChild<'a> {
+    fn grant(&self) -> Result<&RequestGrant<'a>> {
+        self.grant.as_ref().ok_or_else(unavailable)
+    }
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    fn take(&mut self) -> Result<RequestGrant<'a>> {
+        self.grant.take().ok_or_else(unavailable)
+    }
 }
 #[cfg(feature = "private-staging-successor-fixture")]
 impl Drop for PrivateSuccessorChild<'_> {
     fn drop(&mut self) {
-        self.grant.retain_unresolved();
+        if let Some(grant) = self.grant.as_mut() {
+            grant.retain_unresolved();
+        }
     }
 }
 
@@ -3510,7 +3522,7 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
                 return Err(e);
             }
         };
-        let child = PrivateSuccessorChild { grant: child };
+        let child = PrivateSuccessorChild { grant: Some(child) };
         let selected = pending.take().ok_or_else(unavailable)?;
         let identity = DurableIdentity::new(
             crate::database_id::InstanceIdentity::new(
@@ -3546,9 +3558,10 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         permit.validate_current()?;
         owned.release_checked()?;
         #[cfg(not(feature = "private-staging-dispatch-fixture"))]
-        selection.qualify_nonserving(&child.grant)?;
+        selection.qualify_nonserving(child.grant()?)?;
         #[cfg(feature = "private-staging-dispatch-fixture")]
-        let claim = selection.qualify_nonserving_for_dispatch(&child.grant, qualified_operation)?;
+        let claim =
+            selection.qualify_nonserving_for_dispatch(child.grant()?, qualified_operation)?;
         Ok(QualifiedPrivateSuccessor {
             identity,
             _custody: custody,
@@ -3575,6 +3588,16 @@ enum PrivateDispatchState {
     Committed(PrivateDispatchCommitCoordinates),
     NoSubmission,
     Unresolved,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRecoveryPending(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRecovered(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRetirementPending(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowRetired(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    RowPostStageUnresolved(PrivateDispatchCommitCoordinates),
 }
 
 /// Exact selected first private row mutation coordinates. Row batches may
@@ -3855,7 +3878,7 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         }
         let owner = qualified
             .claim
-            .preflight_owner(successor, &qualified._child.grant, grant)?;
+            .preflight_owner(successor, qualified._child.grant()?, grant)?;
         // Both retained original Core and Registry records must match all
         // immutable original/next operation inputs before owner preparation.
         let expected = self.private_settlement_record(successor, terminal, basis, grant)?;
@@ -3900,7 +3923,7 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         if let Err(e) = qualified.claim.select_dispatch(
             record,
             operation.as_slice(),
-            &qualified._child.grant,
+            qualified._child.grant()?,
             lineage,
             &mut owned,
         ) {
@@ -3974,6 +3997,567 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
             }
         };
         Ok(PrivateDispatchResult { outcome: result })
+    }
+}
+
+/// Separate selected post-row logical recovery and actual original-owner
+/// retirement phases. Neither an ordinary attempt nor another dispatch.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrivatePostStagePhase {
+    Recovery,
+    Retirement,
+}
+
+/// Genuine exact original known committed row, rooted actual fresh selected
+/// owner and complete retained S4/row operation record; fresh separate Resource
+/// lineage for current poststage proof. No ordinary attempt or writer mint.
+/// ```compile_fail
+/// fn forge<'p,'a>()->samueldb_core::PrivatePostStagePermit<'p,'a>{
+///   samueldb_core::PrivatePostStagePermit{identity:todo!(),original_identity:todo!(),original:todo!(),
+///     next:todo!(),terminal:todo!(),prior_terminal:todo!(),settlement:todo!(),basis:todo!(),
+///     record:todo!(),lineage:todo!(),phase:todo!(),claim:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct PrivatePostStagePermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original_identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    next: OriginalOperation<'p>,
+    terminal: PrivateDispatchCommitCoordinates,
+    prior_terminal: PrivateStageCommitCoordinates,
+    settlement: [u8; 16],
+    basis: &'p [u8],
+    record: &'p [u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    phase: PrivatePostStagePhase,
+    claim: &'p samueldb_registry::PrivateQualifiedClaim<'p, 'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub type PrivateRowRecoveryPermit<'p, 'a> = PrivatePostStagePermit<'p, 'a>;
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub type PrivateRowRetirementPermit<'p, 'a> = PrivatePostStagePermit<'p, 'a>;
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'p, 'a> PrivatePostStagePermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.original_identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn next(&self) -> OriginalOperation<'p> {
+        self.next
+    }
+    pub const fn terminal(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn prior_terminal(&self) -> PrivateStageCommitCoordinates {
+        self.prior_terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub const fn record(&self) -> &[u8] {
+        self.record
+    }
+    pub const fn phase(&self) -> PrivatePostStagePhase {
+        self.phase
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+    pub const fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
+        self.lineage
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.claim.validate_post_stage(match self.phase {
+            PrivatePostStagePhase::Recovery => samueldb_registry::PrivateRowPhase::Recovery,
+            PrivatePostStagePhase::Retirement => samueldb_registry::PrivateRowPhase::Retirement,
+        })
+    }
+}
+
+/// Actual independent complete recovered logical owner product. Static
+/// owner must derive exact row operation and terminal from actual retained
+/// confirmed Native postimage and typed replay, not the requested operation.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct PrivateRowRecoveryObservation<'p, 'a, R> {
+    permit: &'p PrivatePostStagePermit<'p, 'a>,
+    recovered: R,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'p, 'a, R> PrivateRowRecoveryObservation<'p, 'a, R> {
+    pub fn from_owner(
+        permit: &'p PrivatePostStagePermit<'p, 'a>,
+        observed_row: OriginalOperation<'_>,
+        coords: PrivateDispatchCommitCoordinates,
+        recovered: R,
+    ) -> Result<Self> {
+        if permit.phase() != PrivatePostStagePhase::Recovery
+            || observed_row != permit.next
+            || coords != permit.terminal
+        {
+            return Err(denied());
+        }
+        permit.validate_current()?;
+        Ok(Self { permit, recovered })
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub trait PrivateRowRecoveryPort<'a, C, E> {
+    type RecoveredCustody;
+    fn recover_private_row<'p>(
+        &self,
+        permit: &'p PrivatePostStagePermit<'p, 'a>,
+        custody: &mut C,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateRowRecoveryObservation<'p, 'a, Self::RecoveredCustody>>;
+    fn recheck_recovered_private_row(
+        &self,
+        permit: &PrivatePostStagePermit<'_, 'a>,
+        custody: &mut C,
+        recovered: &mut Self::RecoveredCustody,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+}
+
+/// Exact selected checked recovered physical and logical original owner
+/// disposition. Neither prior create retirement nor generic bool attests
+/// the new row owner. Result only for the actual original Retirement permit.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct PrivateRowRetirementObservation<'p, 'a> {
+    permit: &'p PrivatePostStagePermit<'p, 'a>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'p, 'a> PrivateRowRetirementObservation<'p, 'a> {
+    pub fn from_owner(
+        permit: &'p PrivatePostStagePermit<'p, 'a>,
+        observed_row: OriginalOperation<'_>,
+        coords: PrivateDispatchCommitCoordinates,
+    ) -> Result<Self> {
+        if permit.phase() != PrivatePostStagePhase::Retirement
+            || observed_row != permit.next
+            || coords != permit.terminal
+        {
+            return Err(denied());
+        }
+        permit.validate_current()?;
+        Ok(Self { permit })
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub trait PrivateRowRetirementPort<'a, C, R, E> {
+    fn retire_private_row<'p>(
+        &self,
+        permit: &'p PrivatePostStagePermit<'p, 'a>,
+        custody: &mut Option<C>,
+        recovered: &mut Option<R>,
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateRowRetirementObservation<'p, 'a>>;
+}
+
+/// Retain actual physical and recovered logical ownership together, including
+/// failure after actual recovery product creation. No public read, dispatch,
+/// release, next-stage or ordinary serving state.
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[must_use]
+pub struct RecoveredPrivateSuccessor<'h, 'a, C, R> {
+    identity: DurableIdentity<'h, 'a>,
+    custody: Option<C>,
+    recovered: Option<R>,
+    child: PrivateSuccessorChild<'a>,
+    claim: samueldb_registry::PrivateQualifiedClaim<'h, 'a>,
+    state: core::cell::Cell<PrivateDispatchState>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'h, 'a, C, R> RecoveredPrivateSuccessor<'h, 'a, C, R> {
+    pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
+        &self.identity
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[must_use]
+pub struct PrivateRowRecoveryResult {
+    terminal: PrivateDispatchCommitCoordinates,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl PrivateRowRecoveryResult {
+    pub const fn private_commit_coordinates(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[must_use]
+pub struct PrivateRowRetirementResult {
+    terminal: PrivateDispatchCommitCoordinates,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl PrivateRowRetirementResult {
+    pub const fn private_commit_coordinates(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn claim_held(&self) -> bool {
+        true
+    }
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    /// Exact actual known row recovery into an independently recovered
+    /// private Catalog/Model owner; no public/ordinary admission or reappend.
+    /// Retain any produced logical owner alongside physical custody even
+    /// after failed recheck/accounting, without a positive recovery result.
+    #[allow(clippy::too_many_arguments)]
+    pub fn recover_private_row<C, E, Q>(
+        &self,
+        qualified: &mut Option<QualifiedPrivateSuccessor<'h, 'a, C>>,
+        recovered_owner: &mut Option<RecoveredPrivateSuccessor<'h, 'a, C, Q::RecoveredCustody>>,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        prior_terminal: PrivateStageCommitCoordinates,
+        row: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateRowRecoveryResult>
+    where
+        Q: PrivateRowRecoveryPort<'a, C, E>,
+    {
+        use samueldb_registry::PrivateRowPhase;
+        if recovered_owner.is_some() {
+            return Err(denied());
+        }
+        let db = self.database;
+        let mut retained = None;
+        let (terminal, result) = {
+            let q = qualified.as_mut().ok_or_else(denied)?;
+            let PrivateDispatchState::Committed(terminal) = q.dispatch_state.get() else {
+                return Err(denied());
+            };
+            if !terminal.follows(prior_terminal)
+                || row.store_id() != self.original.store_id()
+                || row.scope() != self.original.scope()
+                || !grant.held().fits(db.context.ceiling)
+                || q.identity.store_id() != self.original.store_id()
+                || q.identity
+                    .instance()
+                    .project_for_host(&db.context.view)
+                    .is_err()
+                || q.identity.scope() != db.identity.scope()
+            {
+                return Err(denied());
+            }
+            let owner = q.claim.preflight_post_owner(
+                successor,
+                q._child.grant()?,
+                PrivateRowPhase::Recovery,
+                grant,
+            )?;
+            let expected =
+                self.private_settlement_record(successor, prior_terminal, basis, grant)?;
+            let comparison = (|| {
+                if expected.as_slice() != record {
+                    return Err(denied());
+                }
+                grant.consume_work(u64::try_from(record.len()).map_err(|_| denied())?)?;
+                db.gate
+                    .verify_settled_record(self.child, self.private_settlement_id(), record)
+            })();
+            expected.release_checked()?;
+            comparison?;
+            let operation = private_dispatch_operation_record(row, grant)?;
+            let (mut owned, lineage) = match grant.split_attempt(grant.held()) {
+                Ok(v) => v,
+                Err(e) => {
+                    operation.release_checked()?;
+                    return Err(e);
+                }
+            };
+            if let Err(e) = q.claim.begin_post_stage(
+                PrivateRowPhase::Recovery,
+                record,
+                operation.as_slice(),
+                q._child.grant()?,
+                lineage,
+                None,
+                &mut owned,
+            ) {
+                owned.release_checked()?;
+                operation.release_checked()?;
+                return Err(e);
+            }
+            q.dispatch_state
+                .set(PrivateDispatchState::RowRecoveryPending(terminal));
+            let permit = PrivatePostStagePermit {
+                identity: q.identity.project_same_instance(),
+                original_identity: db.identity.project_same_instance(),
+                original: self.original,
+                next: row,
+                terminal,
+                prior_terminal,
+                settlement: self.private_settlement_id(),
+                basis,
+                record,
+                lineage,
+                phase: PrivatePostStagePhase::Recovery,
+                claim: &q.claim,
+            };
+            let result = (|| {
+                permit.validate_current()?;
+                let observed =
+                    owner.recover_private_row(&permit, &mut q._custody, evidence, &mut owned)?;
+                let matches = core::ptr::eq(observed.permit, &permit);
+                retained = Some(observed.recovered);
+                if !matches {
+                    return Err(denied());
+                }
+                owner.recheck_recovered_private_row(
+                    &permit,
+                    &mut q._custody,
+                    retained.as_mut().ok_or_else(denied)?,
+                    evidence,
+                    &mut owned,
+                )?;
+                if !q
+                    .claim
+                    .matches_post_attempt(PrivateRowPhase::Recovery, &owned)?
+                {
+                    return Err(denied());
+                }
+                permit.validate_current()
+            })();
+            let result = match result {
+                Ok(()) => {
+                    let settled = owned
+                        .release_checked()
+                        .and_then(|()| operation.release_checked());
+                    match settled {
+                        Ok(()) => q.claim.finish_row_recovery(true),
+                        Err(e) => {
+                            let _ = q.claim.finish_row_recovery(false);
+                            Err(e)
+                        }
+                    }
+                }
+                Err(e) => {
+                    owned.retain_unresolved();
+                    let _ = q.claim.finish_row_recovery(false);
+                    Err(e)
+                }
+            };
+            q.dispatch_state.set(if result.is_ok() {
+                PrivateDispatchState::RowRecovered(terminal)
+            } else {
+                PrivateDispatchState::RowPostStageUnresolved(terminal)
+            });
+            (terminal, result)
+        };
+        if let Some(recovered) = retained {
+            let q = qualified.take().ok_or_else(unavailable)?;
+            *recovered_owner = Some(RecoveredPrivateSuccessor {
+                identity: q.identity,
+                custody: Some(q._custody),
+                recovered: Some(recovered),
+                child: q._child,
+                claim: q.claim,
+                state: q.dispatch_state,
+            });
+        }
+        result?;
+        Ok(PrivateRowRecoveryResult { terminal })
+    }
+
+    /// Once-only actual original row owner retirement and exact fresh child
+    /// plus lease disposal. The old create escrow cannot substitute. StoreID
+    /// remains counted nonserving; no next unplanned claim/ordinary admission.
+    #[allow(clippy::too_many_arguments)]
+    pub fn retire_private_row<C, R, E, Q>(
+        &self,
+        recovered: &mut RecoveredPrivateSuccessor<'h, 'a, C, R>,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        prior_terminal: PrivateStageCommitCoordinates,
+        row: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateRowRetirementResult>
+    where
+        Q: PrivateRowRetirementPort<'a, C, R, E>,
+    {
+        use samueldb_registry::PrivateRowPhase;
+        use samueldb_resource::PrivateDisposalEscrow;
+        let db = self.database;
+        let PrivateDispatchState::RowRecovered(terminal) = recovered.state.get() else {
+            return Err(denied());
+        };
+        if recovered.custody.is_none()
+            || recovered.recovered.is_none()
+            || !terminal.follows(prior_terminal)
+            || row.store_id() != self.original.store_id()
+            || row.scope() != self.original.scope()
+            || !grant.held().fits(db.context.ceiling)
+            || recovered
+                .identity
+                .instance()
+                .project_for_host(&db.context.view)
+                .is_err()
+            || recovered.identity.store_id() != self.original.store_id()
+        {
+            return Err(denied());
+        }
+        let owner = recovered.claim.preflight_post_owner(
+            successor,
+            recovered.child.grant()?,
+            PrivateRowPhase::Retirement,
+            grant,
+        )?;
+        let expected = self.private_settlement_record(successor, prior_terminal, basis, grant)?;
+        let comparison = (|| {
+            if expected.as_slice() != record {
+                return Err(denied());
+            }
+            grant.consume_work(u64::try_from(record.len()).map_err(|_| denied())?)?;
+            db.gate
+                .verify_settled_record(self.child, self.private_settlement_id(), record)
+        })();
+        expected.release_checked()?;
+        comparison?;
+        let child_identity = recovered.child.grant()?.private_disposal_identity();
+        let lease_identity = recovered.claim.row_lease_identity()?;
+        let operation = private_dispatch_operation_record(row, grant)?;
+        let mut child_escrow = match PrivateDisposalEscrow::prepare(grant, child_identity) {
+            Ok(v) => v,
+            Err(e) => {
+                operation.release_checked()?;
+                return Err(e);
+            }
+        };
+        let mut lease_escrow = match PrivateDisposalEscrow::prepare(grant, lease_identity) {
+            Ok(v) => v,
+            Err(e) => {
+                child_escrow.cancel_before_binding()?;
+                operation.release_checked()?;
+                return Err(e);
+            }
+        };
+        let (mut owned, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(v) => v,
+            Err(e) => {
+                child_escrow.cancel_before_binding()?;
+                lease_escrow.cancel_before_binding()?;
+                operation.release_checked()?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = recovered.claim.begin_post_stage(
+            PrivateRowPhase::Retirement,
+            record,
+            operation.as_slice(),
+            recovered.child.grant()?,
+            lineage,
+            Some((child_escrow.expectation(), lease_escrow.expectation())),
+            &mut owned,
+        ) {
+            child_escrow.cancel_before_binding()?;
+            lease_escrow.cancel_before_binding()?;
+            owned.release_checked()?;
+            operation.release_checked()?;
+            return Err(e);
+        }
+        recovered
+            .state
+            .set(PrivateDispatchState::RowRetirementPending(terminal));
+        let permit = PrivatePostStagePermit {
+            identity: recovered.identity.project_same_instance(),
+            original_identity: db.identity.project_same_instance(),
+            original: self.original,
+            next: row,
+            terminal,
+            prior_terminal,
+            settlement: self.private_settlement_id(),
+            basis,
+            record,
+            lineage,
+            phase: PrivatePostStagePhase::Retirement,
+            claim: &recovered.claim,
+        };
+        let actual = (|| {
+            permit.validate_current()?;
+            let observed = owner.retire_private_row(
+                &permit,
+                &mut recovered.custody,
+                &mut recovered.recovered,
+                evidence,
+                &mut owned,
+            )?;
+            if !core::ptr::eq(observed.permit, &permit)
+                || recovered.custody.is_some()
+                || recovered.recovered.is_some()
+                || !recovered
+                    .claim
+                    .matches_post_attempt(PrivateRowPhase::Retirement, &owned)?
+            {
+                return Err(denied());
+            }
+            permit.validate_current()
+        })();
+        if let Err(e) = actual {
+            owned.retain_unresolved();
+            recovered
+                .state
+                .set(PrivateDispatchState::RowPostStageUnresolved(terminal));
+            let _ = recovered.claim.fence_row_retirement();
+            return Err(e);
+        }
+        if let Err(e) = owned
+            .release_checked()
+            .and_then(|()| operation.release_checked())
+        {
+            recovered
+                .state
+                .set(PrivateDispatchState::RowPostStageUnresolved(terminal));
+            let _ = recovered.claim.fence_row_retirement();
+            return Err(e);
+        }
+        let settled = (|| {
+            let child = recovered.child.take()?;
+            if let Err(mut held) = child_escrow.bind(child) {
+                held.retain_unresolved();
+                return Err(denied());
+            }
+            let child_receipt = child_escrow.settle()?;
+            let lease = recovered.claim.take_retired_row_lease(&child_receipt)?;
+            if let Err(mut held) = lease_escrow.bind(lease) {
+                held.retain_unresolved();
+                return Err(denied());
+            }
+            let lease_receipt = lease_escrow.settle()?;
+            recovered.claim.attest_retired_row_lease(&lease_receipt)
+        })();
+        recovered.state.set(if settled.is_ok() {
+            PrivateDispatchState::RowRetired(terminal)
+        } else {
+            PrivateDispatchState::RowPostStageUnresolved(terminal)
+        });
+        if settled.is_err() {
+            let _ = recovered.claim.fence_row_retirement();
+        }
+        settled?;
+        Ok(PrivateRowRetirementResult { terminal })
     }
 }
 
@@ -5098,10 +5682,29 @@ mod durable_tests {
     fn grant(l: &ResourceLedger) -> RequestGrant<'_> {
         l.admit(Estimate::known(budget(10000))).unwrap()
     }
+    fn registry_grant(l: &ResourceLedger, capacity: u64) -> RequestGrant<'_> {
+        #[cfg(feature = "private-staging-row-recovery-fixture")]
+        {
+            // The selected record retains additional independent row-child
+            // and row-lease escrow expectations. Charge exact measured
+            // book memory; ordinary and earlier profile envelopes unchanged.
+            let book = Registry::required_book_bytes(capacity).unwrap();
+            l.admit(Estimate::known(
+                budget(10000).with(Dimension::MemoryBytes, book.max(10000)),
+            ))
+            .unwrap()
+        }
+        #[cfg(not(feature = "private-staging-row-recovery-fixture"))]
+        {
+            let _ = capacity;
+            grant(l)
+        }
+    }
+
     #[test]
     fn pending_mode3_open_original_resolve_and_counted_cleanup() {
         let ledger = ResourceLedger::new(budget(1_000_000));
-        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
         let mut authority = registry.bootstrap().unwrap();
         let owner = Owner {
             initialized: Cell::new(0),
@@ -5267,7 +5870,7 @@ mod durable_tests {
         for fault in [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0] {
             let ledger = ResourceLedger::new(budget(1_000_000));
             let foreign_ledger = ResourceLedger::new(budget(1_000_000));
-            let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+            let mut registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
             let mut authority = registry.bootstrap().unwrap();
             let owner = Owner {
                 initialized: Cell::new(0),
@@ -5499,7 +6102,7 @@ mod durable_tests {
         use samueldb_registry::relocation::*;
         for unknown in [false, true] {
             let ledger = ResourceLedger::new(budget(1_000_000));
-            let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+            let mut registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
             let mut authority = registry.bootstrap().unwrap();
             let owner = Owner {
                 initialized: Cell::new(0),
@@ -5705,8 +6308,8 @@ mod durable_tests {
 
         let ledger = ResourceLedger::new(budget(1_000_000));
         let foreign_ledger = ResourceLedger::new(budget(1_000_000));
-        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
-        let mut foreign_registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
+        let mut foreign_registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
         let mut authority = registry.bootstrap().unwrap();
         let mut foreign_authority = foreign_registry.bootstrap().unwrap();
         let before_binding_view = authority.view().unwrap();
@@ -6454,7 +7057,7 @@ mod durable_tests {
     fn actual_consuming_durable_sessions_and_exact_original_debt() {
         let foreign_ledger = ResourceLedger::new(budget(10000));
         let ledger = ResourceLedger::new(budget(1_000_000));
-        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut registry = Registry::new(registry_grant(&ledger, 4), 4).unwrap();
         let mut authority = registry.bootstrap().unwrap();
         let owner = Owner {
             initialized: Cell::new(0),

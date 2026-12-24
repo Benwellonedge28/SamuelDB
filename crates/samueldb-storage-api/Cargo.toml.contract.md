@@ -242,3 +242,7 @@ The separate default-off relocation-authority-fixture implies d1c-id1 and forwar
 ## Rev260 selected private dispatch permit forwarding
 
 The separate default-off private-staging-dispatch-fixture forwards only existing d1c-id1 and existing Core private-staging-dispatch-fixture dependency edge. No new dependency or ordinary profile selection. This exposes the exact opaque selected Core authority to concrete provider owners, not new StorageAPI authority or ordinary write. Doc79 CONT-02/04/06.
+
+## Rev261 private post-row permit forwarding
+
+The separately selected `private-staging-row-recovery-fixture` forwards the existing Core dependency's exact same feature over the existing selected private dispatch contract. Defaults and earlier profiles are unchanged; no actual owner authority is issued by this crate. Exact graph and disabled-feature checks are separate.

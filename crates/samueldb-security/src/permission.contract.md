@@ -391,3 +391,7 @@ Controlling proposal: [Temporal master](../../samueldb-temporal/SAMUELDB-TEMPORA
 ## Rev259 separate successor execution rights
 
 Private successor-admission and future-dispatch purposes are independently provisioned; neither converts from original settlement/ordinary/source/restore/history rights, nor from one another. Actual S5 admission right alone cannot authorize dispatch; future-dispatch review does not grant any effect or writer. Test all four combinations and one-way revoke.
+
+## Rev261 private recovery and retirement purposes
+
+Selected independently supplied recovery and retirement rights remain distinct from original dispatch, source/archive, settlement and ordinary rights. Retirement requires both current recovery and retirement rights; retirement alone cannot grant recovery. The prior dispatch authorization is not converted or reissued. Only the exact current policy bound to the actual selected Core permit is authority.

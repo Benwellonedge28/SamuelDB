@@ -12,6 +12,7 @@ build = false
 [lib]
 path = "src/lib.rs"
 [features]
+private-staging-row-recovery-fixture = ["d1c-id1", "samueldb-core/private-staging-row-recovery-fixture"]
 default = []
 new-store-mapping-fixture = ["d1c-id1"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]

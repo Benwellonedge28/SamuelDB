@@ -418,3 +418,9 @@ Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance
 Actual S5 selected qualification retains exact charged next operation preimage and opaque rooted private claim. Exact prepared state, old and successor record/lease/current binding, actual original child identity and new independent Resource dispatch lineage checked before one-use DispatchPending. No ordinary-free interval or live/new claim. Commit marker from independently verified trusted Core typed owner, NoSubmission or Unresolved distinct; no second selected dispatch, retry, ordinary adoption or release. S4 same-original diagnostic remains nonserving at every later phase; actual semantic/physical authority outside Registry. Known attempt disposal checked at Core before positive marker; uncertain owner/debt remains retained.
 
 Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Same exact actual private row claim records once-only recovery, recovered and retirement phases under original fresh owner; actual same rooted claim/current binding/full retained operation and S4 record and fresh independent Resource lineage mandatory. Row retirement stores exact fresh row child and lease escrow expectations; only matching actual child receipt moves row lease outside gate, matching exact lease receipt records RowRetiredClaimHeld. Record remains in same original charged slot with StoreID continuously unavailable to ordinary claim; no vacancy or unplanned new owner. Failed/uncertain recovery or retirement remains quarantined. Old create receipts cannot substitute. No serving or production authority.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.

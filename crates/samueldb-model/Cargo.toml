@@ -15,6 +15,7 @@ path = "src/lib.rs"
 default = []
 g1-v = ["dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-catalog", "samueldb-catalog/g1-v", "dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 d1c-id1 = ["dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-catalog", "samueldb-catalog/d1c-id1", "dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
+private-staging-row-recovery-fixture = ["d1c-id1", "samueldb-core/private-staging-row-recovery-fixture", "samueldb-catalog/private-staging-row-recovery-fixture", "dep:samueldb-numeric", "samueldb-numeric/d1c-id1"]
 model-graph1-path-pure = ["g1-v"]
 model-tensor1-shape-pure = ["g1-v"]
 model-coo1-lookup-pure = ["g1-v"]

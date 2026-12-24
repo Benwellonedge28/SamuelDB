@@ -121,3 +121,6 @@ pub use registry::PrivateSuccessorSelection;
 
 #[cfg(feature = "private-staging-dispatch-fixture")]
 pub use registry::{PrivateClaimDisposition, PrivateQualifiedClaim};
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use registry::PrivateRowPhase;

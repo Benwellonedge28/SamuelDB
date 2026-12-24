@@ -377,3 +377,7 @@ Include exact selected view role and guard independent pure selection; no live v
 Retain ordinary Model profile graph; private cfg(test)-only scope helper in explicitly approved fixture-verification selection uses actual Resource grant, reviewed Registry binding, Core negotiation and Types descriptor. No public factory or runtime capability.
 
 The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.
+
+## Rev261 — Selected actual post-stage Model recovery exports
+
+Existing default-off Model façade exports the private fixed-Catalog recovery owner, neutral borrowed field/row projections, and exact checked private row observation only under `private-staging-row-recovery-fixture`. These are not ordinary Model history, public row/query results, writer admission or physical terminal proof. Static Transaction owner independently binds actual current Native post-barrier replay and the fresh selected Core permit, and must explicitly settle or retain exact Model+Catalog charged custody. No additional public ordinary feature or wire API.

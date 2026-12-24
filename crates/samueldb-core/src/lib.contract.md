@@ -385,3 +385,9 @@ Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance
 Selected exports genuine fresh private dispatch permit/phase, static reviewed successor owner trait, row-specific terminal coordinates and inert private outcome; no ordinary operation, receipt, further stage or Model serving install.
 
 Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Selected exact known-private-row Recovery/Retirement permits, distinct owner traits/observations and actual recovered private ownership wrapper; no public read/write, ordinary result, or next operation admission.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.

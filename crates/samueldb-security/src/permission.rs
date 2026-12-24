@@ -2015,3 +2015,28 @@ impl PrivateExecutionRights {
         self.dispatch
     }
 }
+
+/// Selected private recovered ownership purposes. Independently provisioned;
+/// the dispatch grant and ordinary writer/import/read rights cannot convert.
+/// ```compile_fail
+/// use samueldb_security::{PrivateExecutionRights, PrivatePostterminalRights};
+/// let recovery: PrivatePostterminalRights = PrivateExecutionRights::new(true, true).into();
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivatePostterminalRights {
+    recover: bool,
+    retire: bool,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl PrivatePostterminalRights {
+    pub const fn new(recover: bool, retire: bool) -> Self {
+        Self { recover, retire }
+    }
+    pub(crate) const fn permits_recovery(self) -> bool {
+        self.recover
+    }
+    pub(crate) const fn permits_retirement(self) -> bool {
+        self.recover && self.retire
+    }
+}

@@ -446,3 +446,7 @@ Only the explicit successor fixture exposes `PrivateExecutionScope`, `PrivateExe
 ## Rev260 selected actual dispatch security
 
 Only explicit dispatch fixture exports opaque `PrivateDispatchAuthorization`; it borrows the genuine current private dispatch permit and previously bound independently current successor policy. Prepared preflight is not effect authorization. DispatchPending one-use issuance plus exact immediate pre-effect and post-effect current rechecks are required. It cannot publish, prove a file barrier/terminal, or authorize an ordinary operation. Actual unknown effects remain original Core/Registry/Transaction owner responsibility.
+
+## Rev261 independent postterminal policy
+
+Selected `PrivatePostterminalRights`, `PrivatePostterminalScope`, `PrivatePostterminalPolicy` and opaque `BoundPrivatePostterminalPolicy` expose only current exact authorization prerequisites for the genuine local recovered row owner and its separately selected private retirement. They do not expose data, establish physical or semantic replay, settle Resource, admit the next operation, or publish an ordinary Model root. Prior execution rights are not interchangeable. Unknown and denial never rewrite a known original commit, infer cleanup or authorize replacement/retry.

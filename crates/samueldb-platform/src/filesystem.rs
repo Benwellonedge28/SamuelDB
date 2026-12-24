@@ -1064,6 +1064,10 @@ impl<'c, 'r, 'p, 'a> FixturePrivateWritableCustody<'c, 'r, 'p, 'a> {
                 suffix,
                 end,
                 state: FixturePrivateAppendState::Prepared,
+                #[cfg(feature = "private-staging-row-recovery-fixture")]
+                postimage_custody: None,
+                #[cfg(feature = "private-staging-row-recovery-fixture")]
+                retirement_captured: false,
             }),
             Err(e) => {
                 self.original.failed.store(true, Ordering::Release);
@@ -1129,6 +1133,10 @@ pub struct FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
     suffix: ByteBuffer<'a>,
     end: u64,
     state: FixturePrivateAppendState,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    postimage_custody: Option<samueldb_resource::BufferCustody<'a>>,
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    retirement_captured: bool,
 }
 #[cfg(feature = "private-staging-dispatch-fixture")]
 impl<'c, 'r, 'p, 'a> FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
@@ -1348,6 +1356,10 @@ impl<'c, 'r, 'p, 'a> FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
             return Err(unresolved());
         }
         self.state = FixturePrivateAppendState::ReadbackVerified;
+        #[cfg(feature = "private-staging-row-recovery-fixture")]
+        {
+            self.postimage_custody = Some(output.original_custody());
+        }
         Ok(output)
     }
     /// Recheck the exact physical postimage under the same retained original
@@ -1376,10 +1388,241 @@ impl<'c, 'r, 'p, 'a> FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
         }
         Ok(())
     }
+    /// Exact independently returned postimage backing, after Native typed
+    /// replay, not a newly equivalent generated/re-read buffer.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    pub fn recheck_confirmed_image(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        actual: &ByteBuffer<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.binding(selection, g)?;
+        if self.state != FixturePrivateAppendState::ReadbackVerified || self.retirement_captured {
+            return Err(denied());
+        }
+        let result = (|| {
+            let custody = self.postimage_custody.ok_or_else(denied)?;
+            if !actual.matches_original_custody(custody) || units(actual.len())? != self.end {
+                return Err(denied());
+            }
+            g.check_input_bytes(self.end)?;
+            g.consume_work(self.end)?;
+            let split = evidence.exact.len();
+            if actual.as_slice().get(..split) != Some(evidence.exact)
+                || actual.as_slice().get(split..) != Some(self.suffix.as_slice())
+            {
+                return Err(denied());
+            }
+            self.recheck_confirmed(selection, evidence, g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+        }
+        result
+    }
+    /// Capture a separate independent inert original postappend physical
+    /// witness; retain original actual returned image, exact original roster
+    /// descriptors and independently read immutable non-WAL member bytes.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    #[allow(clippy::result_large_err)] // return exact original charged owner on refusal
+    pub fn retain_post_append_witness(
+        &mut self,
+        selection: FixturePrivateAppendSelection,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        actual: ByteBuffer<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<
+        FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a>,
+        (ByteBuffer<'a>, G1vError),
+    > {
+        if let Err(e) = self.recheck_confirmed_image(
+            selection,
+            FixtureAppendEvidence {
+                targets: evidence.targets,
+                members: evidence.members,
+                original: evidence.original,
+                prior: evidence.prior,
+                actual: evidence.actual,
+                exact: evidence.exact,
+            },
+            &actual,
+            g,
+        ) {
+            return Err((actual, e));
+        }
+        let count = match units(evidence.targets.len()) {
+            Ok(n) => n,
+            Err(e) => {
+                self.latch_unknown();
+                return Err((actual, e));
+            }
+        };
+        let mut entries = match g.try_retained_vector(count) {
+            Ok(v) => v,
+            Err(e) => {
+                self.latch_unknown();
+                return Err((actual, e));
+            }
+        };
+        let inspection = &self.writer.original.inspection;
+        let result = (|| {
+            let mut members = evidence.members.iter().copied();
+            for (index, original) in evidence.targets.iter().enumerate() {
+                let length = units(original.name.len())?;
+                g.check_input_bytes(length)?;
+                g.consume_work(length)?;
+                let mut name = ByteBuffer::allocate(g, length, false)?;
+                if let Err(e) = name.try_extend_from_slice(original.name.as_slice()) {
+                    name.into_charged().release_checked()?;
+                    return Err(e);
+                }
+                let held = match original
+                    .original
+                    .as_ref()
+                    .map(|(file, id)| file.try_clone().map(|file| (file, *id)))
+                    .transpose()
+                {
+                    Ok(value) => value,
+                    Err(e) => {
+                        name.into_charged().release_checked()?;
+                        return Err(io(e));
+                    }
+                };
+                let target = FixtureReadTarget {
+                    captured: original.captured,
+                    parent: original.parent,
+                    name,
+                    original: held,
+                };
+                let immutable = if target.present() {
+                    let old = match members.next() {
+                        Some(v) => v,
+                        None => {
+                            target.release_checked()?;
+                            return Err(denied());
+                        }
+                    };
+                    if index == self.writer.original.wal_target {
+                        None
+                    } else {
+                        match inspection.read_captured(&target, g) {
+                            Ok(Some(member)) if member.bytes() == old.bytes() => Some(member),
+                            Ok(value) => {
+                                let cleanup =
+                                    value.map_or(Ok(()), FixtureReadMember::release_checked);
+                                cleanup.and(target.release_checked())?;
+                                return Err(denied());
+                            }
+                            Err(e) => {
+                                target.release_checked()?;
+                                return Err(e);
+                            }
+                        }
+                    }
+                } else {
+                    None
+                };
+                let entry = FixturePostAppendEntry { target, immutable };
+                if let Err(entry) = entries.try_push_owned(entry) {
+                    let result = entry.release_checked();
+                    result?;
+                    return Err(overflow());
+                }
+            }
+            if members.next().is_some() {
+                return Err(denied());
+            }
+            self.writer.original.check_image(
+                &self.writer.file,
+                &evidence,
+                self.suffix.as_slice(),
+                self.end,
+                g,
+            )
+        })();
+        if let Err(e) = result {
+            self.latch_unknown();
+            let cleanup = settle_post_append_entries(entries);
+            return Err((actual, cleanup.err().unwrap_or(e)));
+        }
+        let witness = FixturePrivatePostAppendWitness {
+            captured: inspection.captured,
+            entries,
+            postimage: actual,
+            selection,
+            prior: self.writer.original.prior,
+            wal_index: self.writer.original.wal_target,
+            extent: self.end,
+            failed: AtomicBool::new(false),
+            retired: AtomicBool::new(false),
+        };
+        if let Err(e) = witness.check_under(inspection, g) {
+            self.latch_unknown();
+            let FixturePrivatePostAppendWitness {
+                entries, postimage, ..
+            } = witness;
+            let cleanup = settle_post_append_entries(entries);
+            return Err((postimage, cleanup.err().unwrap_or(e)));
+        }
+        self.retirement_captured = true;
+        Ok(witness)
+    }
+    /// Checked old stage release after dependent disposal and exact original
+    /// generated witness. No fresh acquisition or semantic retirement follows
+    /// from OS unlock alone.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    pub fn release_retired_checked(
+        mut self,
+        witness: &FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let result = (|| {
+            self.binding(witness.selection, g)?;
+            if self.state != FixturePrivateAppendState::ReadbackVerified
+                || !self.retirement_captured
+                || witness.prior != self.writer.original.prior
+                || witness.extent != self.end
+                || !witness
+                    .postimage
+                    .matches_original_custody(self.postimage_custody.ok_or_else(denied)?)
+            {
+                return Err(denied());
+            }
+            witness.check_under(&self.writer.original.inspection, g)?;
+            witness.check_file(&self.writer.file, g)
+        })();
+        if result.is_err() {
+            self.latch_unknown();
+            witness.failed.store(true, Ordering::Release);
+        }
+        self.retirement_captured = false;
+        let release = self.release_checked(g);
+        let completed = result.and(release);
+        if completed.is_ok() {
+            witness.retired.store(true, Ordering::Release);
+        } else {
+            witness.failed.store(true, Ordering::Release);
+        }
+        completed
+    }
+    /// Explicit unresolved disposition after a dependent owner cleanup
+    /// failure. Never qualify physical retirement even if actual unlock
+    /// and known local backing disposal succeed.
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    pub fn release_unresolved_checked(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.latch_unknown();
+        self.release_checked(g)
+    }
     /// Owner settles original readbacks and returned full image before
     /// consuming disposition. Unknown/possible/unbarriered effects never
     /// qualify checked success, even if OS unlock succeeds.
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        #[cfg(feature = "private-staging-row-recovery-fixture")]
+        let retired_without_witness = self.retirement_captured;
+        #[cfg(not(feature = "private-staging-row-recovery-fixture"))]
+        let retired_without_witness = false;
         let Self {
             writer,
             suffix,
@@ -1394,15 +1637,247 @@ impl<'c, 'r, 'p, 'a> FixturePrivateWalAppend<'c, 'r, 'p, 'a> {
             backing.retain_unresolved();
             Err(denied())
         };
-        let status = if matches!(
-            state,
-            FixturePrivateAppendState::Prepared | FixturePrivateAppendState::ReadbackVerified
-        ) {
+        let status = if !retired_without_witness
+            && matches!(
+                state,
+                FixturePrivateAppendState::Prepared | FixturePrivateAppendState::ReadbackVerified
+            ) {
             Ok(())
         } else {
             Err(unresolved())
         };
         settlement.and(status).and(writer.release_checked(g))
+    }
+}
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+struct FixturePostAppendEntry<'c, 'r, 'p, 'a> {
+    target: FixtureReadTarget<'c, 'r, 'p, 'a>,
+    immutable: Option<FixtureReadMember<'c, 'r, 'p, 'a>>,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl FixturePostAppendEntry<'_, '_, '_, '_> {
+    fn release_checked(self) -> Result<()> {
+        let result = self
+            .immutable
+            .map_or(Ok(()), FixtureReadMember::release_checked);
+        result.and(self.target.release_checked())
+    }
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+fn settle_post_append_entries(
+    mut entries: ChargedBuffer<'_, Vec<FixturePostAppendEntry<'_, '_, '_, '_>>>,
+) -> Result<()> {
+    let mut result = Ok(());
+    while let Some(entry) = entries.swap_remove_owned(0) {
+        result = result.and(entry.release_checked());
+    }
+    result.and(entries.release_checked())
+}
+/// Independently retained exact actual postappend image and complete original
+/// roster custody. No exclusive lock/writer is retained by this witness.
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivatePostAppendWitness,FixturePrivateWritableCustody};
+/// fn no_writer<'c,'r,'p,'a>(w:FixturePrivatePostAppendWitness<'c,'r,'p,'a>)->FixturePrivateWritableCustody<'c,'r,'p,'a>{w}
+/// ```
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub struct FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
+    captured: &'c CapturedFixtureRead<'r, 'p>,
+    entries: ChargedBuffer<'a, Vec<FixturePostAppendEntry<'c, 'r, 'p, 'a>>>,
+    postimage: ByteBuffer<'a>,
+    selection: FixturePrivateAppendSelection,
+    prior: WalWitness,
+    wal_index: usize,
+    extent: u64,
+    failed: AtomicBool,
+    retired: AtomicBool,
+}
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
+    pub fn bytes(&self) -> &[u8] {
+        self.postimage.as_slice()
+    }
+    pub fn extent(&self) -> u64 {
+        self.extent
+    }
+    pub fn selection(&self) -> FixturePrivateAppendSelection {
+        self.selection
+    }
+    pub fn prior_wal(&self) -> WalWitness {
+        self.prior
+    }
+    fn check_file(&self, file: &File, g: &mut RequestGrant<'a>) -> Result<()> {
+        let meta = file.metadata().map_err(io)?;
+        if FileId::from(&meta) != self.prior.file
+            || meta.len() != self.extent
+            || meta.nlink() != 1
+            || meta.uid() != self.captured.parent.uid
+            || meta.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        g.check_input_bytes(self.extent)?;
+        g.consume_work(self.extent)?;
+        let mut scratch = [0u8; 4096];
+        let mut offset = 0u64;
+        for part in self.postimage.as_slice().chunks(scratch.len()) {
+            g.consume_work(1)?;
+            file.read_exact_at(&mut scratch[..part.len()], offset)
+                .map_err(io)?;
+            if &scratch[..part.len()] != part {
+                return Err(denied());
+            }
+            offset = offset
+                .checked_add(units(part.len())?)
+                .ok_or_else(overflow)?;
+        }
+        let after = file.metadata().map_err(io)?;
+        if FileId::from(&after) != self.prior.file
+            || after.len() != self.extent
+            || after.nlink() != 1
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    fn check_under(
+        &self,
+        inspection: &FixtureReadInspection<'c, 'r, 'p>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.entries.same_ledger(g)
+            || !self.postimage.same_ledger(g)
+            || self.failed.load(Ordering::Acquire)
+            || !inspection.is_exclusive_observation()
+            || !core::ptr::eq(self.captured, inspection.captured)
+        {
+            return Err(denied());
+        }
+        let result = (|| {
+            let mut targets = g.try_retained_vector(units(self.entries.as_slice().len())?)?;
+            for entry in self.entries.as_slice() {
+                if targets.try_push_owned(&entry.target).is_err() {
+                    targets.release_checked()?;
+                    return Err(overflow());
+                }
+            }
+            let roster = inspection.recheck_exact_captured_roster(targets.as_slice(), g);
+            targets.release_checked()?;
+            roster?;
+            let wal = &self
+                .entries
+                .as_slice()
+                .get(self.wal_index)
+                .ok_or_else(denied)?
+                .target;
+            inspection.matches_prior_wal(wal, self.prior, g)?;
+            for entry in self.entries.as_slice() {
+                if let Some(member) = &entry.immutable {
+                    inspection.recheck(member, g)?;
+                }
+            }
+            let (held, _) = wal.original.as_ref().ok_or_else(denied)?;
+            self.check_file(held, g)?;
+            inspection.member_path(wal.name()?, g, |path, g| {
+                let (current, id) = inspection.member_file(path)?;
+                if id != self.prior.file {
+                    return Err(denied());
+                }
+                self.check_file(&current, g)?;
+                let (again, id) = inspection.member_file(path)?;
+                if id != self.prior.file || again.metadata().map_err(io)?.len() != self.extent {
+                    return Err(denied());
+                }
+                Ok(())
+            })?;
+            inspection.matches_prior_wal(wal, self.prior, g)?;
+            inspection.validate(g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    /// Re-observe independent fresh exclusive custody over exact independently
+    /// retained original roster, with no need to recapture original targets.
+    pub fn recheck_fresh_exclusive_original(
+        &self,
+        inspection: &FixtureReadInspection<'c, 'r, 'p>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.retired.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        self.check_under(inspection, g)
+    }
+    /// Independent fresh actual exclusive read-only observation. Compare the
+    /// supplied captured roster with retained exact original physical roster,
+    /// then independently recheck every original member and full WAL.
+    pub fn recheck_fresh_exclusive(
+        &self,
+        inspection: &FixtureReadInspection<'c, 'r, 'p>,
+        targets: &[&FixtureReadTarget<'c, 'r, 'p, 'a>],
+        wal: &FixtureReadTarget<'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.retired.load(Ordering::Acquire)
+            || !self.entries.same_ledger(g)
+            || !self.postimage.same_ledger(g)
+            || self.failed.load(Ordering::Acquire)
+            || !inspection.is_exclusive_observation()
+            || !core::ptr::eq(self.captured, inspection.captured)
+        {
+            return Err(denied());
+        }
+        let result = (|| {
+            if targets.len() != self.entries.as_slice().len()
+                || !targets
+                    .get(self.wal_index)
+                    .is_some_and(|target| core::ptr::eq(*target, wal))
+            {
+                return Err(denied());
+            }
+            for (current, old) in targets.iter().zip(self.entries.as_slice()) {
+                if current.parent != old.target.parent
+                    || current.name.as_slice() != old.target.name.as_slice()
+                    || current.original.as_ref().map(|(_, id)| *id)
+                        != old.target.original.as_ref().map(|(_, id)| *id)
+                {
+                    return Err(denied());
+                }
+            }
+            inspection.recheck_exact_captured_roster(targets, g)?;
+            self.check_under(inspection, g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn release_checked(self, g: &RequestGrant<'a>) -> Result<()> {
+        let Self {
+            mut entries,
+            postimage,
+            ..
+        } = self;
+        if !entries.same_ledger(g) || !postimage.same_ledger(g) {
+            // Original nested charges must remain unresolved when foreign
+            // consuming disposal prevents the exact owner from settling.
+            // Nested charged backing is held in each entry; explicitly move
+            // it to unresolved accounting below rather than ordinary refund.
+            while let Some(entry) = entries.swap_remove_owned(0) {
+                let FixturePostAppendEntry { target, immutable } = entry;
+                target.name.into_charged().retain_unresolved();
+                if let Some(member) = immutable {
+                    member.name.into_charged().retain_unresolved();
+                    member.bytes.into_charged().retain_unresolved();
+                }
+            }
+            entries.retain_unresolved();
+            postimage.into_charged().retain_unresolved();
+            return Err(denied());
+        }
+        settle_post_append_entries(entries).and(postimage.into_charged().release_checked())
     }
 }
 
@@ -8659,6 +9134,168 @@ mod tests {
             owner.release_checked().unwrap();
             assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
         }
+    }
+
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    fn actual_retired_witness_case(mode: u8) {
+        let parent = TestPath::new();
+        let bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+        let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut g).unwrap();
+        let path = parent.0.join("store");
+        let mut root = FixtureRoot::provision(&path, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "wal0").unwrap();
+        let wal = fence.create_active_wal(name, b"prior wal", &mut g).unwrap();
+        let prior = wal.witness();
+        fence
+            .create_immutable(Name::store_meta(), b"meta", &mut g)
+            .unwrap();
+        let captured = read_parent.capture_live(&mut g).unwrap();
+        let target = captured.capture_target(name, &mut g).unwrap();
+        let meta = captured.capture_target(Name::store_meta(), &mut g).unwrap();
+        let absent = captured.capture_slot(Slot::B, &mut g).unwrap();
+        drop(wal);
+        let original = fence.root_witness();
+        fence.release_read_checked(original, &mut g).unwrap();
+        let read = captured.acquire_exclusive_observation(&mut g).unwrap();
+        let actual = read.read_captured(&target, &mut g).unwrap().unwrap();
+        let observed_meta = read.read_captured(&meta, &mut g).unwrap().unwrap();
+        let targets = [&meta, &target, &absent];
+        let members = [&observed_meta, &actual];
+        let evidence = || FixtureAppendEvidence {
+            targets: &targets,
+            members: &members,
+            original: &target,
+            prior,
+            actual: &actual,
+            exact: b"prior wal",
+        };
+        let custody = match read.into_private_append_custody(evidence(), &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("custody"),
+        };
+        let writer = match custody.adopt_private_writable(evidence(), &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("adoption"),
+        };
+        let selection = private_selection();
+        let mut stage = match writer.prepare_append(evidence(), selection, b" suffix", &mut g) {
+            Ok(c) => c,
+            Err(_) => panic!("plan"),
+        };
+        stage.append_once(selection, evidence(), &mut g).unwrap();
+        stage.barrier(selection, evidence(), &mut g).unwrap();
+        let post = stage.readback(selection, evidence(), &mut g).unwrap();
+        stage
+            .recheck_confirmed_image(selection, evidence(), &post, &mut g)
+            .unwrap();
+        if mode == 1 {
+            let mut sibling =
+                ByteBuffer::allocate(&mut g, units(post.len()).unwrap(), false).unwrap();
+            sibling.try_extend_from_slice(post.as_slice()).unwrap();
+            assert!(stage
+                .recheck_confirmed_image(selection, evidence(), &sibling, &mut g)
+                .is_err());
+            assert!(stage
+                .recheck_confirmed_image(selection, evidence(), &post, &mut g)
+                .is_err());
+            sibling.into_charged().release_checked().unwrap();
+            post.into_charged().release_checked().unwrap();
+            actual.release_checked().unwrap();
+            observed_meta.release_checked().unwrap();
+            target.release_checked().unwrap();
+            meta.release_checked().unwrap();
+            absent.release_checked().unwrap();
+            assert!(stage.release_checked(&mut g).is_err());
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            return;
+        }
+        let witness = match stage.retain_post_append_witness(selection, evidence(), post, &mut g) {
+            Ok(w) => w,
+            Err(_) => panic!("exact returned postimage retirement witness"),
+        };
+        assert_eq!(witness.bytes(), b"prior wal suffix");
+        assert_eq!(witness.extent(), 16);
+        assert_eq!(witness.selection(), selection);
+        assert!(witness.prior_wal() == prior);
+        assert!(captured.acquire_exclusive_observation(&mut g).is_err());
+        assert!(!witness.retired.load(Ordering::Acquire));
+        actual.release_checked().unwrap();
+        observed_meta.release_checked().unwrap();
+        target.release_checked().unwrap();
+        meta.release_checked().unwrap();
+        absent.release_checked().unwrap();
+        if mode == 3 {
+            assert!(stage.release_unresolved_checked(&mut g).is_err());
+        } else if mode == 6 {
+            assert!(stage.release_checked(&mut g).is_err());
+        } else {
+            stage.release_retired_checked(&witness, &mut g).unwrap();
+        }
+        if mode == 4 || mode == 5 {
+            let action = if mode == 4 { "exit" } else { "replace" };
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::selected_read_only_exclusive_child",
+                ])
+                .env("SDB_EXCLUSIVE_TEST_ROOT", &path)
+                .env("SDB_EXCLUSIVE_TEST_MODE", action)
+                .status()
+                .unwrap()
+                .code();
+            assert_eq!(status, Some(78));
+        }
+        let fresh = captured.acquire_exclusive_observation(&mut g).unwrap();
+        assert!(root.acquire(&mut g).is_err());
+        if mode == 0 || mode == 4 {
+            witness
+                .recheck_fresh_exclusive_original(&fresh, &mut g)
+                .unwrap();
+            assert!(captured.acquire_read(&mut g).is_err());
+        } else if mode == 2 {
+            witness
+                .recheck_fresh_exclusive_original(&fresh, &mut g)
+                .unwrap();
+            fs::write(path.join("Store.meta"), b"evil").unwrap();
+            assert!(witness
+                .recheck_fresh_exclusive_original(&fresh, &mut g)
+                .is_err());
+            fs::write(path.join("Store.meta"), b"meta").unwrap();
+            assert!(witness
+                .recheck_fresh_exclusive_original(&fresh, &mut g)
+                .is_err());
+        } else {
+            assert!(witness
+                .recheck_fresh_exclusive_original(&fresh, &mut g)
+                .is_err());
+        }
+        witness.release_checked(&g).unwrap();
+        fresh.release_read_checked(&mut g).unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    #[test]
+    fn selected_actual_postappend_witness_retirement_fresh_exclusive_and_substitution() {
+        for mode in 0..4 {
+            actual_retired_witness_case(mode);
+        }
+        actual_retired_witness_case(6);
+    }
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    #[test]
+    #[ignore = "actual independent process exit/replacement after checked physical retirement"]
+    fn selected_postappend_retirement_real_process_boundaries() {
+        actual_retired_witness_case(4);
+        actual_retired_witness_case(5);
     }
 
     #[cfg(feature = "private-staging-dispatch-fixture")]

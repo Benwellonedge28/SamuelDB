@@ -73,6 +73,9 @@ pub use filesystem::{
     FixturePrivateAppendSelection, FixturePrivateWalAppend, FixturePrivateWritableCustody,
 };
 
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use filesystem::FixturePrivatePostAppendWitness;
+
 #[cfg(feature = "d1c-id1")]
 pub use capabilities::Mode3Requirements;
 

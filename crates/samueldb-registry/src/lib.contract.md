@@ -334,3 +334,9 @@ Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance
 Selected genuine move-only exact qualified private claim and local disposition only. No ordinary QualifiedPort, writer or receipt from selected lookup or outcome.
 
 Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Selected PrivateRowPhase local postrow gate only. Actual prior qualified claim remains nonserving; no ordinary QualifiedPort or next owner from coordinates.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.

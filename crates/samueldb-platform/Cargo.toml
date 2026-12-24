@@ -18,6 +18,7 @@ g1-v = ["dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-resource", "s
 d1c-id1 = ["dep:samueldb-error", "samueldb-error/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1"]
 d1c-process-crash-verify = ["d1c-id1"]
 private-staging-dispatch-fixture = ["d1c-process-crash-verify"]
+private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"]
 relocation-authority-fixture = ["d1c-id1"]
 [dependencies]
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }

@@ -120,3 +120,6 @@ pub use io::{NativeAuthorityFence, NativeAuthorityPort};
 
 #[cfg(feature = "private-staging-dispatch-fixture")]
 pub use recovery::{NativePrivateWalAppend, NativePrivateWritableCustody};
+
+#[cfg(feature = "private-staging-row-recovery-fixture")]
+pub use recovery::{NativePrivateRowRetired, NativePrivateRowRetirementHeld};
